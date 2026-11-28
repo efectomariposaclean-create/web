@@ -45,7 +45,7 @@ def page(fn, title, desc, body, ld=(), active=None):
 <link rel="icon" href="img/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/site.css?v=20261128b">
 {lds}
 </head>
 <body>
@@ -72,7 +72,7 @@ def page(fn, title, desc, body, ld=(), active=None):
  <div class="fbot"><span>© 2026 Efecto Mariposa Clean · Comunidad de Madrid</span><span>Limpieza profunda · sin reparaciones, chapa ni pulidos · <a href="privacidad.html" style="display:inline">Privacidad</a> · Versión de prueba</span></div>
 </footer>
 <a class="wa" data-wa="Hola, quería información sobre la limpieza de mi vehículo." href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">{WA_SVG}</a>
-<script src="js/site.js"></script>
+<script src="js/site.js?v=20261128b"></script>
 </body>
 </html>
 """
