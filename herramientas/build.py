@@ -8,8 +8,9 @@ TEL2 = "624 02 29 98"
 MAIL = "efectomariposaclean@gmail.com"
 TOWNS = ["San Martín de la Vega","Madrid capital","Valdemoro","Pinto","Ciempozuelos","Getafe","Parla","Aranjuez","Rivas-Vaciamadrid","Arganda del Rey","Alcalá de Henares","Torrejón de Ardoz","Las Rozas","Majadahonda","Pozuelo de Alarcón","Boadilla del Monte","Villaviciosa de Odón",
          "Móstoles","Alcorcón","Alcobendas","San Sebastián de los Reyes","Torrelodones","Collado Villalba"]
-NAV = [("index.html","Inicio"),("servicios.html","Servicios"),("presupuesto.html","Presupuesto"),("bonos.html","Bonos"),
-       ("tarjeta-regalo.html","Tarjeta regalo"),("limpieza-coches.html","Coches"),("flotas.html","Flotas"),("sobre-nosotros.html","Nosotros"),("https://efectomariposaclean-create.github.io/em-operaciones/cliente.html#entrar","Mi área")]
+NAV = [("index.html","Inicio"),("servicios.html","Servicios"),("bonos.html","Bonos"),
+       ("tarjeta-regalo.html","Tarjeta regalo"),("flotas.html","Flotas"),("sobre-nosotros.html","Nosotros"),
+       ("presupuesto.html","Calcular precio"),("https://efectomariposaclean-create.github.io/em-operaciones/cliente.html#entrar","Área de clientes")]
 
 BUSINESS = {"@context":"https://schema.org","@type":"LocalBusiness","name":"Efecto Mariposa Clean",
  "slogan":"Cuidamos tu hogar sobre ruedas","url":SITE,"telephone":["+34614065526","+34624022998"],"email":MAIL,
@@ -29,7 +30,7 @@ def faq_html(faqs):
 
 def page(fn, title, desc, body, ld=(), active=None):
     lds = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in (BUSINESS,)+tuple(ld))
-    links = "".join(f'<a {"data-area " if h.startswith("http") else ""}href="{h}"{" aria-current=page" if h==(active or fn) else ""}>{t}</a>' for h,t in NAV)
+    links = "".join(f'<a {"data-area " if h.startswith("http") else ""}{"class=only-m " if i>=6 else ""}href="{h}"{" aria-current=page" if h==(active or fn) else ""}>{t}</a>' for i,(h,t) in enumerate(NAV))
     canon = SITE + ("" if fn=="index.html" else fn.replace(".html",""))
     html = f"""<!DOCTYPE html>
 <html lang="es">
