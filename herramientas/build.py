@@ -69,7 +69,7 @@ def page(fn, title, desc, body, ld=(), active=None):
   <div><h4>Zonas</h4><a href="limpieza-autocaravanas-madrid.html">Autocaravanas en Madrid</a><a href="limpieza-camper-madrid.html">Campers en Madrid</a><a href="flotas.html">Flotas y empresas</a><a href="cabezas-tractoras.html">Cabezas tractoras y camiones</a></div>
   <div><h4>Contacto</h4><a data-wa="" href="#" target="_blank" rel="noopener">WhatsApp {WA_TXT}</a><a href="tel:+34614065526">Empresa {WA_TXT}</a><a href="tel:+34624022998">Directo {TEL2}</a><a href="mailto:{MAIL}">{MAIL}</a><span style="display:block;padding:4px 0">L–V 9:00–18:00 · S 9:00–14:00</span></div>
  </div>
- <div class="fbot"><span>© 2026 Efecto Mariposa Clean · Comunidad de Madrid</span><span>Limpieza profunda · sin reparaciones, chapa ni pulidos · <a href="privacidad.html" style="display:inline">Privacidad</a> · Versión de prueba</span></div>
+ <div class="fbot"><span>© 2026 Efecto Mariposa Clean · Comunidad de Madrid</span><span>Limpieza profunda · sin reparaciones, chapa ni pulidos · <a href="privacidad.html" style="display:inline">Privacidad</a></span></div>
 </footer>
 <a class="wa" data-wa="Hola, quería información sobre la limpieza de mi vehículo." href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">{WA_SVG}</a>
 <script src="js/site.js?v=20261128b"></script>
@@ -339,7 +339,7 @@ page("bonos.html","Bonos de mantenimiento para autocaravanas | Efecto Mariposa C
 
 # ---------------- TARJETA REGALO ----------------
 page("tarjeta-regalo.html","Tarjeta regalo para autocaravanas y campers | Efecto Mariposa Clean",
- "Regala una limpieza profesional de autocaravana, camper o caravana en Madrid: tarjetas Esencial, Completa y Premium o importe libre. En PDF al momento o impresa.",
+ "Regala una limpieza profesional de autocaravana, camper o caravana en Madrid: tarjetas Esencial, Completa y Premium o importe libre. Digital por correo o impresa en caja regalo.",
  head("Tarjeta regalo","Regala el cuidado de su hogar sobre ruedas","El regalo perfecto para quien tiene autocaravana, camper o caravana: una limpieza profesional para que su próximo viaje empiece como se merece.","Tarjeta regalo") + """
 <section class="band"><div class="wrap"><p class="kick">Diséñala</p><h2>Crea tu tarjeta</h2>
 <div class="giftgrid">
@@ -351,7 +351,7 @@ page("tarjeta-regalo.html","Tarjeta regalo para autocaravanas y campers | Efecto
    <label class="opt"><input type="radio" name="gt" value="libre"><span>Importe libre<em>Solo en digital</em></span></label></div>
    <div class="hide" id="libreRow" style="margin-top:12px"><label class="f" for="gimp">Importe</label><select id="gimp" name="gimp"><option>50</option><option selected>100</option><option>150</option><option>250</option><option>500</option></select></div></fieldset>
   <fieldset><legend>Formato</legend><div class="row2">
-   <label class="opt"><input type="radio" name="gfmt" value="digital" checked><span>Digital<em>PDF al momento</em></span></label>
+   <label class="opt"><input type="radio" name="gfmt" value="digital" checked><span>Digital<em>Por correo, lista para regalar</em></span></label>
    <label class="opt"><input type="radio" name="gfmt" value="impresa" id="gfmtImp"><span>Impresa<em>En caja regalo</em></span></label></div></fieldset>
   <fieldset><legend>Personalízala</legend><div class="row2">
    <div><label class="f" for="gpara">Para</label><input type="text" id="gpara" placeholder="Ej. Papá"></div>
@@ -365,12 +365,12 @@ page("tarjeta-regalo.html","Tarjeta regalo para autocaravanas y campers | Efecto
    <div><div class="gv" id="cv">200 €</div><div class="gn" id="cn"></div></div>
    <div><div class="gline"></div><p style="margin:10px 0 2px;font-weight:700" id="cpara"></p><p class="gm" id="cmsg" style="margin:0"></p><p class="gm" id="cde" style="margin:4px 0 0"></p></div>
   </div>
-  <ul class="ticks" style="margin-top:28px"><li>Quien la recibe tiene un código (tipo VR2026001) y lo escribe al pedir su presupuesto o lo guarda en su área de clientes</li><li>Saldo con IVA incluido, válido hasta el 30/09/2027</li><li>Para uno o varios servicios</li><li>Si su vehículo es más grande, solo paga la diferencia</li><li>Servicio en la Comunidad de Madrid</li></ul>
+  <ul class="ticks" style="margin-top:28px"><li>Quien la recibe tiene un código (tipo VR2026001) y lo escribe al pedir su presupuesto o lo guarda en su área de clientes</li><li>Saldo con IVA incluido, válido 12 meses desde que se emite</li><li>Para uno o varios servicios</li><li>Si su vehículo es más grande, solo paga la diferencia</li><li>Servicio en la Comunidad de Madrid</li></ul>
   <p class="warn" style="margin-top:18px">Navidad: impresa, pídela antes del 18 de diciembre. Digital, hasta el mismo día 24 (y para Reyes, hasta el 5 de enero).</p>
  </div>
 </div></div></section>
 <section class="band alt"><div class="wrap"><p class="kick">Cómo funciona</p><h2>Tres pasos</h2>
- <ol class="proc"><li><h3>Nos escribes</h3><p>Eliges tarjeta, formato y dedicatoria.</p></li><li><h3>La recibes</h3><p>Digital, en PDF al momento. Impresa, en caja regalo.</p></li><li><h3>La disfruta</h3><p>Quien la recibe pide su presupuesto en la web o en su área de clientes, escribe su código y se le descuenta del total.</p></li></ol></div></section>""")
+ <ol class="proc"><li><h3>Nos la pides</h3><p>Eliges tarjeta, formato y dedicatoria, y nos la envías. Pagas por Bizum o transferencia.</p></li><li><h3>La recibes</h3><p>En cuanto confirmamos el pago, creamos su código. Digital, por correo; impresa, en caja regalo.</p></li><li><h3>La disfruta</h3><p>Quien la recibe pide su presupuesto en la web o en su área de clientes, escribe su código y se le descuenta del total.</p></li></ol></div></section>""")
 
 # ---------------- SEO: AUTOCARAVANAS / CAMPER / OZONO ----------------
 def seo_page(fn, title, desc, kick, h1, lead, crumbs, img, intro_h, intro, faqs, hashv):
