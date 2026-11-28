@@ -24,9 +24,9 @@ document.querySelectorAll("[data-area]").forEach(a=>{if(!/^https?:/.test(a.href)
 document.querySelectorAll("select.conocio").forEach(s=>s.addEventListener("change",()=>{const c=s.parentElement.querySelector(".colab");c.classList.toggle("hide",!/Colaborador|Recomendación/.test(s.value))}));
 const proc=p=>({origen:ORIGEN,conocio:$(p+"conocio").value,colaborador:$(p+"colab").value.trim(),pagina:location.pathname.split("/").pop().replace(".html","")||"inicio",device});
 /* envío al servidor de EM Operaciones (acción pRequest): crea la solicitud, el prospecto y los correos */
-async function postForm(data){
+async function postForm(data,action){
  if(data.web_trap)return{ok:true,t:"",numero:"—"};
- try{const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:"pRequest",data})});const j=await r.json();return j.ok?Object.assign({ok:true},j.data):{ok:false,error:j.error||"No se pudo enviar."}}
+ try{const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({action:action||"pRequest",data})});const j=await r.json();return j.ok?Object.assign({ok:true},j.data):{ok:false,error:j.error||"No se pudo enviar."}}
  catch(e){return{ok:false,error:"No hemos podido enviarlo ahora mismo. Inténtalo de nuevo o escríbenos por WhatsApp al 614 065 526."}}
 }
 const areaLink=t=>AREA+"?origen="+encodeURIComponent(ORIGEN)+"#s="+encodeURIComponent(t);
@@ -228,6 +228,15 @@ if(gf){const T={esencial:[200,"Esencial","Limpieza interior"],completa:[250,"Com
   $("cpara").textContent=para?"Para "+para:"Para quien más quieras";$("cmsg").textContent=ded||"Que tu próximo viaje empiece como se merece.";$("cde").textContent=de?"De "+de:"";
   gm=`Hola, quiero una tarjeta regalo ${T[t][1]} de ${eur(val)} en formato ${gf.gfmt.value==="digital"?"digital (PDF)":"impreso en caja regalo"}.`+(para?` Para: ${para}.`:"")+(de?` De: ${de}.`:"")+(ded?` Dedicatoria: «${ded}».`:"");
   $("gwa").href=waLink(gm)};
- gf.addEventListener("input",up);gf.addEventListener("change",up);gf.addEventListener("submit",e=>e.preventDefault());up();
+ gf.addEventListener("input",up);gf.addEventListener("change",up);up();
+ gf.addEventListener("submit",async e=>{e.preventDefault();const st=$("gstatus"),b=$("gsend"),v=id=>$(id).value.trim();
+  const t=gf.gt.value,val=t==="libre"?+gf.gimp.value:T[t][0];
+  if(!v("gnombre")||v("gtel").replace(/\D/g,"").length<9||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("gemail"))){st.textContent="Rellena tu nombre, teléfono y correo.";return}
+  if(!$("gpriv").checked){st.textContent="Acepta la política de privacidad para continuar.";return}
+  b.disabled=true;st.textContent="Enviando…";
+  const data=Object.assign({nombre:v("gnombre"),telefono:v("gtel"),email:v("gemail"),emailPara:v("gemailpara"),tipo:t,importe:val,formato:gf.gfmt.value,para:v("gpara"),de:v("gde"),dedicatoria:v("gded"),privacidad:true,ofertas:$("gofer").checked,web_trap:v("gtrap")},proc("g"));
+  const r=await postForm(data,"pRegalo");b.disabled=false;
+  if(!r.ok){st.textContent=r.error;return}
+  st.textContent="";$("gref").textContent=r.ref||"—";$("gtot").textContent=eur(r.total||val);$("gdata").classList.add("hide");$("gsent").classList.remove("hide");$("gsent").scrollIntoView({behavior:"smooth",block:"center"})});
 }
 }

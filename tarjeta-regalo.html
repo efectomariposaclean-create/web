@@ -43,7 +43,23 @@
    <div><label class="f" for="gpara">Para</label><input type="text" id="gpara" placeholder="Ej. Papá"></div>
    <div><label class="f" for="gde">De</label><input type="text" id="gde" placeholder="Ej. Lucía y Pablo"></div></div>
    <label class="f" for="gded" style="margin-top:12px">Dedicatoria</label><textarea id="gded" maxlength="140" placeholder="Para que la próxima ruta empiece como se merece."></textarea></fieldset>
-  <a class="btn b-wa" id="gwa" href="#" target="_blank" rel="noopener" style="width:100%">Pedir por WhatsApp</a>
+  <fieldset id="gdata"><legend>Tus datos</legend>
+   <p class="hint">Te llega un correo con el pago (Bizum o transferencia). En cuanto lo recibimos, te enviamos el código de la tarjeta.</p>
+   <div class="row2">
+    <div><label class="f" for="gnombre">Nombre y apellidos *</label><input type="text" id="gnombre" required autocomplete="name"></div>
+    <div><label class="f" for="gtel">Teléfono *</label><input type="tel" id="gtel" required autocomplete="tel"></div>
+    <div><label class="f" for="gemail">Tu correo *</label><input type="email" id="gemail" required autocomplete="email"></div>
+    <div><label class="f" for="gemailpara">Correo de quien la recibe (opcional)</label><input type="email" id="gemailpara" placeholder="Si quieres que le llegue a él/ella"></div>
+    <div><label class="f" for="gconocio">¿Cómo nos has conocido?</label><select id="gconocio" class="conocio"><option value="">Elige una opción</option><option>Google</option><option>Instagram</option><option>TikTok</option><option>Facebook</option><option>Recomendación</option><option>Caravaning K2</option><option>Colaborador</option><option>Folleto o QR</option><option>Ya soy cliente</option><option>Otros</option></select><input type="text" id="gcolab" class="hide colab" placeholder="Nombre o código del colaborador" style="margin-top:8px"></div>
+   </div>
+   <input type="text" id="gtrap" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+   <label class="chk" style="margin-top:12px"><input type="checkbox" id="gofer"> Quiero recibir ofertas exclusivas para clientes por correo.</label>
+   <label class="chk" style="margin-top:4px"><input type="checkbox" id="gpriv" required> He leído y acepto la <a href="privacidad.html" target="_blank">política de privacidad</a>. *</label>
+   <button class="btn b-gold" type="submit" id="gsend" style="width:100%;margin-top:14px">Pedir mi tarjeta regalo</button>
+   <p class="fstatus" id="gstatus" role="alert"></p>
+   <a class="btn b-ghost" id="gwa" href="#" target="_blank" rel="noopener" style="width:100%;margin-top:6px">Prefiero pedirla por WhatsApp</a>
+  </fieldset>
+  <div class="sent hide" id="gsent"><h3>¡Pedido recibido!</h3><p>Referencia <b id="gref"></b>. Te hemos enviado un correo con los datos para el pago de <b id="gtot"></b>. En cuanto lo recibamos, te mandamos el código de la tarjeta.</p><p class="note" style="margin:10px 0 0">¿No ves el correo? Mira en «Promociones» o «Spam», o escríbenos por WhatsApp al 614 065 526.</p></div>
  </form>
  <div>
   <div class="gcard" aria-live="polite"><img class="wm" src="img/marca-agua.webp" alt="" aria-hidden="true">
