@@ -65,7 +65,7 @@ def page(fn, title, desc, body, ld=(), active=None):
 <footer>
  <div class="fgrid">
   <div><img class="flogo" src="img/logo.webp" alt="" aria-hidden="true"><p style="margin:0;max-width:32ch">Limpieza profesional de autocaravanas, campers y caravanas en la Comunidad de Madrid.</p></div>
-  <div><h4>Servicios</h4><a href="servicios.html">Niveles de limpieza</a><a href="limpieza-coches.html">Coches y SUV</a><a href="tratamiento-ozono.html">Tratamiento de ozono</a><a href="bonos.html">Bonos de mantenimiento</a><a href="tarjeta-regalo.html">Tarjeta regalo</a></div>
+  <div><h4>Servicios</h4><a href="colaboradores.html">Gana dinero extra</a><a href="servicios.html">Niveles de limpieza</a><a href="limpieza-coches.html">Coches y SUV</a><a href="tratamiento-ozono.html">Tratamiento de ozono</a><a href="bonos.html">Bonos de mantenimiento</a><a href="tarjeta-regalo.html">Tarjeta regalo</a></div>
   <div><h4>Zonas</h4><a href="limpieza-autocaravanas-madrid.html">Autocaravanas en Madrid</a><a href="limpieza-camper-madrid.html">Campers en Madrid</a><a href="flotas.html">Flotas y empresas</a><a href="cabezas-tractoras.html">Cabezas tractoras y camiones</a></div>
   <div><h4>Contacto</h4><a data-wa="" href="#" target="_blank" rel="noopener">WhatsApp {WA_TXT}</a><a href="tel:+34614065526">Empresa {WA_TXT}</a><a href="tel:+34624022998">Directo {TEL2}</a><a href="mailto:{MAIL}">{MAIL}</a><span style="display:block;padding:4px 0">L–V 9:00–18:00 · S 9:00–14:00</span></div>
  </div>
@@ -198,6 +198,7 @@ f"""<section class="band hero"><div class="wrap hero-grid">
   <div class="cta"><a class="btn b-gold" href="bonos.html">Ver bonos</a><a class="btn b-ghost" href="tarjeta-regalo.html">Regalar una limpieza</a></div></div>
  <figure class="rv"><img src="img/tapiceria.webp" alt="Limpieza de tapicería de autocaravana" loading="lazy"></figure>
 </div></section>
+<section class="promo-band"><div class="wrap promo-in"><div><p class="kick" style="color:var(--goldL);margin:0">Programa de colaboradores</p><h2 style="margin:4px 0 6px">¿Conoces a alguien que tenga que limpiar su vehículo? Gana dinero extra</h2><p style="margin:0;opacity:.9">Coche, furgoneta, autocaravana o camper: recomiéndanos y llévate hasta un 15 % de lo que facturen. Sin invertir nada.</p></div><a class="btn b-gold" href="colaboradores.html">Ver cómo funciona</a></div></section>
 <section class="band alt"><div class="wrap"><p class="kick">Cómo trabajamos</p><h2>Sencillo de principio a fin</h2>{PROCESS}</div></section>
 <section class="band"><div class="wrap split" style="align-items:start">
  <div><p class="kick">Zona de servicio</p><h2>Comunidad de Madrid</h2><p class="lead">Madrid capital y municipios cercanos. Si el tuyo no aparece, pregúntanos.</p>
@@ -558,3 +559,40 @@ page("limpieza-coches.html","Limpieza de coches y SUV a domicilio en Madrid | Ef
  <div><p class="kick">Preguntas</p><h2>Dudas frecuentes</h2>{faq_html(FAQ_CAR)}</div></div></section>""", ld=(faq_ld(FAQ_CAR),))
 
 print("ok")
+
+# ---------------- COLABORADORES ----------------
+FAQ_COL = [
+ ("¿Tengo que pagar algo o comprar algo?","No. Es gratis, sin mínimos y sin exclusividad. Puedes dejarlo cuando quieras."),
+ ("¿Qué vehículos cuentan?","Todos los que limpiamos: coches y SUV, furgonetas, autocaravanas, campers, caravanas y flotas de empresa."),
+ ("¿Cuándo cobro?","Cada mes. La comisión aparece en tu área cuando tu cliente ha pagado su servicio, y al cierre de mes te la liquidamos. Si eres particular, por Bizum o transferencia; si eres empresa o autónomo, con tu factura."),
+ ("¿Cuánto tiempo gano por cada cliente?","Durante sus primeros 12 meses con nosotros: si repite, vuelves a ganar."),
+ ("¿Cómo sé lo que llevo ganado?","En tu área de colaborador ves tus clientes, tus comisiones, lo que se ha pagado y lo que te falta para el siguiente tramo."),
+ ("¿Qué clientes cuentan?","Los clientes nuevos que lleguen con tu enlace, tu QR o tu código. No cuentan quienes ya eran clientes nuestros.")]
+page("colaboradores.html","Gana dinero extra recomendando Efecto Mariposa | Programa de colaboradores",
+ "Recomienda la limpieza profesional de coches, furgonetas, autocaravanas y campers de Efecto Mariposa y gana hasta un 15 % de lo que facturen tus clientes. Sin inversión. Cobras cada mes.",
+ head("Programa de colaboradores","Gana un dinero extra recomendándonos","¿Tienes amigos, familia o clientes que tengan que limpiar su vehículo? Compárteles tu enlace y llévate un porcentaje de todo lo que facturen durante su primer año. Sin invertir nada.","Colaboradores") + f"""
+<section class="band"><div class="wrap split">
+ <div class="rv"><p class="kick">Para cualquiera</p><h2>Todo el mundo conoce a alguien con un vehículo que limpiar</h2><div class="orn">✦</div>
+  <p class="lead">Coches, furgonetas de trabajo, autocaravanas, campers o la flota de una empresa: si nos recomiendas y contratan, tú ganas. Ideal para quien tiene muchos contactos, trabaja de cara al público, lleva un taller, un camping o un grupo de viajeros.</p>
+  <div class="cta"><a class="btn b-gold" href="{AREA}#colabora" data-area="">Quiero ser colaborador</a><a class="btn b-ghost" data-wa="Hola, me interesa ser colaborador de Efecto Mariposa. ¿Me contáis cómo funciona?" href="#" target="_blank" rel="noopener">Preguntar por WhatsApp</a></div></div>
+ <figure class="rv"><img src="img/banner.webp" alt="Limpieza profesional de vehículos Efecto Mariposa" loading="lazy"></figure></div></section>
+<section class="band alt"><div class="wrap"><p class="kick">Cuánto ganas</p><h2>Cuanto más recomiendas, más ganas</h2>
+ <p class="lead">Un porcentaje de lo que facturan tus clientes en el año (sin IVA). El tramo sube a medida que creces y vuelve a empezar cada enero.</p>
+ <div class="grid">
+  <article class="card rv"><div class="in"><h3>Para empezar</h3><div class="price">10 %</div><p>Hasta 2.000 € facturados por tus clientes en el año.</p></div></article>
+  <article class="card rec rv"><div class="in"><h3>Creciendo</h3><div class="price">12 %</div><p>Desde 2.000 € en el año.</p></div></article>
+  <article class="card rv"><div class="in"><h3>Top</h3><div class="price">15 %</div><p>Desde 5.000 € en el año, y además <b>100 € de premio</b> al conseguirlo.</p></div></article>
+ </div>
+ <p class="lead" style="margin-top:22px">Ejemplo: si las personas que traes facturan 3.000 € en el año, ganas unos <b>320 €</b>. Traigas a uno o a veinte, lo cobras cada mes.</p></div></section>
+<section class="band"><div class="wrap"><p class="kick">Cómo funciona</p><h2>Tres pasos y listo</h2>
+ <ol class="proc">
+  <li><h3>Te apuntas</h3><p>Creas tu cuenta en el área de clientes y pides ser colaborador. Lo revisamos en 24–48 horas.</p></li>
+  <li><h3>Aceptas y compartes</h3><p>Lees y aceptas las condiciones y recibes tu enlace, tu QR y tu código para compartir donde quieras.</p></li>
+  <li><h3>Ves cómo crece</h3><p>En tu área ves cada cliente que llega por ti y cada comisión en cuanto pagan su servicio.</p></li>
+  <li><h3>Cobras cada mes</h3><p>Te enviamos la liquidación y te lo ingresamos por Bizum o transferencia (o con tu factura si eres empresa).</p></li>
+ </ol>
+ <div class="cta"><a class="btn b-gold" href="{AREA}#colabora" data-area="">Quiero ser colaborador</a></div></div></section>
+<section class="band alt"><div class="wrap split" style="align-items:start">
+ <div><p class="kick">Dudas</p><h2>Preguntas frecuentes</h2>{faq_html(FAQ_COL)}</div>
+ <div class="panel"><h3 style="margin-top:0">Lo importante</h3><ul style="margin:0;padding-left:18px;line-height:1.7"><li>Sin inversión, sin mínimos y sin exclusividad.</li><li>Ganas durante los primeros 12 meses de cada cliente nuevo.</li><li>Comisión sobre lo facturado sin IVA, cuando el cliente ha pagado.</li><li>Todo queda en tu área: clientes, comisiones y pagos.</li></ul>
+  <div class="cta"><a class="btn b-gold" href="{AREA}#colabora" data-area="">Empezar ahora</a></div></div></div></section>""", ld=(faq_ld(FAQ_COL),))
