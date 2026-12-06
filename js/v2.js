@@ -35,33 +35,94 @@ if(cv&&!calm){
   tick();
 }
 
-/* ---------- Explorador de la autocaravana ---------- */
-const Z={
- cab:["Cabina","Donde empieza cada viaje.",["Salpicadero, volante y mandos","Asientos y alfombrillas","Cristales por dentro","Rincones y portaobjetos"],[1,1,1,0]],
- salon:["Salón y tapicerías","El corazón de la autocaravana.",["Aspirado de sofás y cojines","Mesa, armarios y superficies","Tapicerías a fondo y desmontaje de asientos (intensiva)","Ventanas por dentro"],[1,1,1,0]],
- cocina:["Cocina","Grasa fuera, todo listo para cocinar.",["Fogones y encimera desengrasados","Fregadero y grifería","Armarios y superficies","Paredes y rincones"],[1,1,1,0]],
- frigo:["Frigorífico","Limpio y sin olores.",["Interior, baldas y juntas","Limpieza normal incluida desde la estándar","Si está muy sucio: extra «frigorífico con exceso de suciedad»"],[0,1,1,0]],
- bano:["Baño","Higiene de verdad, no solo a la vista.",["Inodoro, lavabo y plato de ducha","Mamparas y juntas","Espejos y armarios","Suelo y rincones"],[1,1,1,0]],
- dormi:["Dormitorio","Para dormir como en casa.",["Colchón y bases aspirados","Armarios y altillos","Ventanas por dentro","Suelo y rincones"],[1,1,1,0]],
- techo:["Techo y placas solares","Lo que no se ve, también.",["Techo lavado y secado","Placas solares y claraboyas (exterior intensivo)","Juntas y marcos (exterior intensivo)"],[0,0,0,1]],
- carro:["Carrocería y llantas","Por fuera, impecable.",["Lavado a presión y secado","Llantas y pasos de rueda","Mosquitos y chorretones (intensivo)","Solo limpieza: no reparamos chapa ni pulimos"],[0,0,0,1]],
- ozono:["Tratamiento de ozono","Adiós a olores y bacterias.",["Elimina olores de humedad, tabaco o mascotas","Llega a donde no llega el trapo","Incluido en la intensiva; en las demás, como extra"],[0,0,1,0]]
+/* ---------- Explorador de vehículos ---------- */
+const MHL=["Mantenimiento","Estándar","Intensiva","Exterior"],CL=["Interior básico","Intensivo","Exterior"];
+const lv=(L,f)=>L.map((l,i)=>[l,!!f[i]]);
+const V={
+ auto:{cta:["Calcular mi precio","presupuesto.html"],z:{
+  cab:["Cabina","Donde empieza cada viaje.",["Salpicadero, volante y mandos","Asientos y alfombrillas","Cristales por dentro","Rincones y portaobjetos"],lv(MHL,[1,1,1,0])],
+  salon:["Salón y tapicerías","El corazón de la autocaravana.",["Aspirado de sofás y cojines","Mesa, armarios y superficies","Tapicerías a fondo y desmontaje de asientos (intensiva)","Ventanas por dentro"],lv(MHL,[1,1,1,0])],
+  cocina:["Cocina","Grasa fuera, todo listo para cocinar.",["Fogones y encimera desengrasados","Fregadero y grifería","Armarios y superficies","Paredes y rincones"],lv(MHL,[1,1,1,0])],
+  frigo:["Frigorífico","Limpio y sin olores.",["Interior, baldas y juntas","Limpieza normal incluida desde la estándar","Si está muy sucio: extra «frigorífico con exceso de suciedad»"],lv(MHL,[0,1,1,0])],
+  bano:["Baño","Higiene de verdad, no solo a la vista.",["Inodoro, lavabo y plato de ducha","Mamparas y juntas","Espejos y armarios","Suelo y rincones"],lv(MHL,[1,1,1,0])],
+  dormi:["Dormitorio","Para dormir como en casa.",["Colchón y bases aspirados","Armarios y altillos","Ventanas por dentro","Suelo y rincones"],lv(MHL,[1,1,1,0])],
+  techo:["Techo y placas solares","Lo que no se ve, también.",["Techo lavado y secado","Placas solares y claraboyas (exterior intensivo)","Juntas y marcos (exterior intensivo)"],lv(MHL,[0,0,0,1])],
+  carro:["Carrocería y llantas","Por fuera, impecable.",["Lavado a presión y secado","Llantas y pasos de rueda","Mosquitos y chorretones (intensivo)","Solo limpieza: no reparamos chapa ni pulimos"],lv(MHL,[0,0,0,1])],
+  ozono:["Tratamiento de ozono","Adiós a olores y bacterias.",["Elimina olores de humedad, tabaco o mascotas","Llega a donde no llega el trapo","Incluido en la intensiva; en las demás, como extra"],lv(MHL,[0,0,1,0])]}},
+ camper:{cta:["Calcular mi precio","presupuesto.html#v-cmed"],z:{
+  cab:["Cabina","Asientos, salpicadero y cristales.",["Salpicadero, volante y mandos","Asientos delanteros (también giratorios)","Alfombrillas y cristales por dentro"],lv(MHL,[1,1,1,0])],
+  cama:["Cama y asiento trasero","Donde se descansa.",["Aspirado de colchoneta y banco","Tapicerías a fondo (intensiva)","Huecos y rieles del asiento"],lv(MHL,[1,1,1,0])],
+  mueble:["Mueble cocina","Pequeño pero completo.",["Fuego y fregadero","Armarios y cajones","Nevera: limpieza normal desde la estándar"],lv(MHL,[1,1,1,0])],
+  techo:["Techo elevable","Por dentro y por fuera.",["Litera superior aspirada","Lona por fuera (exterior)","Juntas y marcos (exterior intensivo)"],lv(MHL,[1,1,1,1])],
+  carro:["Carrocería y llantas","Por fuera, impecable.",["Lavado a presión y secado","Llantas y pasos de rueda","Mosquitos y chorretones (intensivo)","Solo limpieza: no reparamos chapa ni pulimos"],lv(MHL,[0,0,0,1])],
+  ozono:["Tratamiento de ozono","Fuera olores en espacios pequeños.",["Ideal tras viajes con mascotas o humedad","Incluido en la intensiva; en las demás, como extra"],lv(MHL,[0,0,1,0])]}},
+ caravana:{cta:["Calcular mi precio","presupuesto.html#v-carp"],z:{
+  salon:["Salón","Sofás, mesa y armarios.",["Aspirado de sofás y cojines","Tapicerías a fondo (intensiva)","Ventanas por dentro"],lv(MHL,[1,1,1,0])],
+  cocina:["Cocina","Desengrasada y lista.",["Fogones, encimera y fregadero","Armarios y superficies","Frigorífico: normal desde la estándar"],lv(MHL,[1,1,1,0])],
+  bano:["Baño","Limpio y desinfectado.",["Inodoro, lavabo y ducha","Mamparas y juntas","Espejos y suelo"],lv(MHL,[1,1,1,0])],
+  dormi:["Dormitorio","Descanso de verdad.",["Colchón aspirado","Armarios y altillos","Ventanas y rincones"],lv(MHL,[1,1,1,0])],
+  techo:["Techo y claraboyas","Arriba también.",["Techo lavado y secado","Claraboyas y marcos (exterior intensivo)"],lv(MHL,[0,0,0,1])],
+  carro:["Carrocería y llantas","Por fuera, impecable.",["Lavado a presión y secado","Llantas y pasos de rueda","Solo limpieza: no reparamos chapa ni pulimos"],lv(MHL,[0,0,0,1])],
+  lanza:["Lanza y enganche","El detalle que nadie limpia.",["Lanza, cofre y rueda jockey","Sin desmontar piezas"],lv(MHL,[0,0,0,1])]}},
+ coche:{cta:["Calcular precio del coche","presupuesto.html#coche"],z:{
+  salpi:["Salpicadero y mandos","Todo lo que tocas a diario.",["Salpicadero, volante y consola","Rejillas y portaobjetos","Cristales por dentro"],lv(CL,[1,1,0])],
+  asientos:["Asientos","Limpios de verdad.",["Aspirado a fondo","Tapicería completa o por asiento (extra)"],lv(CL,[1,1,0])],
+  maletero:["Maletero","Profundo, si lo necesitas.",["Aspirado del maletero","Maletero profundo como extra"],lv(CL,[1,1,0])],
+  pelos:["Pelos de mascota","El extra más pedido.",["Eliminación de pelos en asientos y moqueta","Se añade como extra"],[["Extra",true]]],
+  cristales:["Cristales","Visión clara.",["Por dentro en el interior","Por fuera con el exterior"],lv(CL,[1,1,1])],
+  carro:["Carrocería y llantas","Lavado a mano.",["Prelavado y lavado a mano","Llantas accesibles","Aclarado y secado","A domicilio sin recargo"],lv(CL,[0,0,1])]}},
+ furgo:{cta:["Pedir presupuesto de flota","flotas.html"],z:{
+  cab:["Cabina","Para quien la conduce cada día.",["Salpicadero, volante y asientos","Alfombrillas y cristales"],[["Precio a medida",true]]],
+  carga:["Zona de carga","Limpia y ordenada.",["Barrido y limpieza de suelo y paredes","Sin olores (ozono si hace falta)"],[["Precio a medida",true]]],
+  cristales:["Cristales","Por dentro y por fuera.",["Parabrisas y laterales"],[["Precio a medida",true]]],
+  carro:["Exterior","Imagen de empresa.",["Lavado a mano y secado","Llantas","Solo limpieza: no reparamos chapa"],[["Precio a medida",true]]]}},
+ camion:{cta:["Pedir presupuesto","cabezas-tractoras.html"],z:{
+  salpi:["Salpicadero","El puesto de trabajo, impecable.",["Salpicadero, volante y mandos","Rejillas y portaobjetos"],[["Precio a medida",true]]],
+  litera:["Litera","Descanso en ruta.",["Colchón aspirado","Huecos y armarios de la cabina"],[["Precio a medida",true]]],
+  asientos:["Asientos","Tapicería y suelo.",["Aspirado a fondo","Tapicerías (según estado)","Alfombrillas"],[["Precio a medida",true]]],
+  cristales:["Cristales","Visión clara.",["Parabrisas y laterales por dentro"],[["Precio a medida",true]]],
+  carro:["Exterior de la cabina","Solo limpieza.",["Lavado exterior de la cabina","Llantas","No hacemos reparaciones ni pulidos"],[["Precio a medida",true]]]}}
 };
-const LV=["Mantenimiento","Estándar","Intensiva","Exterior"];
-const order=Object.keys(Z);
 const panel=$("#xpanel");
 if(panel){
-  let cur="cab",auto=null;
+  let veh="auto",cur=null,auto=null,stopped=false;
   const dots=$("#xdots");
-  dots.innerHTML=order.map((k,i)=>`<button type="button" data-z="${k}">${i+1}. ${Z[k][0]}</button>`).join("");
-  const show=k=>{cur=k;const z=Z[k],n=order.indexOf(k)+1;
-    panel.innerHTML=`<div class="fade"><h3><span class="num">${n}</span>${z[0]}</h3><p style="margin:0;color:var(--soft)">${z[1]}</p><ul>${z[2].map(t=>`<li>${t}</li>`).join("")}</ul><p class="tiny" style="margin:0 0 6px;color:var(--soft)">Incluido en:</p><div class="x-lvls">${LV.map((l,i)=>`<span class="x-lvl${z[3][i]?"":" no"}">${l}</span>`).join("")}</div><a class="btn b-gold" style="margin-top:18px" href="presupuesto.html">Calcular mi precio</a></div>`;
-    $$(".x-hot,.x-zone,#xdots button").forEach(e=>e.classList.toggle("on",e.dataset.z===k))};
-  const stop=()=>{clearInterval(auto);auto=null};
-  $$(".x-hot,.x-zone").forEach(e=>{e.addEventListener("click",()=>{stop();show(e.dataset.z)});e.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();stop();show(e.dataset.z)}});if(fine)e.addEventListener("mouseenter",()=>{stop();show(e.dataset.z)})});
+  const keys=()=>Object.keys(V[veh].z);
+  const renderDots=()=>{dots.innerHTML=keys().map((k,i)=>`<button type="button" data-z="${k}">${i+1}. ${V[veh].z[k][0]}</button>`).join("")};
+  const show=k=>{cur=k;const z=V[veh].z[k],n=keys().indexOf(k)+1,c=V[veh].cta;
+    panel.innerHTML=`<div class="fade"><h3><span class="num">${n}</span>${z[0]}</h3><p style="margin:0;color:var(--soft)">${z[1]}</p><ul>${z[2].map(t=>`<li>${t}</li>`).join("")}</ul><p class="tiny" style="margin:0 0 6px;color:var(--soft)">Incluido en:</p><div class="x-lvls">${z[3].map(([l,ok])=>`<span class="x-lvl${ok?"":" no"}">${l}</span>`).join("")}</div><a class="btn b-gold" style="margin-top:18px" href="${c[1]}">${c[0]}</a></div>`;
+    const st=$(`.x-veh[data-v="${veh}"]`);
+    st.querySelectorAll(".x-hot,.x-zone").forEach(e=>e.classList.toggle("on",e.dataset.z===k));
+    dots.querySelectorAll("button").forEach(e=>e.classList.toggle("on",e.dataset.z===k))};
+  const stop=()=>{stopped=true;clearInterval(auto);auto=null};
+  const setVeh=v=>{veh=v;$$(".x-vt").forEach(b=>b.classList.toggle("on",b.dataset.v===v));$$(".x-veh").forEach(s=>s.classList.toggle("on",s.dataset.v===v));renderDots();show(keys()[0])};
+  $$(".x-vt").forEach(b=>b.addEventListener("click",()=>{stop();setVeh(b.dataset.v)}));
+  $$(".x-veh").forEach(st=>st.querySelectorAll(".x-hot,.x-zone").forEach(e=>{
+    e.addEventListener("click",()=>{stop();show(e.dataset.z)});
+    e.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();stop();show(e.dataset.z)}});
+    if(fine)e.addEventListener("mouseenter",()=>{stop();show(e.dataset.z)})}));
   dots.addEventListener("click",e=>{const b=e.target.closest("button");if(b){stop();show(b.dataset.z)}});
-  show(cur);
-  if(!calm){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!auto&&auto!==false){auto=setInterval(()=>show(order[(order.indexOf(cur)+1)%order.length]),3600)}else if(!es[0].isIntersecting&&auto){clearInterval(auto);auto=null}});io.observe(panel)}
+  setVeh("auto");
+  if(!calm){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!auto&&!stopped){auto=setInterval(()=>{const K=keys();show(K[(K.indexOf(cur)+1)%K.length])},3600)}else if(!es[0].isIntersecting&&auto){clearInterval(auto);auto=null}});io.observe(panel)}
+  /* profundidad 3D del escenario */
+  const stage=$(".x-stage");
+  if(stage&&!calm){const set=(x,y)=>stage.style.transform=`rotateY(${x*10}deg) rotateX(${-y*7}deg)`;
+    if(fine){const box=$(".x-van");box.addEventListener("pointermove",e=>{const r=box.getBoundingClientRect();set((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5)});box.addEventListener("pointerleave",()=>set(0,0))}
+    else addEventListener("deviceorientation",e=>{if(e.gamma==null)return;set(Math.max(-.5,Math.min(.5,e.gamma/40)),Math.max(-.5,Math.min(.5,(e.beta-45)/40)))},{passive:true})}
+}
+
+/* ---------- Presupuesto en 4 pasos ---------- */
+const sl=$$(".x-sl li"),sp=$$(".x-sp");
+if(sl.length){
+  let k=0,t=null,sub=null;
+  const anim=n=>{clearInterval(sub);
+    if(n===0){const f=$$(".x-vg figure");let i=0;f.forEach(x=>x.classList.remove("pick"));f[0].classList.add("pick");sub=setInterval(()=>{f.forEach(x=>x.classList.remove("pick"));i=(i+1)%f.length;f[i].classList.add("pick")},900)}
+    if(n===2){const c=$$(".x-chipz span"),p=$$(".x-place span");[...c,...p].forEach(x=>x.classList.remove("on"));let i=0;sub=setInterval(()=>{if(i<2)c[i].classList.add("on");else if(i===2)p[0].classList.add("on");i++},700)}
+    if(n===3){const el=$(".x-count"),to=+el.dataset.to,t0=performance.now();const f=now=>{const q=Math.min(1,(now-t0)/1200);el.textContent=Math.round(to*(1-Math.pow(1-q,3)));if(q<1&&k===3)requestAnimationFrame(f)};requestAnimationFrame(f)}};
+  const go=n=>{k=n;sl.forEach(l=>{l.classList.toggle("on",+l.dataset.k===n);const b=l.querySelector(".bar");b.style.animation="none";b.offsetWidth;b.style.animation=""});sp.forEach(p=>p.classList.toggle("on",+p.dataset.k===n));if(!calm)anim(n);else{const el=$(".x-count");el.textContent=el.dataset.to}};
+  const loop=()=>{clearInterval(t);if(!calm)t=setInterval(()=>go((k+1)%4),4000)};
+  sl.forEach(l=>l.addEventListener("click",()=>{go(+l.dataset.k);loop()}));
+  go(0);loop();
 }
 
 /* ---------- Escáner ---------- */

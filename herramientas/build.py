@@ -562,6 +562,7 @@ page("limpieza-coches.html","Limpieza de coches y SUV a domicilio en Madrid | Ef
 exec(open("parts/v2.py").read())
 BUT = '<div class="x-butter" style="{p}"><svg viewBox="0 0 40 40"><g fill="#e7cf91"><path class="w" d="M20 20 C8 4 0 12 6 20 C0 28 8 34 20 22z"/><path class="w w2" d="M20 20 C32 4 40 12 34 20 C40 28 32 34 20 22z" fill="#fff3d1"/></g><rect x="19" y="13" width="2" height="16" rx="1" fill="#18264f"/></svg></div>'
 APPS = [("Seguimiento en directo","Mira en qué fase está tu vehículo"),("Fotos de tu limpieza","Antes y después, en tu móvil"),("Albarán con firma","Lo confirmas con el dedo"),("Monedero","Bonos, tarjetas regalo y descuentos"),("Habla con nosotros","Cambios y dudas, sin llamadas")]
+XT, XS = explore_multi()
 tabs = "".join(f'<button type="button" class="x-tab" data-s="{i}"><b>{t}</b><span>{d}</span><i class="bar"></i></button>' for i,(t,d) in enumerate(APPS))
 page("prueba-diseno.html","Propuesta de diseño | Efecto Mariposa Clean","Vista previa del nuevo diseño interactivo de Efecto Mariposa Clean.",
 f"""<link rel="stylesheet" href="css/v2.css?v=1">
@@ -581,8 +582,9 @@ f"""<link rel="stylesheet" href="css/v2.css?v=1">
 </div></section>
 
 <section class="band" id="explora"><div class="wrap">
- <div style="text-align:center;max-width:720px;margin:0 auto 26px"><p class="kick">Explora tu autocaravana</p><h2>Toca cada zona y mira lo que limpiamos</h2><div class="orn">✦</div></div>
- <div class="x-explore"><div><div class="x-van">{EXPLORE_SVG}</div><div class="x-dots" id="xdots"></div></div><div class="x-panel" id="xpanel" aria-live="polite"></div></div>
+ <div style="text-align:center;max-width:720px;margin:0 auto 22px"><p class="kick">Explora tu vehículo</p><h2>Elige tu vehículo y toca cada zona</h2><div class="orn">✦</div></div>
+ <div class="x-vtabs" role="tablist">{XT}</div>
+ <div class="x-explore"><div><div class="x-van"><div class="x-stage">{XS}</div><span class="x-floor"></span></div><div class="x-dots" id="xdots"></div></div><div class="x-panel" id="xpanel" aria-live="polite"></div></div>
 </div></section>
 
 <section class="band alt"><div class="wrap">
@@ -593,6 +595,25 @@ f"""<link rel="stylesheet" href="css/v2.css?v=1">
   <a class="x-c3" href="servicios.html"><div class="bg" style="background-image:url(img/tapiceria.webp)"></div><span class="tag">Tapicerías</span><div class="in"><b>Tapicerías</b><span>Sofás, cojines y asientos</span></div><i class="shine"></i></a>
   <a class="x-c3" href="servicios.html"><div class="bg" style="background-image:url(img/ozono.webp)"></div><span class="tag">Ozono</span><div class="in"><b>Tratamiento de ozono</b><span>Fuera olores y bacterias</span></div><i class="shine"></i></a>
  </div>
+</div></section>
+
+<section class="band alt" id="pasos"><div class="wrap">
+ <div style="text-align:center;max-width:720px;margin:0 auto 26px"><p class="kick">Tu presupuesto</p><h2>Tu precio en 4 pasos, en 1 minuto</h2><div class="orn">✦</div></div>
+ <div class="x-steps4">
+  <ol class="x-sl">
+   <li data-k="0"><b>Elige tu vehículo</b><span>Autocaravana, camper, caravana, coche…</span><i class="bar"></i></li>
+   <li data-k="1"><b>Elige la limpieza</b><span>Mantenimiento, estándar o intensiva</span><i class="bar"></i></li>
+   <li data-k="2"><b>Extras y lugar</b><span>Ozono, tapicerías, a domicilio o en nuestra base</span><i class="bar"></i></li>
+   <li data-k="3"><b>Precio al momento</b><span>Lo envías y te llega a tu correo y a tu área</span><i class="bar"></i></li>
+  </ol>
+  <div class="x-sv">
+   <div class="x-sp" data-k="0"><div class="x-vg"><figure><img src="img/v-autocaravana.webp" alt=""><figcaption>Autocaravana</figcaption></figure><figure><img src="img/v-camper.webp" alt=""><figcaption>Camper</figcaption></figure><figure><img src="img/v-caravana.webp" alt=""><figcaption>Caravana</figcaption></figure><figure><img src="img/v-furgoneta.webp" alt=""><figcaption>Furgoneta</figcaption></figure></div></div>
+   <div class="x-sp" data-k="1"><div class="x-lv3"><div><small>Para mantener</small><b>Manteni&shy;miento</b></div><div class="hot"><em>La más pedida</em><small>Completa</small><b>Estándar</b></div><div><small>A fondo</small><b>Intensiva</b></div></div></div>
+   <div class="x-sp" data-k="2"><div class="x-chipz"><span>+ Ozono</span><span>+ Tapicerías</span><span>+ Exterior básico</span><span>+ Frigorífico muy sucio</span></div><div class="x-place"><span>🏠 A domicilio</span><span>📍 Base San Martín de la Vega</span><span>🏟️ Recinto de Alcalá</span></div></div>
+   <div class="x-sp" data-k="3"><div class="x-price"><small>Total con IVA</small><b><span class="x-count" data-to="249">0</span> €</b><p>Con cuenta: −10 % en tu primera limpieza</p><div class="x-sent">✓ Solicitud enviada · te llega al correo</div><p class="x-ej">Precio de ejemplo</p></div></div>
+  </div>
+ </div>
+ <div class="cta" style="justify-content:center;margin-top:22px"><a class="btn b-gold" href="presupuesto.html">Calcular mi precio ahora</a></div>
 </div></section>
 
 <section class="band"><div class="wrap x-scan">
