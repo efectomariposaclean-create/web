@@ -1,0 +1,91 @@
+/* Efecto Mariposa · diseño v2: profundidad, partículas e interacción */
+(function(){
+"use strict";
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const fine=matchMedia("(pointer: fine)").matches;
+
+/* ---------- Hero: capas con profundidad ---------- */
+const scene=$(".x-scene");
+if(scene&&!calm){
+  const L=$$(".x-layer");let tx=0,ty=0,cx=0,cy=0,raf=0;
+  const apply=()=>{cx+=(tx-cx)*.12;cy+=(ty-cy)*.12;L.forEach(l=>{const d=+l.dataset.d||0;l.style.transform=`translate3d(${cx*d}px,${cy*d}px,0) rotateY(${cx*d*.04}deg) rotateX(${-cy*d*.04}deg)`});if(Math.abs(tx-cx)+Math.abs(ty-cy)>.05)raf=requestAnimationFrame(apply);else raf=0};
+  const set=(x,y)=>{tx=x;ty=y;if(!raf)raf=requestAnimationFrame(apply)};
+  const hero=$(".x-hero");
+  hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();set((e.clientX-r.left)/r.width*2-1,(e.clientY-r.top)/r.height*2-1)});
+  hero.addEventListener("pointerleave",()=>set(0,0));
+  addEventListener("deviceorientation",e=>{if(e.gamma==null)return;set(Math.max(-1,Math.min(1,e.gamma/25)),Math.max(-1,Math.min(1,(e.beta-45)/25)))},{passive:true});
+}
+
+/* ---------- Pompas de jabón ---------- */
+const cv=$(".x-bubbles");
+if(cv&&!calm){
+  const ctx=cv.getContext("2d");let W,H,B=[],run=true;
+  const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)};
+  size();addEventListener("resize",size);
+  const n=innerWidth<700?10:34;
+  for(let i=0;i<n;i++)B.push({x:Math.random()*W,y:Math.random()*H,r:4+Math.random()*16,s:.2+Math.random()*.6,w:Math.random()*6.28,h:Math.random()*360});
+  const io=new IntersectionObserver(es=>{run=es[0].isIntersecting;if(run)tick()});io.observe(cv);
+  function tick(){if(!run)return;ctx.clearRect(0,0,W,H);
+    for(const b of B){b.y-=b.s;b.w+=.02;b.x+=Math.sin(b.w)*.4;if(b.y<-30){b.y=H+30;b.x=Math.random()*W}
+      const g=ctx.createRadialGradient(b.x-b.r*.35,b.y-b.r*.35,b.r*.1,b.x,b.y,b.r);
+      g.addColorStop(0,"rgba(255,255,255,.55)");g.addColorStop(.6,`hsla(${b.h},80%,85%,.08)`);g.addColorStop(1,`hsla(${(b.h+60)%360},90%,80%,.35)`);
+      ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,6.283);ctx.fillStyle=g;ctx.fill();ctx.lineWidth=1;ctx.strokeStyle="rgba(255,255,255,.35)";ctx.stroke()}
+    requestAnimationFrame(tick)}
+  tick();
+}
+
+/* ---------- Explorador de la autocaravana ---------- */
+const Z={
+ cab:["Cabina","Donde empieza cada viaje.",["Salpicadero, volante y mandos","Asientos y alfombrillas","Cristales por dentro","Rincones y portaobjetos"],[1,1,1,0]],
+ salon:["Salón y tapicerías","El corazón de la autocaravana.",["Aspirado de sofás y cojines","Mesa, armarios y superficies","Tapicerías a fondo y desmontaje de asientos (intensiva)","Ventanas por dentro"],[1,1,1,0]],
+ cocina:["Cocina","Grasa fuera, todo listo para cocinar.",["Fogones y encimera desengrasados","Fregadero y grifería","Armarios y superficies","Paredes y rincones"],[1,1,1,0]],
+ frigo:["Frigorífico","Limpio y sin olores.",["Interior, baldas y juntas","Limpieza normal incluida desde la estándar","Si está muy sucio: extra «frigorífico con exceso de suciedad»"],[0,1,1,0]],
+ bano:["Baño","Higiene de verdad, no solo a la vista.",["Inodoro, lavabo y plato de ducha","Mamparas y juntas","Espejos y armarios","Suelo y rincones"],[1,1,1,0]],
+ dormi:["Dormitorio","Para dormir como en casa.",["Colchón y bases aspirados","Armarios y altillos","Ventanas por dentro","Suelo y rincones"],[1,1,1,0]],
+ techo:["Techo y placas solares","Lo que no se ve, también.",["Techo lavado y secado","Placas solares y claraboyas (exterior intensivo)","Juntas y marcos (exterior intensivo)"],[0,0,0,1]],
+ carro:["Carrocería y llantas","Por fuera, impecable.",["Lavado a presión y secado","Llantas y pasos de rueda","Mosquitos y chorretones (intensivo)","Solo limpieza: no reparamos chapa ni pulimos"],[0,0,0,1]],
+ ozono:["Tratamiento de ozono","Adiós a olores y bacterias.",["Elimina olores de humedad, tabaco o mascotas","Llega a donde no llega el trapo","Incluido en la intensiva; en las demás, como extra"],[0,0,1,0]]
+};
+const LV=["Mantenimiento","Estándar","Intensiva","Exterior"];
+const order=Object.keys(Z);
+const panel=$("#xpanel");
+if(panel){
+  let cur="cab",auto=null;
+  const dots=$("#xdots");
+  dots.innerHTML=order.map((k,i)=>`<button type="button" data-z="${k}">${i+1}. ${Z[k][0]}</button>`).join("");
+  const show=k=>{cur=k;const z=Z[k],n=order.indexOf(k)+1;
+    panel.innerHTML=`<div class="fade"><h3><span class="num">${n}</span>${z[0]}</h3><p style="margin:0;color:var(--soft)">${z[1]}</p><ul>${z[2].map(t=>`<li>${t}</li>`).join("")}</ul><p class="tiny" style="margin:0 0 6px;color:var(--soft)">Incluido en:</p><div class="x-lvls">${LV.map((l,i)=>`<span class="x-lvl${z[3][i]?"":" no"}">${l}</span>`).join("")}</div><a class="btn b-gold" style="margin-top:18px" href="presupuesto.html">Calcular mi precio</a></div>`;
+    $$(".x-hot,.x-zone,#xdots button").forEach(e=>e.classList.toggle("on",e.dataset.z===k))};
+  const stop=()=>{clearInterval(auto);auto=null};
+  $$(".x-hot,.x-zone").forEach(e=>{e.addEventListener("click",()=>{stop();show(e.dataset.z)});e.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();stop();show(e.dataset.z)}});if(fine)e.addEventListener("mouseenter",()=>{stop();show(e.dataset.z)})});
+  dots.addEventListener("click",e=>{const b=e.target.closest("button");if(b){stop();show(b.dataset.z)}});
+  show(cur);
+  if(!calm){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!auto&&auto!==false){auto=setInterval(()=>show(order[(order.indexOf(cur)+1)%order.length]),3600)}else if(!es[0].isIntersecting&&auto){clearInterval(auto);auto=null}});io.observe(panel)}
+}
+
+/* ---------- Escáner ---------- */
+const chk=$$(".x-check li"),meter=$(".x-meter b");
+if(chk.length){
+  let i=0;const step=()=>{if(i===0)chk.forEach(c=>c.classList.remove("ok"));if(i<chk.length)chk[i].classList.add("ok");i=(i+1)%(chk.length+2);meter.style.width=Math.min(100,(Math.min(i,chk.length))/chk.length*100)+"%"};
+  if(calm){chk.forEach(c=>c.classList.add("ok"));meter.style.width="100%"}else setInterval(step,900);
+  const sp=$(".x-scanimg");if(sp&&!calm)for(let k=0;k<9;k++){const s=document.createElement("i");s.className="x-spark";s.style.left=(8+Math.random()*84)+"%";s.style.top=(8+Math.random()*84)+"%";s.style.animationDelay=(Math.random()*4.5)+"s";sp.appendChild(s)}
+}
+
+/* ---------- Móvil del área de clientes ---------- */
+const tabs=$$(".x-tab"),scs=$$(".x-sc");
+if(tabs.length){
+  let k=0,t=null;
+  const go=n=>{k=n;tabs.forEach(b=>b.classList.toggle("on",+b.dataset.s===n));scs.forEach(s=>s.classList.toggle("on",+s.dataset.s===n));tabs.forEach(b=>{const bar=b.querySelector(".bar");if(bar){bar.style.animation="none";bar.offsetWidth;bar.style.animation=""}})};
+  const loop=()=>{clearInterval(t);if(!calm)t=setInterval(()=>go((k+1)%scs.length),5000)};
+  tabs.forEach(b=>b.addEventListener("click",()=>{go(+b.dataset.s);loop()}));
+  go(0);loop();
+  const ph=$(".x-phone"),sec=$(".x-app");
+  if(ph&&fine&&!calm){sec.addEventListener("pointermove",e=>{const r=sec.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ph.style.transform=`rotateY(${x*24}deg) rotateX(${-y*14}deg)`});sec.addEventListener("pointerleave",()=>ph.style.transform="")}
+}
+
+/* ---------- Tarjetas 3D ---------- */
+if(fine&&!calm)$$(".x-c3").forEach(c=>{
+  c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transform=`rotateY(${(x-.5)*18}deg) rotateX(${(.5-y)*14}deg) translateZ(10px)`;c.style.setProperty("--mx",x*100+"%");c.style.setProperty("--my",y*100+"%")});
+  c.addEventListener("pointerleave",()=>c.style.transform="")});
+})();
