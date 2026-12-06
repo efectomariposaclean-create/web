@@ -18,22 +18,20 @@ if(scene&&!calm){
 }
 
 /* ---------- Pompas de jabón ---------- */
-const cv=$(".x-bubbles");
-if(cv&&!calm){
-  const ctx=cv.getContext("2d");let W,H,B=[],run=true;
+if(!calm)$$(".x-bubbles").forEach(cv=>{
+  const ctx=cv.getContext("2d");let W,H,B=[],run=false;
   const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0)};
   size();addEventListener("resize",size);
-  const n=innerWidth<700?10:34;
+  const n=Math.round((innerWidth<700?10:30)*(cv.closest(".pagehead")?.6:1));
   for(let i=0;i<n;i++)B.push({x:Math.random()*W,y:Math.random()*H,r:4+Math.random()*16,s:.2+Math.random()*.6,w:Math.random()*6.28,h:Math.random()*360});
-  const io=new IntersectionObserver(es=>{run=es[0].isIntersecting;if(run)tick()});io.observe(cv);
-  function tick(){if(!run)return;ctx.clearRect(0,0,W,H);
+  const tick=()=>{if(!run)return;ctx.clearRect(0,0,W,H);
     for(const b of B){b.y-=b.s;b.w+=.02;b.x+=Math.sin(b.w)*.4;if(b.y<-30){b.y=H+30;b.x=Math.random()*W}
       const g=ctx.createRadialGradient(b.x-b.r*.35,b.y-b.r*.35,b.r*.1,b.x,b.y,b.r);
       g.addColorStop(0,"rgba(255,255,255,.55)");g.addColorStop(.6,`hsla(${b.h},80%,85%,.08)`);g.addColorStop(1,`hsla(${(b.h+60)%360},90%,80%,.35)`);
       ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,6.283);ctx.fillStyle=g;ctx.fill();ctx.lineWidth=1;ctx.strokeStyle="rgba(255,255,255,.35)";ctx.stroke()}
-    requestAnimationFrame(tick)}
-  tick();
-}
+    requestAnimationFrame(tick)};
+  new IntersectionObserver(es=>{const was=run;run=es[0].isIntersecting;if(run&&!was)tick()}).observe(cv);
+});
 
 /* ---------- Explorador de vehículos ---------- */
 const MHL=["Mantenimiento","Estándar","Intensiva","Exterior"],CL=["Interior básico","Intensivo","Exterior"];
@@ -102,7 +100,7 @@ if(panel){
     e.addEventListener("keydown",ev=>{if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();stop();show(e.dataset.z)}});
     if(fine)e.addEventListener("mouseenter",()=>{stop();show(e.dataset.z)})}));
   dots.addEventListener("click",e=>{const b=e.target.closest("button");if(b){stop();show(b.dataset.z)}});
-  setVeh("auto");
+  setVeh($(".x-veh").dataset.v);
   if(!calm){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!auto&&!stopped){auto=setInterval(()=>{const K=keys();show(K[(K.indexOf(cur)+1)%K.length])},3600)}else if(!es[0].isIntersecting&&auto){clearInterval(auto);auto=null}});io.observe(panel)}
   /* profundidad 3D del escenario */
   const stage=$(".x-stage");
@@ -144,6 +142,34 @@ if(tabs.length){
   const ph=$(".x-phone"),sec=$(".x-app");
   if(ph&&fine&&!calm){sec.addEventListener("pointermove",e=>{const r=sec.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;ph.style.transform=`rotateY(${x*24}deg) rotateX(${-y*14}deg)`});sec.addEventListener("pointerleave",()=>ph.style.transform="")}
 }
+
+/* ---------- Profundidad en tarjetas de todas las páginas ---------- */
+if(fine&&!calm)$$(".lv,.levels article,.card,.bcard,.x-tilt").forEach(c=>{if(c.closest(".x-c3"))return;c.classList.add("x-tilt");
+  c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*8}deg) rotateX(${-y*8}deg) translateY(-4px)`});
+  c.addEventListener("pointerleave",()=>c.style.transform="")});
+
+/* ---------- Guía de pasos en la calculadora ---------- */
+const calcF=$("#calc"),cfg=$("#cfg");
+if(calcF&&cfg){
+  const ST=[["🚐","Vehículo","Elige tu vehículo y su tamaño: cuanto más grande, más horas de trabajo."],["✨","Limpieza","Elige el nivel: mantenimiento, estándar o intensiva. El precio cambia al momento."],["🧴","Extras y lugar","Añade ozono, tapicerías o extras, y dinos dónde lo hacemos."],["📩","Tus datos","Déjanos tus datos y envíalo: te llega al correo y a tu área."]];
+  const G=document.createElement("div");G.className="x-guide";G.innerHTML=ST.map((s,i)=>`<button type="button" data-g="${i}"><i>${s[0]}</i>${s[1]}</button>`).join("")+'<p class="x-gtip"></p>';
+  calcF.parentNode.insertBefore(G,calcF);
+  const of=h=>{const t=h.textContent.toLowerCase();if(/veh|tamaño|gama|bono|antig/.test(t))return 0;if(/limpieza interior|servicio|cómo está|exterior/.test(t))return 1;return 2};
+  let cur=-1;
+  const mark=n=>{if(n===cur)return;cur=n;G.querySelectorAll("button").forEach((b,i)=>{b.classList.toggle("on",i===n);b.classList.toggle("ok",i<n)});G.querySelector(".x-gtip").textContent=ST[n][2]};
+  const targets=()=>[...cfg.querySelectorAll(".qh")].map(h=>[h,of(h)]).concat([[$("#fdata")||$("#sendBtn"),3]]).filter(x=>x[0]);
+  const upd=()=>{let n=0;const y=innerHeight*.45;for(const [el,k] of targets()){if(el.getBoundingClientRect().top<y)n=k}mark(n)};
+  addEventListener("scroll",upd,{passive:true});new MutationObserver(upd).observe(cfg,{childList:true,subtree:true});upd();
+  G.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=+b.dataset.g;const t=targets().find(x=>x[1]===k);if(t)scrollTo({top:t[0].getBoundingClientRect().top+scrollY-170,behavior:calm?"auto":"smooth"})});
+}
+
+/* ---------- Tarjeta regalo en 3D con brillo ---------- */
+const gc=$(".gcard");
+if(gc&&!calm){gc.classList.add("x-gc");const sh=document.createElement("i");sh.className="x-gshine";gc.appendChild(sh);
+  const set=(x,y)=>{gc.style.transform=`perspective(900px) rotateY(${x*22}deg) rotateX(${-y*16}deg)`;gc.style.setProperty("--gx",(x+.5)*100+"%");gc.style.setProperty("--gy",(y+.5)*100+"%")};
+  if(fine){gc.addEventListener("pointermove",e=>{const r=gc.getBoundingClientRect();set((e.clientX-r.left)/r.width-.5,(e.clientY-r.top)/r.height-.5)});gc.addEventListener("pointerleave",()=>set(0,0))}
+  else addEventListener("deviceorientation",e=>{if(e.gamma!=null)set(Math.max(-.5,Math.min(.5,e.gamma/40)),Math.max(-.5,Math.min(.5,(e.beta-45)/40)))},{passive:true});
+  set(0,0)}
 
 /* ---------- Tarjetas 3D ---------- */
 if(fine&&!calm)$$(".x-c3").forEach(c=>{

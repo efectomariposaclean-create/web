@@ -45,7 +45,8 @@ def page(fn, title, desc, body, ld=(), active=None):
 <link rel="icon" href="img/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261128b">
+<link rel="stylesheet" href="css/site.css?v=20261206">
+<link rel="stylesheet" href="css/v2.css?v=20261206">
 {lds}
 </head>
 <body>
@@ -72,7 +73,8 @@ def page(fn, title, desc, body, ld=(), active=None):
  <div class="fbot"><span>© 2026 Efecto Mariposa Clean · Comunidad de Madrid</span><span>Limpieza profunda · sin reparaciones, chapa ni pulidos · <a href="privacidad.html" style="display:inline">Privacidad</a></span></div>
 </footer>
 <a class="wa" data-wa="Hola, quería información sobre la limpieza de mi vehículo." href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">{WA_SVG}</a>
-<script src="js/site.js?v=20261128b"></script>
+<script src="js/site.js?v=20261206"></script>
+<script src="js/v2.js?v=20261206" defer></script>
 </body>
 </html>
 """
@@ -95,7 +97,7 @@ CONTACT = f"""<section class="band contact" id="contacto">
 </section>"""
 
 def head(kick, h1, lead, crumbs):
-    return f"""<section class="band pagehead"><img class="wm" src="img/marca-agua.webp" alt="" aria-hidden="true"><div class="wrap" style="position:relative">
+    return f"""<section class="band pagehead x-dark"><canvas class="x-bubbles" aria-hidden="true"></canvas><i class="x-gridbg" aria-hidden="true"></i><img class="wm" src="img/marca-agua.webp" alt="" aria-hidden="true"><div class="wrap" style="position:relative;z-index:2">
  <div class="crumbs"><a href="index.html">Inicio</a> › {crumbs}</div><p class="kick">{kick}</p><h1>{h1}</h1><p class="lead">{lead}</p></div></section>"""
 
 LEVELS = """<div class="levels">
@@ -151,29 +153,123 @@ FAQ_HOME = [
  ("¿Hay suplemento por antigüedad?","En limpiezas estándar e intensivas, +10 % de 5 a 10 años y +25 % a partir de 10 años. El mantenimiento no lleva suplemento.")]
 
 # ---------------- INICIO ----------------
+
+# ---------------- Diseño v2: secciones interactivas ----------------
+exec(open("parts/v2.py").read())
+BUT = '<div class="x-butter" style="{p}"><svg viewBox="0 0 40 40"><g fill="#e7cf91"><path class="w" d="M20 20 C8 4 0 12 6 20 C0 28 8 34 20 22z"/><path class="w w2" d="M20 20 C32 4 40 12 34 20 C40 28 32 34 20 22z" fill="#fff3d1"/></g><rect x="19" y="13" width="2" height="16" rx="1" fill="#18264f"/></svg></div>'
+APPS = [("Seguimiento en directo","Mira en qué fase está tu vehículo"),("Fotos de tu limpieza","Antes y después, en tu móvil"),("Albarán con firma","Lo confirmas con el dedo"),("Monedero","Bonos, tarjetas regalo y descuentos"),("Habla con nosotros","Cambios y dudas, sin llamadas")]
+XT, XS = explore_multi()
+tabs = "".join(f'<button type="button" class="x-tab" data-s="{i}"><b>{t}</b><span>{d}</span><i class="bar"></i></button>' for i,(t,d) in enumerate(APPS))
+V2_BODY = f"""<section class="x-hero"><canvas class="x-bubbles" aria-hidden="true"></canvas>{BUT.format(p="left:8%;top:18%")}{BUT.format(p="left:58%;top:70%;animation-delay:-4s;width:26px;height:26px")}
+<div class="wrap">
+ <div><p class="kick">Limpieza profesional · Comunidad de Madrid</p>
+  <h1>Tu autocaravana, <em>como el primer día</em></h1>
+  <p class="lead">Limpiamos autocaravanas, campers y caravanas por dentro y por fuera, en tu casa o en nuestra base. Y lo sigues todo desde tu móvil.</p>
+  <div class="x-chips"><span class="x-chip">✦ Interior y exterior</span><span class="x-chip">✦ Tapicerías y ozono</span><span class="x-chip">✦ A domicilio</span><span class="x-chip">✦ Precio al momento</span></div>
+  <div class="cta"><a class="btn b-gold" href="presupuesto.html">Calcular mi precio</a><a class="btn b-ghost" href="#explora">Ver qué limpiamos</a></div></div>
+ <div class="x-scene">
+  <div class="x-layer" data-d="5"><div class="x-grid"></div></div>
+  <div class="x-layer" data-d="9"><div class="x-glow"></div></div>
+  <div class="x-layer" data-d="16">{HERO_SVG}</div>
+  <div class="x-layer" data-d="30"><span class="x-hud" style="left:6%;top:6%">Interior · <b>impecable</b></span><span class="x-hud" style="right:2%;top:22%">Olores · <b>0</b></span><span class="x-hud" style="left:38%;bottom:2%">Exterior · <b>brillo</b></span></div>
+ </div>
+</div></section>
+
+<section class="band" id="explora"><div class="wrap">
+ <div style="text-align:center;max-width:720px;margin:0 auto 22px"><p class="kick">Explora tu vehículo</p><h2>Elige tu vehículo y toca cada zona</h2><div class="orn">✦</div></div>
+ <div class="x-vtabs" role="tablist">{XT}</div>
+ <div class="x-explore"><div><div class="x-van"><div class="x-stage">{XS}</div><span class="x-floor"></span></div><div class="x-dots" id="xdots"></div></div><div class="x-panel" id="xpanel" aria-live="polite"></div></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+ <div style="text-align:center;margin-bottom:24px"><p class="kick">Servicios</p><h2>Cada detalle, a fondo</h2></div>
+ <div class="x-cards">
+  <a class="x-c3" href="servicios.html"><div class="bg" style="background-image:url(img/interior.webp)"></div><span class="tag">Interior</span><div class="in"><b>Limpieza interior</b><span>Salón, cocina, baño y dormitorio</span></div><i class="shine"></i></a>
+  <a class="x-c3" href="servicios.html"><div class="bg" style="background-image:url(img/exterior.webp)"></div><span class="tag">Exterior</span><div class="in"><b>Lavado exterior</b><span>Carrocería, techo y llantas</span></div><i class="shine"></i></a>
+  <a class="x-c3" href="servicios.html"><div class="bg" style="background-image:url(img/tapiceria.webp)"></div><span class="tag">Tapicerías</span><div class="in"><b>Tapicerías</b><span>Sofás, cojines y asientos</span></div><i class="shine"></i></a>
+  <a class="x-c3" href="servicios.html"><div class="bg" style="background-image:url(img/ozono.webp)"></div><span class="tag">Ozono</span><div class="in"><b>Tratamiento de ozono</b><span>Fuera olores y bacterias</span></div><i class="shine"></i></a>
+ </div>
+</div></section>
+
+<section class="band alt" id="pasos"><div class="wrap">
+ <div style="text-align:center;max-width:720px;margin:0 auto 26px"><p class="kick">Tu presupuesto</p><h2>Tu precio en 4 pasos, en 1 minuto</h2><div class="orn">✦</div></div>
+ <div class="x-steps4">
+  <ol class="x-sl">
+   <li data-k="0"><b>Elige tu vehículo</b><span>Autocaravana, camper, caravana, coche…</span><i class="bar"></i></li>
+   <li data-k="1"><b>Elige la limpieza</b><span>Mantenimiento, estándar o intensiva</span><i class="bar"></i></li>
+   <li data-k="2"><b>Extras y lugar</b><span>Ozono, tapicerías, a domicilio o en nuestra base</span><i class="bar"></i></li>
+   <li data-k="3"><b>Precio al momento</b><span>Lo envías y te llega a tu correo y a tu área</span><i class="bar"></i></li>
+  </ol>
+  <div class="x-sv">
+   <div class="x-sp" data-k="0"><div class="x-vg"><figure><img src="img/v-autocaravana.webp" alt=""><figcaption>Autocaravana</figcaption></figure><figure><img src="img/v-camper.webp" alt=""><figcaption>Camper</figcaption></figure><figure><img src="img/v-caravana.webp" alt=""><figcaption>Caravana</figcaption></figure><figure><img src="img/v-furgoneta.webp" alt=""><figcaption>Furgoneta</figcaption></figure></div></div>
+   <div class="x-sp" data-k="1"><div class="x-lv3"><div><small>Para mantener</small><b>Manteni&shy;miento</b></div><div class="hot"><em>La más pedida</em><small>Completa</small><b>Estándar</b></div><div><small>A fondo</small><b>Intensiva</b></div></div></div>
+   <div class="x-sp" data-k="2"><div class="x-chipz"><span>+ Ozono</span><span>+ Tapicerías</span><span>+ Exterior básico</span><span>+ Frigorífico muy sucio</span></div><div class="x-place"><span>🏠 A domicilio</span><span>📍 Base San Martín de la Vega</span><span>🏟️ Recinto de Alcalá</span></div></div>
+   <div class="x-sp" data-k="3"><div class="x-price"><small>Total con IVA</small><b><span class="x-count" data-to="249">0</span> €</b><p>Con cuenta: −10 % en tu primera limpieza</p><div class="x-sent">✓ Solicitud enviada · te llega al correo</div><p class="x-ej">Precio de ejemplo</p></div></div>
+  </div>
+ </div>
+ <div class="cta" style="justify-content:center;margin-top:22px"><a class="btn b-gold" href="presupuesto.html">Calcular mi precio ahora</a></div>
+</div></section>
+
+<section class="band"><div class="wrap x-scan">
+ <div class="x-scanimg"><img src="img/interior.webp" alt="Interior de autocaravana limpio" loading="lazy"><i class="x-beam"></i><i class="x-corner a"></i><i class="x-corner b"></i><i class="x-corner c"></i><i class="x-corner d"></i></div>
+ <div><p class="kick">Nuestro método</p><h2>Revisamos cada rincón, por orden</h2><div class="orn">✦</div>
+  <ul class="x-check"><li><i></i>Revisión inicial y fotos del estado</li><li><i></i>Aspirado de arriba abajo</li><li><i></i>Cocina y baño desengrasados y desinfectados</li><li><i></i>Superficies, cristales y suelos</li><li><i></i>Tapicerías y ozono si lo eliges</li><li><i></i>Revisión final y fotos en tu área de cliente</li></ul>
+  <p class="tiny" style="margin:0 0 6px;color:var(--soft)">Nivel de limpieza</p><div class="x-meter"><b></b></div></div>
+</div></section>
+
+<section class="band x-app"><div class="wrap">
+ <div style="text-align:center;max-width:720px;margin:0 auto 30px"><p class="kick">Área de clientes</p><h2>Tu limpieza, en tu móvil</h2><p>Sin llamadas ni papeles: lo ves todo, lo confirmas todo y lo guardas todo en un solo sitio.</p></div>
+ <div class="x-app-grid">
+  <div class="x-tabs">{tabs}</div>
+  <div style="perspective:1200px"><div class="x-phone"><div class="x-screen">
+   <div class="x-sc" data-s="0"><h4>Hola, Ana 👋</h4><div class="mut">Tu área de cliente</div>
+    <div class="x-card"><div style="display:flex;justify-content:space-between;align-items:center"><b>Autocaravana · 1234 ABC</b><span class="x-pill g">En limpieza</span></div>
+     <div class="x-steps"><i class="d"></i><i class="d"></i><i class="c"></i><i></i></div><div class="x-lbl"><span>Recibida</span><span>Interior</span><span>Exterior</span><span>Lista</span></div>
+     <div class="mut" style="margin-top:8px">Te avisamos en cuanto esté lista.</div></div>
+    <div class="x-card"><div class="mut">Próxima cita</div><b>Jueves 12 · 9:00</b><div class="mut">Base de San Martín de la Vega</div></div>
+    <span class="x-btn g">Pedir otra limpieza</span></div>
+   <div class="x-sc" data-s="1"><h4>Fotos de tu limpieza</h4><div class="mut">Autocaravana · 1234 ABC</div>
+    <div class="x-ph"><div style="background-image:url(img/interior.webp)"><span>Salón</span></div><div style="background-image:url(img/tapiceria.webp)"><span>Tapicería</span></div><div style="background-image:url(img/exterior.webp)"><span>Exterior</span></div><div style="background-image:url(img/ozono.webp)"><span>Ozono</span></div></div>
+    <div class="mut" style="margin-top:10px">Las fotos se quedan 30 días en tu área.</div></div>
+   <div class="x-sc" data-s="2"><h4>Albarán del servicio</h4><div class="mut">Autocaravana · 1234 ABC</div>
+    <div class="x-card"><div style="display:flex;justify-content:space-between"><span>Limpieza interior estándar</span><span class="x-pill">Hecho</span></div><div style="display:flex;justify-content:space-between;margin-top:6px"><span>Exterior básico</span><span class="x-pill">Hecho</span></div></div>
+    <div class="x-card"><div class="mut">Firma del cliente</div><svg class="x-sig" viewBox="0 0 240 70" style="width:100%;height:70px"><path d="M10,50 C30,10 40,60 60,35 S90,20 100,45 S130,60 140,30 S170,20 180,40 S215,55 230,25" fill="none" stroke="#18264f" stroke-width="3" stroke-linecap="round"/></svg></div>
+    <span class="x-btn">Confirmar albarán</span></div>
+   <div class="x-sc" data-s="3"><h4>Monedero</h4><div class="mut">Tus bonos, tarjetas y descuentos</div>
+    <div class="x-card"><div style="display:flex;justify-content:space-between"><b>Bono Temporadas</b><span class="x-pill g">Activo</span></div><div class="x-visits"><i class="u"></i><i></i><i></i><i></i></div><div class="mut" style="margin-top:6px">Quedan 3 de 4 visitas</div></div>
+    <div class="x-card"><div style="display:flex;justify-content:space-between"><b>Tarjeta regalo</b><span class="x-pill">Sin usar</span></div><div class="mut">VR2026001 · 250 €</div></div>
+    <div class="x-card"><b>−10 % de bienvenida</b><div class="mut">En tu primer servicio desde 150 €</div></div></div>
+   <div class="x-sc" data-s="4"><h4>Mi solicitud</h4><div class="mut">S2026-012 · Efecto Mariposa</div>
+    <div class="x-bubble me">¿Podéis venir el jueves por la mañana?</div><div class="x-bubble em">¡Claro! Te lo dejamos el jueves 12 a las 9:00 ✅</div><div class="x-bubble me">Perfecto, ¡gracias! 🙌</div>
+    <div class="x-card" style="display:flex;gap:8px;align-items:center"><span class="mut" style="flex:1">Escribe un mensaje…</span><b style="color:var(--gold)">➤</b></div></div>
+  </div></div><p class="x-note">Pantallas de ejemplo del área de clientes</p></div>
+  <div><h3 style="color:#fff;font-size:26px;margin-top:0">Crea tu cuenta gratis</h3><p>Y llévate un <b style="color:#e7cf91">−10 %</b> en tu primera limpieza desde 150 €.</p>
+   <div class="cta"><a class="btn b-gold" data-area href="{AREA}#registro">Crear mi cuenta</a><a class="btn b-ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" data-area href="{AREA}#entrar">Ya tengo cuenta</a></div></div>
+ </div>
+</div></section>"""
+
+def _sec(marker):
+    for part in V2_BODY.split('\n<section'):
+        if marker in part.split('\n',1)[0] or marker in part[:200]:
+            return '<section'+part if not part.startswith('<section') else part
+    raise KeyError(marker)
+SEC = {k:_sec(m) for k,m in [("hero",'class="x-hero"'),("explora",'id="explora"'),("cards",'x-cards'),("pasos",'id="pasos"'),("scan",'x-scan'),("app",'x-app')]}
+HERO_HOME = SEC["hero"].replace('<h1>Tu autocaravana, <em>como el primer día</em></h1>','<h1 class="x-h1s">Limpieza de autocaravanas, campers y caravanas <em>en Madrid</em></h1>\n  <p class="x-tagl">Tu autocaravana, como el primer día ✦</p>')
+def SEC_EXPLORE(vs=None, kick="Explora tu vehículo", h2="Elige tu vehículo y toca cada zona"):
+    t, s = explore_multi(vs)
+    tabs_html = f'<div class="x-vtabs" role="tablist">{t}</div>' if (vs is None or len(vs) > 1) else ''
+    return f"""<section class="band" id="explora"><div class="wrap">
+ <div style="text-align:center;max-width:720px;margin:0 auto 22px"><p class="kick">{kick}</p><h2>{h2}</h2><div class="orn">✦</div></div>
+ {tabs_html}
+ <div class="x-explore"><div><div class="x-van"><div class="x-stage">{s}</div><span class="x-floor"></span></div><div class="x-dots" id="xdots"></div></div><div class="x-panel" id="xpanel" aria-live="polite"></div></div>
+</div></section>"""
+
 page("index.html","Limpieza de autocaravanas y campers en Madrid | Efecto Mariposa Clean",
  "Limpieza profesional de autocaravanas, campers y caravanas en Madrid: mantenimiento, estándar e intensiva, exterior, tapicerías y ozono. Calcula tu precio al momento.",
-f"""<section class="band hero"><div class="wrap hero-grid">
- <div class="rv"><p class="kick">Limpieza profesional · Comunidad de Madrid</p>
-  <h1>Limpieza de autocaravanas, campers y caravanas en Madrid</h1>
-  <p class="tag">Cuidamos tu hogar sobre ruedas</p>
-  <p class="lead">Dejamos tu vehículo impecable por dentro y por fuera para que el próximo viaje empiece como se merece. Precio claro al momento y tres niveles de limpieza para cada necesidad.</p>
-  <div class="cta"><a class="btn b-gold" href="presupuesto.html">Calcula tu precio en 1 minuto</a><a class="btn b-ghost" href="#recomendador">¿Qué limpieza necesito?</a></div>
-  <ul class="trust"><li>A domicilio o con cita</li><li>Precios cerrados con IVA</li><li>Ozono y tapicerías</li><li>Bonos con hasta un 12 % menos</li></ul></div>
- <div class="collage rv"><img class="wm" src="img/marca-agua.webp" alt="" aria-hidden="true">
-  <div class="ph ph1"><img src="img/exterior.webp" alt="Lavado exterior profesional de una autocaravana" width="1100" height="1100"></div>
-  <div class="ph ph2"><img src="img/interior.webp" alt="Interior de autocaravana limpio" width="1100" height="1100" loading="lazy"></div>
-  <div class="ptag"><span>Interior desde</span><b>149 €</b><span>IVA incluido</span></div></div>
-</div></section>
+f"""{HERO_HOME}
 {STRIP}
 {PROMO}
-<section class="band"><div class="wrap">
- <p class="kick">Elige tu vehículo</p><h2>Trabajamos con todo tipo de casas sobre ruedas</h2><div class="orn">✦</div>
- <div class="grid">
-  <a class="card rv" href="presupuesto.html#v-cmed" style="text-decoration:none"><figure class="contain"><img src="img/v-camper.webp" alt="Camper, furgoneta camperizada" loading="lazy"></figure><div class="in"><h3>Camper</h3><p>Mini, mediana o gran camper.</p><div class="price"><small>Interior desde</small> 149 €</div><span class="more">Calcular precio →</span></div></a>
-  <a class="card rv" href="presupuesto.html#v-carp" style="text-decoration:none"><figure class="contain"><img src="img/v-caravana.webp" alt="Caravana" loading="lazy"></figure><div class="in"><h3>Caravana</h3><p>Pequeña o grande.</p><div class="price"><small>Interior desde</small> 169 €</div><span class="more">Calcular precio →</span></div></a>
-  <a class="card rv" href="presupuesto.html#v-perf" style="text-decoration:none"><figure class="contain"><img src="img/v-autocaravana.webp" alt="Autocaravana" loading="lazy"></figure><div class="in"><h3>Autocaravana</h3><p>Perfilada, capuchina o integral.</p><div class="price"><small>Interior desde</small> 189 €</div><span class="more">Calcular precio →</span></div></a>
- </div></div></section>
+{SEC['explora']}
 <section class="band alt"><div class="wrap">
  <p class="kick">Niveles de limpieza</p><h2>Tres niveles, una limpieza para cada momento</h2><div class="orn">✦</div>
  <p class="lead">No todas las autocaravanas necesitan lo mismo. Elige según cómo está la tuya, o deja que te recomendemos.</p>
@@ -185,6 +281,10 @@ f"""<section class="band hero"><div class="wrap hero-grid">
  <p class="lead">Tres preguntas y te decimos qué te conviene: limpieza suelta o bono, y qué nivel.</p>
  {QUIZ}
 </div></section>
+{SEC['pasos']}
+{SEC['cards']}
+{SEC['scan']}
+{SEC['app']}
 <section class="band alt"><div class="wrap split">
  <div class="rv"><p class="kick">Extras</p><h2>Ozono, tapicerías y colchones</h2><div class="orn">✦</div>
   <p class="lead">Añade lo que necesites: ozono contra olores (49 €, incluido en la intensiva), tapicerías, colchones, recuperación de plásticos exteriores y frigorífico con exceso de suciedad.</p>
@@ -215,7 +315,7 @@ FAQ_SERV = [("¿Qué nivel de limpieza necesito?","Si está cuidada, estándar. 
  ("¿Qué no incluye?","No hacemos reparaciones ni garantizamos eliminar manchas permanentes. La suciedad extraordinaria se valora antes.")]
 page("servicios.html","Servicios de limpieza de autocaravanas y campers | Efecto Mariposa Clean",
  "Qué incluye cada limpieza: mantenimiento, estándar e intensiva, exterior básico e intensivo, ozono, tapicerías y colchones. Precios con IVA y cuál te recomendamos.",
- head("Servicios","Qué incluye cada limpieza","Tres niveles de limpieza interior, dos de exterior y extras a medida. Aquí ves qué incluye cada uno y cuál te recomendamos según cómo uses tu vehículo.","Servicios") + f"""
+ head("Servicios","Qué incluye cada limpieza","Tres niveles de limpieza interior, dos de exterior y extras a medida. Aquí ves qué incluye cada uno y cuál te recomendamos según cómo uses tu vehículo.","Servicios") + SEC_EXPLORE() + SEC['scan'] + f"""
 <section class="band"><div class="wrap"><p class="kick">Limpieza interior</p><h2>Elige el nivel</h2><div class="orn">✦</div>{LEVELS}</div></section>
 <section class="band alt"><div class="wrap"><p class="kick">Comparativa</p><h2>Qué incluye cada nivel</h2>
  <div class="scroll" style="margin-top:24px"><table><thead><tr><th>Incluye</th><th style="text-align:center">Mantenimiento</th><th style="text-align:center">Estándar</th><th style="text-align:center">Intensivo</th></tr></thead><tbody>
@@ -316,7 +416,7 @@ page("bonos.html","Bonos de mantenimiento para autocaravanas | Efecto Mariposa C
  <div class="controls"><label class="f" for="bveh" style="margin:0">Vehículo</label><select id="bveh"></select>
   <div class="seg" id="bgseg" role="group" aria-label="Gama"><button type="button" data-g="estandar" aria-pressed="true">Gama estándar</button><button type="button" data-g="intensiva" aria-pressed="false">Gama intensiva</button></div></div>
  <div class="bonos" id="bcards"></div>
- <p class="note" style="margin-top:12px">Precios finales con IVA incluido para vehículos de hasta 5 años (la antigüedad se ajusta en la calculadora). Los bonos se piden desde tu área de clientes.</p></div></section>
+ <p class="note" style="margin-top:12px">Precios finales con IVA incluido para vehículos de hasta 5 años (la antigüedad se ajusta en la calculadora). Los bonos se piden desde tu área de clientes.</p></div></section>""" + SEC["app"] + """
 """ + PROMO + """
 <section class="band alt"><div class="wrap split">
  <div><p class="kick">Elige tu gama</p><h2>Estándar o intensiva</h2><div class="orn">✦</div>
@@ -390,8 +490,8 @@ page("tarjeta-regalo.html","Tarjeta regalo para autocaravanas y campers | Efecto
  <ol class="proc"><li><h3>Nos la pides</h3><p>Eliges tarjeta, formato y dedicatoria, y nos la envías. Pagas por Bizum o transferencia.</p></li><li><h3>La recibes</h3><p>En cuanto confirmamos el pago, creamos su código. Digital, por correo; impresa, en caja regalo.</p></li><li><h3>La disfruta</h3><p>Quien la recibe pide su presupuesto en la web o en su área de clientes, escribe su código y se le descuenta del total.</p></li></ol></div></section>""")
 
 # ---------------- SEO: AUTOCARAVANAS / CAMPER / OZONO ----------------
-def seo_page(fn, title, desc, kick, h1, lead, crumbs, img, intro_h, intro, faqs, hashv):
-    page(fn, title, desc, head(kick,h1,lead,crumbs) + f"""
+def seo_page(fn, title, desc, kick, h1, lead, crumbs, img, intro_h, intro, faqs, hashv, exv=None):
+    page(fn, title, desc, head(kick,h1,lead,crumbs) + (SEC_EXPLORE([exv],"Explora tu vehículo","Toca cada zona y mira lo que limpiamos") if exv else SEC['scan']) + f"""
 <section class="band"><div class="wrap split">
  <div><p class="kick">{kick}</p><h2>{intro_h}</h2><div class="orn">✦</div>{intro}
   <div class="cta"><a class="btn b-gold" href="presupuesto.html#{hashv}">Calcular mi precio</a><a class="btn b-ghost" data-wa="Hola, quería presupuesto para limpiar mi vehículo." href="#" target="_blank" rel="noopener">WhatsApp</a></div></div>
@@ -409,7 +509,7 @@ seo_page("limpieza-autocaravanas-madrid.html","Limpieza de autocaravanas en Madr
  "<p class='lead'>Una autocaravana es mucho más que un vehículo: es tu casa en ruta. Por eso la limpiamos como si fuera nuestra, de la cabina a la cama, pasando por la cocina, el baño y cada hueco.</p><p class='lead'>Interior estándar desde 269 € en perfilada, 289 € en capuchina y 309 € en integral. Intensivo, con tapicerías y ozono incluidos, desde 449 €.</p>",
  [("¿Cuánto cuesta limpiar una autocaravana en Madrid?","Interior estándar: perfilada 269 €, capuchina 289 €, integral 309 €, IVA incluido. Con exterior básico: 358 €, 388 € y 418 €."),
   ("¿Limpiáis la capuchina y la cama de la cabina?","Sí, entra en la limpieza interior. Los colchones por extracción son un extra: 69 € individual y 99 € doble."),
-  ("¿Cada cuánto conviene limpiarla?","Al menos antes y después de la temporada. Si la usas a menudo, el bono Temporadas (4 al año) es el más elegido.")],"v-perf")
+  ("¿Cada cuánto conviene limpiarla?","Al menos antes y después de la temporada. Si la usas a menudo, el bono Temporadas (4 al año) es el más elegido.")],"v-perf","auto")
 seo_page("limpieza-camper-madrid.html","Limpieza de campers y furgonetas camperizadas en Madrid | Efecto Mariposa Clean",
  "Limpieza profesional de campers y furgonetas camperizadas en Madrid. Mini, mediana o gran camper. Interior desde 149 € con IVA, exterior y ozono.",
  "Campers · Madrid","Limpieza de campers en Madrid","Mini, mediana o gran camper: la dejamos lista para la próxima escapada, por dentro y por fuera.","Campers en Madrid",
@@ -417,7 +517,7 @@ seo_page("limpieza-camper-madrid.html","Limpieza de campers y furgonetas camperi
  "<p class='lead'>En una camper cada centímetro cuenta, y la suciedad se nota enseguida: arena, pelos, olor a cerrado. Limpiamos cabina, vivienda, cocina, nevera y cristales con productos profesionales.</p><p class='lead'>Interior estándar: mini camper 199 €, camper mediana 219 €, gran camper 249 €. Mantenimiento desde 149 €.</p>",
  [("¿Cuánto cuesta limpiar una camper?","Interior estándar desde 199 € (mini camper), IVA incluido. Con exterior básico, desde 248 €."),
   ("¿Quitáis el olor a perro?","La limpieza intensiva incluye tapicerías y ozono, que elimina la mayoría de olores persistentes. En la estándar puedes añadir el ozono por 49 €."),
-  ("¿Podéis venir a mi garaje?","Sí, a domicilio dentro de la Comunidad de Madrid con un suplemento del 10 %.")],"v-cmed")
+  ("¿Podéis venir a mi garaje?","Sí, a domicilio dentro de la Comunidad de Madrid con un suplemento del 10 %.")],"v-cmed","camper")
 seo_page("tratamiento-ozono.html","Tratamiento de ozono para autocaravanas y campers | Efecto Mariposa Clean",
  "Desinfección con ozono para autocaravanas, campers y caravanas en Madrid: elimina olores, bacterias y hongos. 49 € como extra; incluido en la limpieza intensiva.",
  "Ozono","Tratamiento de ozono para autocaravanas","Desinfección del habitáculo que elimina olores persistentes, bacterias y hongos. 49 € como extra, o incluido en la limpieza intensiva.","Ozono",
@@ -430,7 +530,7 @@ seo_page("tratamiento-ozono.html","Tratamiento de ozono para autocaravanas y cam
 # ---------------- SOBRE NOSOTROS ----------------
 page("sobre-nosotros.html","Sobre nosotros | Efecto Mariposa Clean",
  "Quiénes somos: limpieza profesional de autocaravanas y campers en la Comunidad de Madrid, con atención personal, productos profesionales y resultados cuidados.",
- head("Sobre nosotros","Cuidamos tu hogar sobre ruedas","Nacimos para ofrecer limpieza y detailing profesional a autocaravanas, campers y caravanas, allí donde están.","Nosotros") + """
+ head("Sobre nosotros","Cuidamos tu hogar sobre ruedas","Nacimos para ofrecer limpieza profesional a autocaravanas, campers y caravanas, allí donde están.","Nosotros") + SEC['app'] + """
 <section class="band"><div class="wrap split">
  <div><p class="kick">Nuestra historia</p><h2>Más que un vehículo</h2><div class="orn">✦</div>
   <p class="lead">Una autocaravana no es solo transporte: es donde viajas, descansas y vives tus mejores momentos. Efecto Mariposa Clean nace para cuidarla con el detalle que merece, con productos de calidad, trato cercano y servicio en toda la Comunidad de Madrid.</p>
@@ -481,7 +581,7 @@ FAQ_FLOTA=[("¿Tenéis tarifas cerradas para flotas?","Cada flota es distinta: p
  ("¿Hacéis reparaciones o pulidos?","No. Nos dedicamos a la limpieza profunda: sin reparaciones, chapa, pintura ni pulidos.")]
 page("flotas.html","Limpieza de flotas de empresa en Madrid | Efecto Mariposa Clean",
  "Limpieza profesional de flotas en Madrid: furgonetas, vehículos industriales, cabezas tractoras, autobuses y autocaravanas de alquiler. En vuestras instalaciones y con planificación.",
- head("Flotas y empresas","Limpieza de flotas en Madrid","Furgonetas, vehículos industriales, cabezas tractoras, autobuses y flotas de alquiler de autocaravanas. Vamos a vuestras instalaciones y planificamos con vosotros.","Flotas") + f"""
+ head("Flotas y empresas","Limpieza de flotas en Madrid","Furgonetas, vehículos industriales, cabezas tractoras, autobuses y flotas de alquiler de autocaravanas. Vamos a vuestras instalaciones y planificamos con vosotros.","Flotas") + SEC_EXPLORE(["furgo","camion"],"Vehículos de empresa","Toca cada zona y mira lo que limpiamos") + f"""
 <section class="band"><div class="wrap split">
  <div class="rv"><p class="kick">Para empresas</p><h2>Vuestros vehículos, siempre presentables</h2><div class="orn">✦</div>
   <p class="lead">Un vehículo limpio es la primera imagen de vuestra empresa y un lugar de trabajo más sano para quien lo conduce. Nos ocupamos de la limpieza para que vuestro equipo se centre en lo suyo.</p>
@@ -512,7 +612,7 @@ FAQ_CAB=[("¿Limpiáis la litera?","Sí: cabina, litera, salpicadero, asientos, 
  ("¿Cuánto cuesta?","Depende del estado y del número de cabezas. Para flotas preparamos una propuesta a medida.")]
 page("cabezas-tractoras.html","Limpieza de cabezas tractoras y camiones en Madrid | Efecto Mariposa Clean",
  "Limpieza profunda de cabinas de cabezas tractoras y camiones en Madrid: cabina, litera, asientos y desinfección con ozono. En vuestra campa o base.",
- head("Cabezas tractoras","Limpieza de cabezas tractoras y camiones","La cabina es la casa y la oficina del conductor. La dejamos limpia, desinfectada y sin olores, en vuestra campa o base.","<a href='flotas.html'>Flotas</a> › Cabezas tractoras") + f"""
+ head("Cabezas tractoras","Limpieza de cabezas tractoras y camiones","La cabina es la casa y la oficina del conductor. La dejamos limpia, desinfectada y sin olores, en vuestra campa o base.","<a href='flotas.html'>Flotas</a> › Cabezas tractoras") + SEC_EXPLORE(["camion"],"Cabezas tractoras","Toca cada zona de la cabina") + f"""
 <section class="band"><div class="wrap split" style="align-items:start">
  <div class="rv"><p class="kick">Qué incluye</p><h2>Cabina y litera, a fondo</h2><div class="orn">✦</div>
   <ul class="ticks"><li>Aspirado y limpieza de cabina y litera</li><li>Salpicadero, mandos, puertas y cristales interiores</li><li>Asientos y tapicerías por extracción</li><li>Desinfección con ozono contra olores</li><li>Exterior como complemento</li></ul>
@@ -544,7 +644,7 @@ FAQ_CAR=[("¿Cuánto cuesta limpiar el coche por dentro?","El interior básico v
  ("¿Venís a casa?","Sí, en la Comunidad de Madrid. Si estás lejos de nuestra zona habitual, valoramos el desplazamiento antes.")]
 page("limpieza-coches.html","Limpieza de coches y SUV a domicilio en Madrid | Efecto Mariposa Clean",
  "Limpieza interior y exterior de coches, turismos y SUV en Madrid: básica o intensiva, tapicerías, maletero y pelos de mascota. Calcula tu precio con IVA al momento.",
- head("Coches y SUV","Limpieza de coches y SUV","Interior, exterior, tapicerías y pelos de mascota. Calcula el precio de tu coche al momento.","Coches") + f"""
+ head("Coches y SUV","Limpieza de coches y SUV","Interior, exterior, tapicerías y pelos de mascota. Calcula el precio de tu coche al momento.","Coches") + SEC_EXPLORE(["coche"],"Tu coche","Toca cada zona y mira lo que limpiamos") + f"""
 <section class="band"><div class="wrap split">
  <div class="rv"><p class="kick">Precio al momento</p><h2>Calcula el precio de tu coche</h2><div class="orn">✦</div>
   <div class="scroll"><table><thead><tr><th>Servicio</th><th>Pequeño</th><th>Mediano</th><th>Grande / SUV</th></tr></thead><tbody>
@@ -558,104 +658,6 @@ page("limpieza-coches.html","Limpieza de coches y SUV a domicilio en Madrid | Ef
   <ul class="ticks"><li><b>Interior básico:</b> aspirado, polvo, superficies y cristales</li><li><b>Exterior básico:</b> prelavado, lavado a mano, llantas accesibles, aclarado y secado</li><li><b>Intensivo:</b> más detalle y suciedad habitual adherida</li><li class="no">Sin pulidos, cerámicos ni restauración</li></ul></div>
  <div><p class="kick">Preguntas</p><h2>Dudas frecuentes</h2>{faq_html(FAQ_CAR)}</div></div></section>""", ld=(faq_ld(FAQ_CAR),))
 
-# ---------------- Propuesta de diseño v2 (vista previa, sin indexar) ----------------
-exec(open("parts/v2.py").read())
-BUT = '<div class="x-butter" style="{p}"><svg viewBox="0 0 40 40"><g fill="#e7cf91"><path class="w" d="M20 20 C8 4 0 12 6 20 C0 28 8 34 20 22z"/><path class="w w2" d="M20 20 C32 4 40 12 34 20 C40 28 32 34 20 22z" fill="#fff3d1"/></g><rect x="19" y="13" width="2" height="16" rx="1" fill="#18264f"/></svg></div>'
-APPS = [("Seguimiento en directo","Mira en qué fase está tu vehículo"),("Fotos de tu limpieza","Antes y después, en tu móvil"),("Albarán con firma","Lo confirmas con el dedo"),("Monedero","Bonos, tarjetas regalo y descuentos"),("Habla con nosotros","Cambios y dudas, sin llamadas")]
-XT, XS = explore_multi()
-tabs = "".join(f'<button type="button" class="x-tab" data-s="{i}"><b>{t}</b><span>{d}</span><i class="bar"></i></button>' for i,(t,d) in enumerate(APPS))
-page("prueba-diseno.html","Propuesta de diseño | Efecto Mariposa Clean","Vista previa del nuevo diseño interactivo de Efecto Mariposa Clean.",
-f"""<link rel="stylesheet" href="css/v2.css?v=1">
-<section class="x-hero"><canvas class="x-bubbles" aria-hidden="true"></canvas>{BUT.format(p="left:8%;top:18%")}{BUT.format(p="left:58%;top:70%;animation-delay:-4s;width:26px;height:26px")}
-<div class="wrap">
- <div><p class="kick">Limpieza profesional · Comunidad de Madrid</p>
-  <h1>Tu autocaravana, <em>como el primer día</em></h1>
-  <p class="lead">Limpiamos autocaravanas, campers y caravanas por dentro y por fuera, en tu casa o en nuestra base. Y lo sigues todo desde tu móvil.</p>
-  <div class="x-chips"><span class="x-chip">✦ Interior y exterior</span><span class="x-chip">✦ Tapicerías y ozono</span><span class="x-chip">✦ A domicilio</span><span class="x-chip">✦ Precio al momento</span></div>
-  <div class="cta"><a class="btn b-gold" href="presupuesto.html">Calcular mi precio</a><a class="btn b-ghost" href="#explora">Ver qué limpiamos</a></div></div>
- <div class="x-scene">
-  <div class="x-layer" data-d="5"><div class="x-grid"></div></div>
-  <div class="x-layer" data-d="9"><div class="x-glow"></div></div>
-  <div class="x-layer" data-d="16">{HERO_SVG}</div>
-  <div class="x-layer" data-d="30"><span class="x-hud" style="left:6%;top:6%">Interior · <b>impecable</b></span><span class="x-hud" style="right:2%;top:22%">Olores · <b>0</b></span><span class="x-hud" style="left:38%;bottom:2%">Exterior · <b>brillo</b></span></div>
- </div>
-</div></section>
-
-<section class="band" id="explora"><div class="wrap">
- <div style="text-align:center;max-width:720px;margin:0 auto 22px"><p class="kick">Explora tu vehículo</p><h2>Elige tu vehículo y toca cada zona</h2><div class="orn">✦</div></div>
- <div class="x-vtabs" role="tablist">{XT}</div>
- <div class="x-explore"><div><div class="x-van"><div class="x-stage">{XS}</div><span class="x-floor"></span></div><div class="x-dots" id="xdots"></div></div><div class="x-panel" id="xpanel" aria-live="polite"></div></div>
-</div></section>
-
-<section class="band alt"><div class="wrap">
- <div style="text-align:center;margin-bottom:24px"><p class="kick">Servicios</p><h2>Cada detalle, a fondo</h2></div>
- <div class="x-cards">
-  <a class="x-c3" href="servicios.html"><div class="bg" style="background-image:url(img/interior.webp)"></div><span class="tag">Interior</span><div class="in"><b>Limpieza interior</b><span>Salón, cocina, baño y dormitorio</span></div><i class="shine"></i></a>
-  <a class="x-c3" href="servicios.html"><div class="bg" style="background-image:url(img/exterior.webp)"></div><span class="tag">Exterior</span><div class="in"><b>Lavado exterior</b><span>Carrocería, techo y llantas</span></div><i class="shine"></i></a>
-  <a class="x-c3" href="servicios.html"><div class="bg" style="background-image:url(img/tapiceria.webp)"></div><span class="tag">Tapicerías</span><div class="in"><b>Tapicerías</b><span>Sofás, cojines y asientos</span></div><i class="shine"></i></a>
-  <a class="x-c3" href="servicios.html"><div class="bg" style="background-image:url(img/ozono.webp)"></div><span class="tag">Ozono</span><div class="in"><b>Tratamiento de ozono</b><span>Fuera olores y bacterias</span></div><i class="shine"></i></a>
- </div>
-</div></section>
-
-<section class="band alt" id="pasos"><div class="wrap">
- <div style="text-align:center;max-width:720px;margin:0 auto 26px"><p class="kick">Tu presupuesto</p><h2>Tu precio en 4 pasos, en 1 minuto</h2><div class="orn">✦</div></div>
- <div class="x-steps4">
-  <ol class="x-sl">
-   <li data-k="0"><b>Elige tu vehículo</b><span>Autocaravana, camper, caravana, coche…</span><i class="bar"></i></li>
-   <li data-k="1"><b>Elige la limpieza</b><span>Mantenimiento, estándar o intensiva</span><i class="bar"></i></li>
-   <li data-k="2"><b>Extras y lugar</b><span>Ozono, tapicerías, a domicilio o en nuestra base</span><i class="bar"></i></li>
-   <li data-k="3"><b>Precio al momento</b><span>Lo envías y te llega a tu correo y a tu área</span><i class="bar"></i></li>
-  </ol>
-  <div class="x-sv">
-   <div class="x-sp" data-k="0"><div class="x-vg"><figure><img src="img/v-autocaravana.webp" alt=""><figcaption>Autocaravana</figcaption></figure><figure><img src="img/v-camper.webp" alt=""><figcaption>Camper</figcaption></figure><figure><img src="img/v-caravana.webp" alt=""><figcaption>Caravana</figcaption></figure><figure><img src="img/v-furgoneta.webp" alt=""><figcaption>Furgoneta</figcaption></figure></div></div>
-   <div class="x-sp" data-k="1"><div class="x-lv3"><div><small>Para mantener</small><b>Manteni&shy;miento</b></div><div class="hot"><em>La más pedida</em><small>Completa</small><b>Estándar</b></div><div><small>A fondo</small><b>Intensiva</b></div></div></div>
-   <div class="x-sp" data-k="2"><div class="x-chipz"><span>+ Ozono</span><span>+ Tapicerías</span><span>+ Exterior básico</span><span>+ Frigorífico muy sucio</span></div><div class="x-place"><span>🏠 A domicilio</span><span>📍 Base San Martín de la Vega</span><span>🏟️ Recinto de Alcalá</span></div></div>
-   <div class="x-sp" data-k="3"><div class="x-price"><small>Total con IVA</small><b><span class="x-count" data-to="249">0</span> €</b><p>Con cuenta: −10 % en tu primera limpieza</p><div class="x-sent">✓ Solicitud enviada · te llega al correo</div><p class="x-ej">Precio de ejemplo</p></div></div>
-  </div>
- </div>
- <div class="cta" style="justify-content:center;margin-top:22px"><a class="btn b-gold" href="presupuesto.html">Calcular mi precio ahora</a></div>
-</div></section>
-
-<section class="band"><div class="wrap x-scan">
- <div class="x-scanimg"><img src="img/interior.webp" alt="Interior de autocaravana limpio" loading="lazy"><i class="x-beam"></i><i class="x-corner a"></i><i class="x-corner b"></i><i class="x-corner c"></i><i class="x-corner d"></i></div>
- <div><p class="kick">Nuestro método</p><h2>Revisamos cada rincón, por orden</h2><div class="orn">✦</div>
-  <ul class="x-check"><li><i></i>Revisión inicial y fotos del estado</li><li><i></i>Aspirado de arriba abajo</li><li><i></i>Cocina y baño desengrasados y desinfectados</li><li><i></i>Superficies, cristales y suelos</li><li><i></i>Tapicerías y ozono si lo eliges</li><li><i></i>Revisión final y fotos en tu área de cliente</li></ul>
-  <p class="tiny" style="margin:0 0 6px;color:var(--soft)">Nivel de limpieza</p><div class="x-meter"><b></b></div></div>
-</div></section>
-
-<section class="band x-app"><div class="wrap">
- <div style="text-align:center;max-width:720px;margin:0 auto 30px"><p class="kick">Área de clientes</p><h2>Tu limpieza, en tu móvil</h2><p>Sin llamadas ni papeles: lo ves todo, lo confirmas todo y lo guardas todo en un solo sitio.</p></div>
- <div class="x-app-grid">
-  <div class="x-tabs">{tabs}</div>
-  <div style="perspective:1200px"><div class="x-phone"><div class="x-screen">
-   <div class="x-sc" data-s="0"><h4>Hola, Ana 👋</h4><div class="mut">Tu área de cliente</div>
-    <div class="x-card"><div style="display:flex;justify-content:space-between;align-items:center"><b>Autocaravana · 1234 ABC</b><span class="x-pill g">En limpieza</span></div>
-     <div class="x-steps"><i class="d"></i><i class="d"></i><i class="c"></i><i></i></div><div class="x-lbl"><span>Recibida</span><span>Interior</span><span>Exterior</span><span>Lista</span></div>
-     <div class="mut" style="margin-top:8px">Te avisamos en cuanto esté lista.</div></div>
-    <div class="x-card"><div class="mut">Próxima cita</div><b>Jueves 12 · 9:00</b><div class="mut">Base de San Martín de la Vega</div></div>
-    <span class="x-btn g">Pedir otra limpieza</span></div>
-   <div class="x-sc" data-s="1"><h4>Fotos de tu limpieza</h4><div class="mut">Autocaravana · 1234 ABC</div>
-    <div class="x-ph"><div style="background-image:url(img/interior.webp)"><span>Salón</span></div><div style="background-image:url(img/tapiceria.webp)"><span>Tapicería</span></div><div style="background-image:url(img/exterior.webp)"><span>Exterior</span></div><div style="background-image:url(img/ozono.webp)"><span>Ozono</span></div></div>
-    <div class="mut" style="margin-top:10px">Las fotos se quedan 30 días en tu área.</div></div>
-   <div class="x-sc" data-s="2"><h4>Albarán del servicio</h4><div class="mut">Autocaravana · 1234 ABC</div>
-    <div class="x-card"><div style="display:flex;justify-content:space-between"><span>Limpieza interior estándar</span><span class="x-pill">Hecho</span></div><div style="display:flex;justify-content:space-between;margin-top:6px"><span>Exterior básico</span><span class="x-pill">Hecho</span></div></div>
-    <div class="x-card"><div class="mut">Firma del cliente</div><svg class="x-sig" viewBox="0 0 240 70" style="width:100%;height:70px"><path d="M10,50 C30,10 40,60 60,35 S90,20 100,45 S130,60 140,30 S170,20 180,40 S215,55 230,25" fill="none" stroke="#18264f" stroke-width="3" stroke-linecap="round"/></svg></div>
-    <span class="x-btn">Confirmar albarán</span></div>
-   <div class="x-sc" data-s="3"><h4>Monedero</h4><div class="mut">Tus bonos, tarjetas y descuentos</div>
-    <div class="x-card"><div style="display:flex;justify-content:space-between"><b>Bono Temporadas</b><span class="x-pill g">Activo</span></div><div class="x-visits"><i class="u"></i><i></i><i></i><i></i></div><div class="mut" style="margin-top:6px">Quedan 3 de 4 visitas</div></div>
-    <div class="x-card"><div style="display:flex;justify-content:space-between"><b>Tarjeta regalo</b><span class="x-pill">Sin usar</span></div><div class="mut">VR2026001 · 250 €</div></div>
-    <div class="x-card"><b>−10 % de bienvenida</b><div class="mut">En tu primer servicio desde 150 €</div></div></div>
-   <div class="x-sc" data-s="4"><h4>Mi solicitud</h4><div class="mut">S2026-012 · Efecto Mariposa</div>
-    <div class="x-bubble me">¿Podéis venir el jueves por la mañana?</div><div class="x-bubble em">¡Claro! Te lo dejamos el jueves 12 a las 9:00 ✅</div><div class="x-bubble me">Perfecto, ¡gracias! 🙌</div>
-    <div class="x-card" style="display:flex;gap:8px;align-items:center"><span class="mut" style="flex:1">Escribe un mensaje…</span><b style="color:var(--gold)">➤</b></div></div>
-  </div></div><p class="x-note">Pantallas de ejemplo del área de clientes</p></div>
-  <div><h3 style="color:#fff;font-size:26px;margin-top:0">Crea tu cuenta gratis</h3><p>Y llévate un <b style="color:#e7cf91">−10 %</b> en tu primera limpieza desde 150 €.</p>
-   <div class="cta"><a class="btn b-gold" data-area href="{AREA}#registro">Crear mi cuenta</a><a class="btn b-ghost" style="color:#fff;border-color:rgba(255,255,255,.4)" data-area href="{AREA}#entrar">Ya tengo cuenta</a></div></div>
- </div>
-</div></section>
-<script src="js/v2.js?v=1" defer></script>""")
-_p = open("prueba-diseno.html").read().replace('<meta name="viewport"', '<meta name="robots" content="noindex,nofollow">\n<meta name="viewport"', 1)
-open("prueba-diseno.html","w").write(_p)
 
 print("ok")
 

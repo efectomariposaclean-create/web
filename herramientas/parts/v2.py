@@ -142,7 +142,8 @@ def camion():
     return svg_wrap("Cabeza tractora", TRUCK_B, inner, extra, hots([("salpi",790,236),("litera",650,166),("asientos",700,256),("cristales",800,140),("carro",640,330)]))
 
 VEHS=[("auto","Autocaravana",mh),("camper","Camper",camper),("caravana","Caravana",caravana),("coche","Coche",coche),("furgo","Furgoneta",furgoneta),("camion","Cabeza tractora",camion)]
-def explore_multi():
-    tabs="".join(f'<button type="button" class="x-vt{" on" if i==0 else ""}" data-v="{k}">{n}</button>' for i,(k,n,_) in enumerate(VEHS))
-    stages="".join(f'<div class="x-veh{" on" if i==0 else ""}" data-v="{k}">{f()}</div>' for i,(k,n,f) in enumerate(VEHS))
+def explore_multi(vs=None):
+    L=[x for x in VEHS if vs is None or x[0] in vs]
+    tabs="".join(f'<button type="button" class="x-vt{" on" if i==0 else ""}" data-v="{k}">{n}</button>' for i,(k,n,_) in enumerate(L))
+    stages="".join(f'<div class="x-veh{" on" if i==0 else ""}" data-v="{k}">{f()}</div>' for i,(k,n,f) in enumerate(L))
     return tabs, stages
