@@ -45,7 +45,7 @@ def page(fn, title, desc, body, ld=(), active=None):
 <link rel="icon" href="img/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/site.css?v=20261206">
+<link rel="stylesheet" href="css/site.css?v=20261208">
 <link rel="stylesheet" href="css/v2.css?v=20261206">
 {lds}
 </head>
@@ -72,6 +72,7 @@ def page(fn, title, desc, body, ld=(), active=None):
  </div>
  <div class="fbot"><span>© 2026 Efecto Mariposa Clean · Comunidad de Madrid</span><span>Limpieza profunda · sin reparaciones, chapa ni pulidos · <a href="privacidad.html" style="display:inline">Privacidad</a></span></div>
 </footer>
+<a class="brisa" href="https://efectomariposaclean-create.github.io/em-operaciones/cliente.html#asis" aria-label="Pregunta a Brisa, la asistente virtual"><span class="brisa-av" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v12M12 9C9 4 4 4 4 8c0 3 4 4 8 3M12 9c3-5 8-5 8-1 0 3-4 4-8 3M12 13c-3 1-6 3-5 6 1 2 4 0 5-4M12 13c3 1 6 3 5 6-1 2-4 0-5-4"/></svg></span><span class="brisa-tx">¿Dudas? Pregunta a <b>Brisa</b></span></a>
 <a class="wa" data-wa="Hola, quería información sobre la limpieza de mi vehículo." href="#" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">{WA_SVG}</a>
 <script src="js/site.js?v=20261206"></script>
 <script src="js/v2.js?v=20261206" defer></script>

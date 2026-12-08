@@ -285,3 +285,9 @@ html,body{max-width:100%;overscroll-behavior-x:none}
 .card figure.contain img{padding:14px;border-radius:24px;object-fit:contain}
 .vcard img{border-radius:10px;background:#fbf8f1}
 .res .vimg{height:170px;display:grid;place-items:center}.res .vimg img{border-radius:12px}
+/* Brisa, asistente virtual */
+.brisa{position:fixed;right:18px;bottom:90px;z-index:50;display:flex;align-items:center;gap:8px;background:#fff;color:#102d48;border:1px solid #e3eaed;border-radius:30px;padding:6px 14px 6px 6px;box-shadow:0 12px 28px -10px #0006;text-decoration:none;font-size:14px;font-weight:600}
+.brisa b{color:#ac812e}
+.brisa-av{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#c99a43,#ac812e);display:grid;place-items:center;flex:none}
+@media (max-width:520px){.brisa{bottom:88px;right:14px}.brisa-tx{display:none}.brisa{padding:6px}}
+@media print{.brisa{display:none}}
