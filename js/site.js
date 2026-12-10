@@ -241,3 +241,6 @@ if(gf){const T={esencial:[200,"Esencial","Limpieza interior"],completa:[250,"Com
   st.textContent="";$("gref").textContent=r.ref||"—";$("gtot").textContent=eur(r.total||val);$("gdata").classList.add("hide");$("gsent").classList.remove("hide");$("gsent").scrollIntoView({behavior:"smooth",block:"center"})});
 }
 }
+/* 10/12 · antes y después: el deslizador mueve la línea; al verlo por primera vez hace un pequeño barrido */
+document.querySelectorAll('.ba').forEach(b=>{const r=b.querySelector('input'),set=v=>b.style.setProperty('--p',v+'%');r.addEventListener('input',()=>set(r.value));set(r.value);
+ if('IntersectionObserver'in window){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();let t=0;const an=()=>{t+=1/60;const v=50+38*Math.sin(t*2.2)*Math.exp(-t*.9);r.value=v;set(v);if(t<3)requestAnimationFrame(an);else{r.value=50;set(50)}};if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(an)}},{threshold:.5});io.observe(b)}});
