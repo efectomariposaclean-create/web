@@ -61,7 +61,8 @@ if(qz){const ans={};const steps=[...qz.querySelectorAll(".qstep")];const bar=$("
 /* ====== PRESUPUESTO · mismo cálculo y mismas opciones que el área de clientes (EM Operaciones 4.2) ====== */
 const RATES=[[149,199,349,49,89],[159,219,379,59,109],[179,249,429,69,129],[169,229,399,69,129],[189,269,449,89,159],[189,269,449,89,159],[209,289,479,99,179],[219,309,509,109,189]];
 const NAMES=["Mini camper","Camper mediana","Gran camper","Caravana pequeña","Caravana grande","Autocaravana perfilada","Autocaravana capuchina","Autocaravana integral"];
-const VIMG=i=>i<=2?"img/v-camper.webp":i<=4?"img/v-caravana.webp":"img/v-autocaravana.webp";
+const VFOT=["mini-camper","camper-mediana","gran-camper","caravana-pequena","caravana-grande","perfilada","capuchina","integral"],CFOT=["coche-pequeno","coche-mediano","suv"];
+const VIMG=i=>"img/veh/"+(VFOT[i]||"perfilada")+".webp",CIMG=i=>"img/veh/"+(CFOT[i]||"coche-mediano")+".webp";
 const CARS=[["Turismo pequeño",[42.35,72.60,90.75,121.00]],["Turismo mediano",[54.45,90.75,108.90,145.20]],["Turismo grande / SUV",[66.55,108.90,133.10,175.45]]];
 const CSRV=[["Interior básico","Aspirado, salpicadero, plásticos interiores y cristales"],["Interior + exterior básico","Lo anterior y lavado exterior a presión con secado"],["Interior intensivo","Interior a fondo con detalle: movemos y abatimos asientos (sin desmontarlos)"],["Intensivo + exterior básico","Interior intensivo y lavado exterior"]];
 const CEXT=[["tap","Tapicería completa",96.80],["mal","Maletero profundo",24.20],["pel","Eliminación de pelos",30.25]];
@@ -148,16 +149,16 @@ if(cf){
   const from=shown,t0=performance.now(),dur=550;const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);shown=from+(to-from)*e;el.textContent=eur(Math.round(shown));if(k<1)anim=requestAnimationFrame(step);else el.textContent=eur2(to)};anim=requestAnimationFrame(step)}
  function upd(){
   const name=$("qnombre").value.trim(),town=$("qmuni").value.trim();
-  if(mode==="otros"){$("vimg").src="img/v-furgoneta.webp";$("head").textContent=otro;$("total").textContent="A consultar";shown=0;$("base").textContent="Precio a medida según vehículo, volumen y frecuencia.";$("lines").innerHTML="";$("save").textContent="";$("disc").classList.add("hide");
+  if(mode==="otros"){$("vimg").src="img/veh/furgoneta.webp";$("head").textContent=otro;$("total").textContent="A consultar";shown=0;$("base").textContent="Precio a medida según vehículo, volumen y frecuencia.";$("lines").innerHTML="";$("save").textContent="";$("disc").classList.add("hide");
    msg=`Hola, soy ${name||"…"}. Quería información y precio para ${otro.toLowerCase()}${town?" en "+town:""}.`;$("wabtn").href=waLink(msg);return}
   if(mode==="bono"){const auto=B.tipo!=="coche",c=auto?bonoCalc(B.v,B.a,B.base,B.bono):bonoCalcC(B.cv,B.base,B.bono),vn=auto?NAMES[B.v]:CARS[B.cv][0];
-   $("vimg").src=auto?VIMG(B.v):"img/v-furgoneta.webp";$("head").textContent="Bono "+B.bono+" · "+vn;count(c.total);
+   $("vimg").src=auto?VIMG(B.v):"img/veh/furgoneta.webp";$("head").textContent="Bono "+B.bono+" · "+vn;count(c.total);
    $("base").textContent="Base "+eur2(c.total/1.21)+" + IVA "+eur2(c.total-c.total/1.21);
    $("lines").innerHTML=c.comp.map(x=>`<dt>${x.n} × ${esc(x.srv.toLowerCase())}</dt><dd>${eur2(x.unit)} / visita</dd>`).join("")+`<dt>Sin bono</dt><dd>${eur2(c.bruto)}</dd><dt>Descuento −${c.pct} %</dt><dd>−${eur2(R2(c.bruto-c.total))}</dd><dt>Al contratar (50 %)</dt><dd>${eur2(c.primero)}</dd>`;
    $("save").textContent="Ahorras "+eur2(R2(c.bruto-c.total))+" en "+c.visitas+" visitas.";$("disc").classList.add("hide");
    msg=`Hola, soy ${name||"…"}. Me interesa el bono ${B.bono} (gama ${B.base==="intensiva"?"intensiva":"estándar"}) para ${vn.toLowerCase()}${auto&&B.a?" de más de "+(B.a===10?"5":"10")+" años":""}: ${eur2(c.total)} IVA incluido.`;$("wabtn").href=waLink(msg);return}
   const C=calcQ(q),auto=mode==="auto";
-  $("vimg").src=auto?VIMG(q.v):"img/v-furgoneta.webp";
+  $("vimg").src=auto?VIMG(q.v):CIMG(q.cv);
   $("head").textContent=auto?NAMES[q.v]+" · "+["Mantenimiento","Estándar","Intensiva"][q.s]+(q.ex?" + exterior":""):CARS[q.cv][0]+" · "+CSRV[q.cs][0];
   count(C.total);
   $("base").textContent="Base "+eur2(C.total/1.21)+" + IVA "+eur2(C.total-C.total/1.21);
