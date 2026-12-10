@@ -291,3 +291,6 @@ html,body{max-width:100%;overscroll-behavior-x:none}
 .brisa-av{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#c99a43,#ac812e);display:grid;place-items:center;flex:none}
 @media (max-width:520px){.brisa{bottom:88px;right:14px}.brisa-tx{display:none}.brisa{padding:6px}}
 @media print{.brisa{display:none}}
+/* 10/12/2026 · cabecera: que el lema no toque el menú entre 1280 y 1480 px */
+@media(min-width:1280px){.brand{margin-right:20px}.links{margin-left:auto}}
+@media(min-width:1280px) and (max-width:1480px){.nav{gap:8px;max-width:none;padding:8px 24px}.brand img{width:68px}.brand span{font-size:15.5px}.brand small{font-size:14px}.links a{padding:9px 8px;font-size:14px}.nav .btn{padding:11px 15px;font-size:14px}}
