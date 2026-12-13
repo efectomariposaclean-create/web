@@ -377,3 +377,6 @@ footer details.fzon{background:transparent!important;border:0!important;box-shad
 footer details.fzon summary{padding:4px 0!important;margin:0;font:600 14.5px Manrope,sans-serif;color:var(--goldL)!important;background:none!important}
 footer details.fzon a{color:inherit!important;padding-left:10px;border-left:1px solid rgba(231,207,145,.3)}
 footer details.fzon summary::before{display:none!important}
+/* Por si queda alguna tarjeta clara dentro de una banda oscura */
+.x-app .card{background:rgba(255,255,255,.06);border-color:rgba(231,207,145,.28)}
+.x-app .card h3{color:#fff}.x-app .card p{color:#d5dbef}

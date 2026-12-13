@@ -195,3 +195,7 @@ if(fine&&!calm)$$(".x-c3").forEach(c=>{
   tabs.forEach((b,k)=>b.addEventListener("click",()=>{P.classList.add("hold");clearInterval(t);show(k)}));
   if("IntersectionObserver"in window){new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)loop();else clearInterval(t)}),{threshold:.3}).observe(P)}else loop();
 })();
+
+/* ---------- Enlace directo a una pestaña del explorador (p. ej. #caravana) ---------- */
+(()=>{const v=location.hash.slice(1);if(!/^[a-z]+$/.test(v))return;const b=document.querySelector(`.x-vt[data-v="${v}"]`);if(!b)return;
+  setTimeout(()=>{b.click();const s=document.getElementById("explora");if(s)s.scrollIntoView({block:"start"})},50)})();
