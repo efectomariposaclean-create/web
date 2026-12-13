@@ -125,7 +125,7 @@ if(sl.length){
 
 /* ---------- Escáner ---------- */
 const chk=$$(".x-check li"),meter=$(".x-meter b");
-if(chk.length){
+if(chk.length&&meter){
   let i=0;const step=()=>{if(i===0)chk.forEach(c=>c.classList.remove("ok"));if(i<chk.length)chk[i].classList.add("ok");i=(i+1)%(chk.length+2);meter.style.width=Math.min(100,(Math.min(i,chk.length))/chk.length*100)+"%"};
   if(calm){chk.forEach(c=>c.classList.add("ok"));meter.style.width="100%"}else setInterval(step,900);
   const sp=$(".x-scanimg");if(sp&&!calm)for(let k=0;k<9;k++){const s=document.createElement("i");s.className="x-spark";s.style.left=(8+Math.random()*84)+"%";s.style.top=(8+Math.random()*84)+"%";s.style.animationDelay=(Math.random()*4.5)+"s";sp.appendChild(s)}
