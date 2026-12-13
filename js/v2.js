@@ -176,3 +176,11 @@ if(fine&&!calm)$$(".x-c3").forEach(c=>{
   c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.style.transform=`rotateY(${(x-.5)*18}deg) rotateX(${(.5-y)*14}deg) translateZ(10px)`;c.style.setProperty("--mx",x*100+"%");c.style.setProperty("--my",y*100+"%")});
   c.addEventListener("pointerleave",()=>c.style.transform="")});
 })();
+
+/* ---------- Vídeo de portada: solo si la conexión lo permite ---------- */
+(()=>{const vd=document.querySelector("video.x-hvid[data-auto]");if(!vd)return;
+  const c=navigator.connection||{};const slow=c.saveData||/2g/.test(c.effectiveType||"");
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches||slow)return;
+  const go=()=>{vd.preload="auto";const p=vd.play();if(p&&p.catch)p.catch(()=>{})};
+  if(document.readyState==="complete")setTimeout(go,300);else addEventListener("load",()=>setTimeout(go,300),{once:true});
+})();

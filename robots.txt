@@ -1,3 +1,18 @@
 User-agent: *
 Allow: /
+
+# Buscadores e inteligencias artificiales son bienvenidos
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Bingbot
+Allow: /
+
 Sitemap: https://www.efectomariposaclean.es/sitemap.xml

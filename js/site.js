@@ -13,7 +13,10 @@ const waLink=m=>"https://wa.me/"+WA+(m?"?text="+encodeURIComponent(m):"");
 document.querySelectorAll("[data-wa]").forEach(a=>a.href=waLink(a.dataset.wa||""));
 
 /* procedencia: ?origen=QR-K2 en el enlace (se recuerda 30 días); si no, se deduce de dónde viene */
-const LSg=(k,d)=>{try{const v=localStorage.getItem("emw:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},LSs=(k,v)=>{try{localStorage.setItem("emw:"+k,JSON.stringify(v))}catch(e){}};
+/* Almacenamiento: solo se guarda 30 días si la persona lo acepta; si no, dura lo que la pestaña */
+const CK=(()=>{try{return localStorage.getItem("emw:ck")}catch(e){return null}})();
+const STO=()=>{try{return CK==="si"?localStorage:sessionStorage}catch(e){return null}};
+const LSg=(k,d)=>{try{const v=STO().getItem("emw:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},LSs=(k,v)=>{try{STO().setItem("emw:"+k,JSON.stringify(v))}catch(e){}};
 const ORIGEN=(()=>{let o=null;try{o=new URLSearchParams(location.search).get("origen")}catch(e){}
  o=o&&o.toUpperCase().replace(/[^A-Z0-9_-]/g,"").slice(0,40);const prev=LSg("origen",null),now=Date.now();
  if(o){LSs("origen",{v:o,t:now});return o}if(prev&&now-prev.t<30*864e5)return prev.v;
@@ -244,3 +247,18 @@ if(gf){const T={esencial:[200,"Esencial","Limpieza interior"],completa:[250,"Com
 /* 10/12 · antes y después: el deslizador mueve la línea; al verlo por primera vez hace un pequeño barrido */
 document.querySelectorAll('.ba').forEach(b=>{const r=b.querySelector('input'),set=v=>b.style.setProperty('--p',v+'%');r.addEventListener('input',()=>set(r.value));set(r.value);
  if('IntersectionObserver'in window){const io=new IntersectionObserver(e=>{if(e[0].isIntersecting){io.disconnect();let t=0;const an=()=>{t+=1/60;const v=50+38*Math.sin(t*2.2)*Math.exp(-t*.9);r.value=v;set(v);if(t<3)requestAnimationFrame(an);else{r.value=50;set(50)}};if(!matchMedia('(prefers-reduced-motion: reduce)').matches)requestAnimationFrame(an)}},{threshold:.5});io.observe(b)}});
+
+/* ---------- Aviso de cookies y almacenamiento ---------- */
+(()=>{
+  const setCk=v=>{try{localStorage.setItem("emw:ck",v);
+    if(v==="si")["origen","device"].forEach(k=>{const x=sessionStorage.getItem("emw:"+k);if(x!=null)localStorage.setItem("emw:"+k,x)});
+    else["origen","device"].forEach(k=>localStorage.removeItem("emw:"+k))}catch(e){}};
+  const rb=document.getElementById("ckReset");
+  if(rb)rb.addEventListener("click",()=>{try{localStorage.removeItem("emw:ck")}catch(e){}location.reload()});
+  let ck=null;try{ck=localStorage.getItem("emw:ck")}catch(e){}
+  if(ck==="si"||ck==="no")return;
+  const b=document.createElement("div");b.className="ckbar";b.setAttribute("role","dialog");b.setAttribute("aria-label","Aviso de cookies");
+  b.innerHTML='<p>No usamos cookies de publicidad. Solo, si nos dejas, recordamos durante 30 días de dónde nos has conocido para saber qué canal funciona. <a href="aviso-legal.html#cookies">Más info</a></p><div><button type="button" class="btn b-ghost" data-ck="no">Solo necesarias</button><button type="button" class="btn b-gold" data-ck="si">Aceptar</button></div>';
+  b.addEventListener("click",e=>{const x=e.target.closest("[data-ck]");if(!x)return;setCk(x.dataset.ck);b.remove()});
+  document.body.appendChild(b);
+})();
