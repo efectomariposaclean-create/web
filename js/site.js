@@ -243,6 +243,21 @@ if(gf){const T={esencial:[200,"Esencial","Limpieza interior"],completa:[250,"Com
   if(!r.ok){st.textContent=r.error;return}
   st.textContent="";$("gref").textContent=r.ref||"—";$("gtot").textContent=eur(r.total||val);$("gdata").classList.add("hide");$("gsent").classList.remove("hide");$("gsent").scrollIntoView({behavior:"smooth",block:"center"})});
 }
+/* ---------- Formulario de empresas y flotas: envía la petición a EM Operaciones ---------- */
+const fl=$("fleet");
+if(fl){fl.addEventListener("submit",async e=>{e.preventDefault();const st=$("ffstatus"),b=$("fsend"),v=id=>($(id)?$(id).value.trim():"");
+  const tipos=[...fl.querySelectorAll('input[name="ftype"]:checked')].map(x=>x.value);
+  if(!v("fcomp")||!v("fcname")||v("fphone").replace(/\D/g,"").length<9||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("femail"))||!v("ftown")){st.textContent="Rellena empresa, persona de contacto, teléfono, correo y dónde están los vehículos.";return}
+  if(!tipos.length){st.textContent="Marca al menos un tipo de vehículo.";return}
+  if(!$("fpriv").checked){st.textContent="Acepta la política de privacidad para continuar.";return}
+  const sector=fl.dataset.sector||"";
+  const notas=[sector&&"Sector: "+sector,"Vehículos: "+v("fcount")+" ("+tipos.join(", ")+")","Frecuencia: "+v("ffreq"),v("fnotes")].filter(Boolean).join(". ").slice(0,600);
+  const data={nombre:v("fcname"),telefono:v("fphone"),email:v("femail"),empresa:v("fcomp"),municipio:v("ftown"),info:fl.dataset.info||"Flota de empresa",modelo:tipos.join(", ").slice(0,80),notas,privacidad:true,ofertas:!!($("fofer")&&$("fofer").checked),web_trap:v("ftrap"),
+    origen:ORIGEN,conocio:v("fconocio"),colaborador:v("fcolab"),pagina:location.pathname.split("/").pop().replace(".html","")||"inicio",device};
+  b.disabled=true;st.textContent="Enviando…";const r=await postForm(data);b.disabled=false;
+  if(!r.ok){st.textContent=r.error||"No se ha podido enviar. Escríbenos por WhatsApp al 614 065 526.";return}
+  fl.innerHTML='<h3>¡Recibido!</h3><p>Gracias, '+esc(data.nombre.split(" ")[0])+'. Te hemos enviado un correo de confirmación'+(r.numero?' (referencia <b>'+esc(r.numero)+'</b>)':'')+' y te llamamos lo antes posible para preparar la propuesta.</p>';
+  fl.scrollIntoView({behavior:"smooth",block:"center"})})}
 }
 /* 10/12 · antes y después: el deslizador mueve la línea; al verlo por primera vez hace un pequeño barrido */
 document.querySelectorAll('.ba').forEach(b=>{const r=b.querySelector('input'),set=v=>b.style.setProperty('--p',v+'%');r.addEventListener('input',()=>set(r.value));set(r.value);

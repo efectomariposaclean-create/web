@@ -227,7 +227,7 @@ summary{cursor:pointer;font-weight:700;padding:16px 0;min-height:44px}details p{
 .way{display:flex;flex-direction:column;gap:2px;padding:20px;border-radius:18px;background:#ffffff0d;border:1px solid #ffffff1f;text-decoration:none;transition:background .2s}
 .way:hover{background:#ffffff1a}.way b{font:500 12.5px Cinzel,serif;color:var(--goldL);letter-spacing:.04em}.way span{font-weight:800;font-size:16px;overflow-wrap:anywhere}
 footer{background:#0a1022;color:#9aa1b6;font-size:14px;padding:40px max(5vw,16px) 26px}
-.fgrid{display:grid;grid-template-columns:1.4fr repeat(3,minmax(0,1fr));gap:28px;max-width:1240px;margin:0 auto}
+.fgrid{display:grid;grid-template-columns:1.3fr repeat(4,minmax(0,1fr));gap:28px;max-width:1240px;margin:0 auto}
 @media(max-width:800px){.fgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
 footer h4{font:600 13px Cinzel,serif;color:var(--goldL);letter-spacing:.05em;margin:0 0 10px}
 footer a{color:#c8ccd9;text-decoration:none;display:block;padding:4px 0}footer a:hover{color:#fff}
