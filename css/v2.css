@@ -364,3 +364,16 @@ video.x-fh-img{background:#0b1430}
 #vimg[src*="veh/flota"]{object-fit:cover;border-radius:14px;filter:none}
 .x-fh-stage video.x-hvid{z-index:0;opacity:1;object-position:60% 50%}
 @media(prefers-reduced-motion:reduce){.x-fh-stage video.x-hvid{display:block}}
+
+/* Pie: zonas con desplegable */
+.fzon summary{cursor:pointer;list-style:none;padding:4px 0;color:var(--goldL);font-weight:600}
+.fzon summary::-webkit-details-marker{display:none}
+.fzon summary::after{content:" ▾";font-size:.85em}.fzon[open] summary::after{content:" ▴"}
+.fzon[open]{padding-bottom:2px}
+.fzon-n{display:block;padding:4px 0;font-size:12.5px;opacity:.7}
+footer .fgrid>div{align-self:start}
+.x-zveh .x-sec{padding-bottom:16px}
+footer details.fzon{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;border-radius:0}
+footer details.fzon summary{padding:4px 0!important;margin:0;font:600 14.5px Manrope,sans-serif;color:var(--goldL)!important;background:none!important}
+footer details.fzon a{color:inherit!important;padding-left:10px;border-left:1px solid rgba(231,207,145,.3)}
+footer details.fzon summary::before{display:none!important}
