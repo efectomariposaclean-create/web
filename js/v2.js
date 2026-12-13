@@ -184,3 +184,14 @@ if(fine&&!calm)$$(".x-c3").forEach(c=>{
   const go=()=>{vd.preload="auto";const p=vd.play();if(p&&p.catch)p.catch(()=>{})};
   if(document.readyState==="complete")setTimeout(go,300);else addEventListener("load",()=>setTimeout(go,300),{once:true});
 })();
+
+/* ---------- Área de empresa (muestra) ---------- */
+(()=>{const P=document.querySelector(".x-portal");if(!P)return;
+  const tabs=[...P.querySelectorAll(".x-pt")],panes=[...P.querySelectorAll(".x-pp")];let i=0,t=null;
+  const calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const show=k=>{i=k;tabs.forEach((b,j)=>{b.classList.toggle("on",j===k);b.setAttribute("aria-selected",j===k)});
+    const id=tabs[k].dataset.p;panes.forEach(p=>p.classList.toggle("on",p.dataset.p===id))};
+  const loop=()=>{clearInterval(t);if(!calm&&!P.classList.contains("hold"))t=setInterval(()=>show((i+1)%tabs.length),6000)};
+  tabs.forEach((b,k)=>b.addEventListener("click",()=>{P.classList.add("hold");clearInterval(t);show(k)}));
+  if("IntersectionObserver"in window){new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)loop();else clearInterval(t)}),{threshold:.3}).observe(P)}else loop();
+})();
