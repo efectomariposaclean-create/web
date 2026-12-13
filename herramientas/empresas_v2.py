@@ -31,8 +31,8 @@ SECT = [("limpieza-alquiler-autocaravanas.html","Alquiler de autocaravanas","Ent
         ("flotas.html","Flotas de furgonetas y coches","Reparto, comerciales y servicios.","img/v-furgoneta.webp",""),
         ("cabezas-tractoras.html","Cabezas tractoras y camiones","Cabina y litera, la casa del conductor.","img/veh/cabeza-tractora.webp",""),
         ("limpieza-autobuses.html","Autobuses y autocares","Asientos, pasillo y cristales.","img/veh/autobus.webp",""),
-        ("limpieza-vtc-taxi.html","VTC y taxi","Cada pasajero lo nota.","img/veh/coche-pequeno.webp",""),
-        ("limpieza-autoescuelas.html","Autoescuelas","Higiene para cada alumno.","img/veh/coche-mediano.webp"," fl")]
+        ("limpieza-vtc-taxi.html","VTC y taxi","Cada pasajero lo nota.","img/veh/taxi.webp",""),
+        ("limpieza-autoescuelas.html","Autoescuelas","Higiene para cada alumno.","img/veh/coche-pequeno.webp","")]
 cards = "".join(f'<a class="x-sec rv" href="{u}"><span class="x-sec-v"><img class="{c.strip()}" src="{img}" alt="" loading="lazy"></span><b>{t}</b><span class="x-sec-t">{d}</span><span class="x-sec-m">Ver más ›</span></a>' for u,t,d,img,c in SECT)
 SECTORS = f'<section class="band x-secband"><div class="wrap"><p class="kick">Sectores</p><h2>Trabajamos con</h2><div class="orn">✦</div><div class="x-secs">{cards}</div></div></section>'
 

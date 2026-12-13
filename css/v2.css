@@ -338,3 +338,29 @@
  .x-alb-f{flex-direction:column;align-items:flex-start}
 }
 @media(prefers-reduced-motion:reduce){.x-fh-img,.x-fh-scan{animation:none}.x-hs span{animation:none;opacity:1}.x-hs:nth-of-type(n+2) span{display:none}}
+
+/* Cabeceras con foto en el resto de páginas */
+.x-fhero.x-fhp h1{font-size:clamp(34px,4.1vw,60px);line-height:1.05}
+.x-fhero.x-fhp .lead{font-size:clamp(15.5px,1.25vw,18px)}
+.x-fhero.x-fhp .x-fh-copy .wrap>*{max-width:560px}
+.x-fh-chip span{position:relative;padding-left:14px}
+.x-fh-chip span::before{content:"";position:absolute;left:0;top:50%;width:5px;height:5px;margin-top:-2.5px;border-radius:50%;background:#7cf0c0;box-shadow:0 0 8px #7cf0c0}
+.x-fh-chip em{color:#7cf0c0}
+.x-stamps{display:flex;gap:6px;padding-left:0!important}.x-stamps::before{display:none}
+.x-stamps i{width:18px;height:18px;border-radius:50%;border:1.5px dashed rgba(231,207,145,.6)}
+.x-stamps i.s{border:0;background:radial-gradient(circle at 35% 35%,#fff3d1,#c9a54d 60%,#a8842f);box-shadow:0 0 10px rgba(231,207,145,.6);animation:xstamp 6s infinite}
+.x-stamps i.s:nth-child(2){animation-delay:.4s}.x-stamps i.s:nth-child(3){animation-delay:.8s}
+@keyframes xstamp{0%,8%{transform:scale(1.6);opacity:0}14%{transform:scale(.9);opacity:1}18%,100%{transform:scale(1);opacity:1}}
+video.x-fh-img{background:#0b1430}
+@media(min-width:821px) and (max-height:700px){.x-fhero.x-fhp h1{font-size:clamp(30px,3.4vw,46px)}}
+
+/* Calculador: todos los pasos con foto */
+.vcards.v3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vcards.v5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.vcard small{display:block;font:600 11px Manrope,sans-serif;color:#8a7440;margin-top:3px}
+.vcard.vfl img{object-fit:cover;border-radius:10px;filter:none}
+@media(max-width:900px){.vcards.v5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.vcards.v3{grid-template-columns:repeat(3,minmax(0,1fr))}.vcards.v5{grid-template-columns:repeat(2,minmax(0,1fr))}.vcards.v3 .vcard{font-size:12px}}
+#vimg[src*="veh/flota"]{object-fit:cover;border-radius:14px;filter:none}
+.x-fh-stage video.x-hvid{z-index:0;opacity:1;object-position:60% 50%}
+@media(prefers-reduced-motion:reduce){.x-fh-stage video.x-hvid{display:block}}

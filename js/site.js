@@ -71,6 +71,8 @@ const CSRV=[["Interior básico","Aspirado, salpicadero, plásticos interiores y 
 const CEXT=[["tap","Tapicería completa",96.80],["mal","Maletero profundo",24.20],["pel","Eliminación de pelos",30.25]];
 const XT=[["oz","Ozono","Elimina olores (tabaco, humedad, mascotas) y desinfecta. Ya va incluido en la intensiva.",49],["pl","Recuperación e hidratación de plásticos","Devuelve el color a los plásticos exteriores castigados por el sol.",59],["fr","Frigorífico con exceso de suciedad","Solo si hay grasa acumulada, el congelador huele mal o la nevera se puede desmontar (caravanas). La limpieza normal ya va incluida.",24.20]];
 const OTHER=["Furgoneta","Cabeza tractora","Camión","Autobús"];
+const OIMG={"Furgoneta":"furgoneta","Cabeza tractora":"cabeza-tractora","Camión":"camion","Autobús":"autobus","Flota de empresa":"flota"},OI=n=>"img/veh/"+(OIMG[n]||"furgoneta")+".webp";
+const VC=(k,val,img,label,on,cls)=>`<button type="button" class="vcard${cls?" "+cls:""}${on?" on":""}" data-k="${k}" data-val='${JSON.stringify(val)}'><img src="${img}" alt="" loading="lazy"><span>${label}</span></button>`;
 const MIN_BIEN=150;
 const BONOS={Escapadas:7,Temporadas:10,"Siempre a punto":12};
 const BDESC={Escapadas:"Antes de la temporada y al guardarla",Temporadas:"Una por estación · el más elegido","Siempre a punto":"Cada dos meses, combinando a fondo y mantenimiento"};
@@ -121,17 +123,17 @@ if(cf){
    h+=H("Colchones")+`<div class="chips2">`+[[0,"Ninguno"],[69,"Individual"],[99,"Doble"]].map(x=>chip("bed",x[0],x[1],x[0]?eur2(x[0]):"",q.bed===x[0])).join("")+`</div>`;
    h+=H("Extras","Solo si los necesitas. Cada uno te dice cuándo tiene sentido.")+XT.map(x=>{const inc=inten&&x[0]==="oz",on=q.xt.indexOf(x[0])>=0||inc;return opt("xt",x[0],x[1],x[0]==="pl"&&q.a===25?x[2]+" Tu vehículo tiene más de 10 años: lo valoramos con tus fotos y, si no se puede recuperar, no te lo cobramos.":x[2],inc?"Incluido":eur2(x[3]),on,inc,true)}).join("");
   }else if(mode==="coche"){const car=CARS[q.cv],tap=q.cx.indexOf("tap")>=0;
-   h+=H("Tamaño del coche")+`<div class="chips2">`+CARS.map((c,i)=>chip("cv",i,c[0],"",q.cv===i)).join("")+`</div>`;
+   h+=H("Tamaño del coche")+`<div class="vcards v3">`+CARS.map((c,i)=>VC("cv",i,CIMG(i),c[0],q.cv===i)).join("")+`</div>`;
    h+=H("Servicio")+CSRV.map((x,i)=>opt("cs",i,x[0],x[1],eur2(car[1][i]),q.cs===i)).join("");
    h+=H("Asientos textiles",tap?"Incluidos en la tapicería completa":"24,20 € por asiento")+(tap?"":`<div class="chips2">`+[0,1,2,3,4,5].map(n=>chip("seats",n,n?n+(n>1?" asientos":" asiento"):"Ninguno","",q.seats===n)).join("")+`</div>`);
    h+=H("Extras")+`<div class="chips2">`+CEXT.map(x=>chip("cx",x[0],(q.cx.indexOf(x[0])>=0?"✓ ":"+ ")+x[1],eur2(x[2]),q.cx.indexOf(x[0])>=0)).join("")+`</div>`;
   }else if(mode==="otros"){
-   h+=H("¿Qué vehículo?","Para estos vehículos preparamos un precio a medida: déjanos tus datos y te llamamos.")+`<div class="chips2">`+OTHER.map(n=>chip("otro",n,n,"A consultar",otro===n)).join("")+chip("otro","Flota de empresa","Flota de empresa","A consultar",otro==="Flota de empresa")+`</div>`;
+   h+=H("¿Qué vehículo?","Para estos vehículos preparamos un precio a medida: déjanos tus datos y te llamamos.")+`<div class="vcards v5">`+OTHER.concat("Flota de empresa").map(n=>VC("otro",n,OI(n),n+"<small>A consultar</small>",otro===n,n==="Flota de empresa"?"vfl":"")).join("")+`</div>`;
   }else{
    const auto=B.tipo!=="coche";
    h+=H("Tu vehículo")+`<div class="chips2">`+chip("btipo","auto","Autocaravana · camper · caravana","",auto)+chip("btipo","coche","Coche","",!auto)+`</div>`;
-   h+=auto?`<div class="chips2" style="margin-top:8px">`+NAMES.map((n,i)=>chip("bv",i,n,"",B.v===i)).join("")+`</div>`+H("Antigüedad")+`<div class="chips2">`+[[0,"Hasta 5 años"],[10,"De 5 a 10"],[25,"Más de 10"]].map(x=>chip("ba",x[0],x[1],x[0]?"+"+x[0]+" %":"",B.a===x[0])).join("")+`</div>`
-    :`<div class="chips2" style="margin-top:8px">`+CARS.map((c,i)=>chip("bcv",i,c[0],"",B.cv===i)).join("")+`</div>`;
+   h+=auto?`<div class="vcards" style="margin-top:8px">`+NAMES.map((n,i)=>VC("bv",i,VIMG(i),n.replace("Autocaravana ","Autocaravana<br>"),B.v===i)).join("")+`</div>`+H("Antigüedad")+`<div class="chips2">`+[[0,"Hasta 5 años"],[10,"De 5 a 10"],[25,"Más de 10"]].map(x=>chip("ba",x[0],x[1],x[0]?"+"+x[0]+" %":"",B.a===x[0])).join("")+`</div>`
+    :`<div class="vcards v3" style="margin-top:8px">`+CARS.map((c,i)=>VC("bcv",i,CIMG(i),c[0],B.cv===i)).join("")+`</div>`;
    h+=H("Gama","Estándar si está cuidada; intensiva si hace tiempo que no se limpia a fondo, hay manchas o viajan mascotas.")+opt("bbase","estandar","Gama estándar","Limpiezas estándar"+(auto?"":" (interior + exterior básico)"),"",B.base==="estandar")+opt("bbase","intensiva","Gama intensiva","Empieza con limpiezas intensivas","",B.base==="intensiva");
    h+=H("Tu bono","Vigencia 12 meses · pagas el 50 % al contratar y el resto en cada visita")+Object.keys(BONOS).map(k=>{const c=auto?bonoCalc(B.v,B.a,B.base,k):bonoCalcC(B.cv,B.base,k);return opt("bono",k,k+" · "+c.visitas+" visitas · −"+c.pct+" %",BDESC[k]+" · "+compoTxt(c.comp),eur2(c.total),B.bono===k)}).join("");
   }
@@ -152,10 +154,10 @@ if(cf){
   const from=shown,t0=performance.now(),dur=550;const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);shown=from+(to-from)*e;el.textContent=eur(Math.round(shown));if(k<1)anim=requestAnimationFrame(step);else el.textContent=eur2(to)};anim=requestAnimationFrame(step)}
  function upd(){
   const name=$("qnombre").value.trim(),town=$("qmuni").value.trim();
-  if(mode==="otros"){$("vimg").src="img/veh/furgoneta.webp";$("head").textContent=otro;$("total").textContent="A consultar";shown=0;$("base").textContent="Precio a medida según vehículo, volumen y frecuencia.";$("lines").innerHTML="";$("save").textContent="";$("disc").classList.add("hide");
+  if(mode==="otros"){$("vimg").src=OI(otro);$("head").textContent=otro;$("total").textContent="A consultar";shown=0;$("base").textContent="Precio a medida según vehículo, volumen y frecuencia.";$("lines").innerHTML="";$("save").textContent="";$("disc").classList.add("hide");
    msg=`Hola, soy ${name||"…"}. Quería información y precio para ${otro.toLowerCase()}${town?" en "+town:""}.`;$("wabtn").href=waLink(msg);return}
   if(mode==="bono"){const auto=B.tipo!=="coche",c=auto?bonoCalc(B.v,B.a,B.base,B.bono):bonoCalcC(B.cv,B.base,B.bono),vn=auto?NAMES[B.v]:CARS[B.cv][0];
-   $("vimg").src=auto?VIMG(B.v):"img/veh/furgoneta.webp";$("head").textContent="Bono "+B.bono+" · "+vn;count(c.total);
+   $("vimg").src=auto?VIMG(B.v):CIMG(B.cv);$("head").textContent="Bono "+B.bono+" · "+vn;count(c.total);
    $("base").textContent="Base "+eur2(c.total/1.21)+" + IVA "+eur2(c.total-c.total/1.21);
    $("lines").innerHTML=c.comp.map(x=>`<dt>${x.n} × ${esc(x.srv.toLowerCase())}</dt><dd>${eur2(x.unit)} / visita</dd>`).join("")+`<dt>Sin bono</dt><dd>${eur2(c.bruto)}</dd><dt>Descuento −${c.pct} %</dt><dd>−${eur2(R2(c.bruto-c.total))}</dd><dt>Al contratar (50 %)</dt><dd>${eur2(c.primero)}</dd>`;
    $("save").textContent="Ahorras "+eur2(R2(c.bruto-c.total))+" en "+c.visitas+" visitas.";$("disc").classList.add("hide");
