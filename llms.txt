@@ -34,7 +34,7 @@
 - Coches y SUV: desde 42,35 €, a domicilio sin suplemento.
 - Furgonetas, camiones, cabezas tractoras, autobuses y flotas de empresa: precio a medida.
 - Descuento de bienvenida: −10 % en el primer servicio desde 150 € al crear una cuenta gratuita en el área de clientes.
-- Bonos anuales de mantenimiento: Escapadas (2 limpiezas, −7 %), Temporadas (4 limpiezas, −10 %) y Siempre a punto (6 limpiezas, −12 %).
+- Bonos anuales de mantenimiento (limpiezas de interior; el exterior se añade aparte en cada visita si se quiere; en coches el bono estándar sí incluye exterior básico): Escapadas (2 limpiezas, −7 %), Temporadas (4 limpiezas, −10 %) y Siempre a punto (6 limpiezas, −12 %).
 - Tarjeta regalo desde 50 €, válida 12 meses.
 
 El precio exacto de cada vehículo se calcula en https://www.efectomariposaclean.es/presupuesto y se confirma tras ver el vehículo.

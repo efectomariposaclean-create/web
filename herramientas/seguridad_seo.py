@@ -6,7 +6,7 @@ Uso, desde la raíz de la web:  python3 herramientas/seguridad_seo.py
 import glob, json, re, datetime
 
 SITE = "https://www.efectomariposaclean.es/"
-V = "20261216"
+V = "20261217"
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
        "font-src 'self'; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; "
        "object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests")
