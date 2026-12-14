@@ -201,7 +201,7 @@ if(cf){
   else{st.classList.add("err");st.textContent=r.error}});
  applyHash=()=>{const h=location.hash.slice(1);if(!h)return;const p=h.split("-");
   if(p[0]==="coche")setMode("coche");else if(p[0]==="otros")setMode("otros");
-  else if(p[0]==="bono"){const m={escapadas:"Escapadas",temporadas:"Temporadas",siempre:"Siempre a punto"}[p[1]];if(m)B.bono=m;if(p[2]==="intensiva"||p[2]==="estandar")B.base=p[2];setMode("bono")}
+  else if(p[0]==="bono"){const m={escapadas:"Escapadas",temporadas:"Temporadas",siempre:"Siempre a punto"}[p[1]];if(m)B.bono=m;if(p[2]==="intensiva"||p[2]==="estandar")B.base=p[2];const vm=/^([ac])(\d)$/.exec(p[3]||"");if(vm){const n=+vm[2];if(vm[1]==="c"&&n<CARS.length){B.tipo="coche";B.cv=n}else if(vm[1]==="a"&&n<NAMES.length){B.tipo="auto";B.v=n}}setMode("bono")}
   else if(p[0]==="suelta"){if(p[1]==="int")q.s=2;else q.s=1;if(p[2]==="ozono"&&q.s!==2&&q.xt.indexOf("oz")<0)q.xt.push("oz");setMode("auto")}
   else if(p[0]==="v"){const i={mini:0,cmed:1,cgran:2,carp:3,carg:4,perf:5,capu:6,integ:7}[p[1]];if(i!=null){q.v=i;B.v=i}setMode("auto")}};
  setMode("auto");applyHash();window.addEventListener("hashchange",applyHash);
@@ -212,7 +212,7 @@ const bw=$("bonoWidget");
 if(bw){let base="estandar";
  $("bveh").innerHTML=NAMES.map((n,i)=>`<option value="a${i}" ${i===5?"selected":""}>${n}</option>`).join("")+CARS.map((c,i)=>`<option value="c${i}">${c[0]}</option>`).join("");
  const draw=()=>{const s=$("bveh").value,car=s[0]==="c",i=+s.slice(1);
-  $("bcards").innerHTML=Object.keys(BONOS).map(k=>{const r=car?bonoCalcC(i,base,k):bonoCalc(i,0,base,k);const id={Escapadas:"escapadas",Temporadas:"temporadas","Siempre a punto":"siempre"}[k];return `<article class="bn ${k==="Temporadas"?"rec":""}">${k==="Temporadas"?'<span class="badge">El más elegido</span>':""}<h3>${k}</h3><p class="note" style="margin:0">${r.visitas} visitas · ${BDESC[k]}</p><div class="tot">${eur2(r.total)}</div><div class="per">${eur2(R2(r.total/r.visitas))} de media por visita</div><dl><dt>Incluye</dt><dd>${compoTxt(r.comp)}</dd><dt>Ahorras</dt><dd>${eur2(R2(r.bruto-r.total))} (−${r.pct} %)</dd><dt>Al contratar (50 %)</dt><dd>${eur2(r.primero)}</dd></dl><a class="btn b-navy" style="margin-top:14px" href="presupuesto.html#bono-${id}-${base}">Calcular con mis datos</a></article>`}).join("")};
+  $("bcards").innerHTML=Object.keys(BONOS).map(k=>{const r=car?bonoCalcC(i,base,k):bonoCalc(i,0,base,k);const id={Escapadas:"escapadas",Temporadas:"temporadas","Siempre a punto":"siempre"}[k];return `<article class="bn ${k==="Temporadas"?"rec":""}">${k==="Temporadas"?'<span class="badge">El más elegido</span>':""}<h3>${k}</h3><p class="note" style="margin:0">${r.visitas} visitas · ${BDESC[k]}</p><div class="tot">${eur2(r.total)}</div><div class="per">${eur2(R2(r.total/r.visitas))} de media por visita</div><dl><dt>Incluye</dt><dd>${compoTxt(r.comp)}</dd><dt>Ahorras</dt><dd>${eur2(R2(r.bruto-r.total))} (−${r.pct} %)</dd><dt>Al contratar (50 %)</dt><dd>${eur2(r.primero)}</dd></dl><a class="btn b-navy" style="margin-top:14px" href="presupuesto.html#bono-${id}-${base}-${s}">Calcular con mis datos</a></article>`}).join("")};
  $("bveh").addEventListener("change",draw);
  $("bgseg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;base=b.dataset.g;$("bgseg").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));draw()});
  draw();

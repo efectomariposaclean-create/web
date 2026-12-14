@@ -14,7 +14,7 @@ NAV = [("index.html","Inicio"),("servicios.html","Servicios"),("bonos.html","Bon
 
 BUSINESS = {"@context":"https://schema.org","@type":"LocalBusiness","name":"Efecto Mariposa Clean",
  "slogan":"Cuidamos tu hogar sobre ruedas","url":SITE,"telephone":["+34614065526","+34624022998"],"email":MAIL,
- "description":"Limpieza profesional de autocaravanas, campers y caravanas en la Comunidad de Madrid: interior, exterior, tapicerías y ozono.",
+ "description":"Limpieza profesional de vehículos en la Comunidad de Madrid: autocaravanas, campers, caravanas, coches, furgonetas, camiones y autobuses. Interior, exterior, tapicerías y ozono.",
  "priceRange":"149 € - 618 €","areaServed":TOWNS,
  "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00"},
   {"@type":"OpeningHoursSpecification","dayOfWeek":"Saturday","opens":"09:00","closes":"14:00"}],
