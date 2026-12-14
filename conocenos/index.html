@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Efecto Mariposa Clean · Conócenos y gana dinero</title>
+<meta name="description" content="Limpiamos tu autocaravana, camper, caravana o coche donde esté, en la Comunidad de Madrid. Y puedes ganar dinero recomendándonos, sin tener vehículo.">
+<meta name="robots" content="noindex">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Efecto Mariposa Clean · Conócenos y gana dinero">
+<meta property="og:description" content="Limpiamos tu hogar sobre ruedas. Mira cómo funciona y cómo ganar dinero recomendándonos, sin tener vehículo.">
+<meta property="og:url" content="https://www.efectomariposaclean.es/conocenos/">
+<meta property="og:image" content="https://www.efectomariposaclean.es/conocenos/portada.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" href="/img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#1F2C6B;--gold:#B48A2C;--goldl:#e3c27a;--green:#2F5D2E;--ink:#26303f;--mute:#5b6474;--soft:#f6f4ee;--line:#e6e1d3}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#fff;color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;overflow-x:hidden;-webkit-text-size-adjust:100%}
+.serif{font-family:"Crimson Text",Georgia,serif}
+img{display:block}
+
+/* ---------- Slide base (designed at 1600×900) ---------- */
+.slide{position:relative;background:#fff;overflow:hidden}
+.slide .wm{position:absolute;right:-120px;bottom:-140px;width:760px;opacity:.05;transform:rotate(-14deg);pointer-events:none}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid var(--gold);padding-bottom:18px;margin-bottom:34px}
+.top img{height:62px}
+.top .k{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);text-align:right}
+.top .k b{display:block;color:var(--navy);letter-spacing:.08em}
+h2{font-family:"Crimson Text",Georgia,serif;color:var(--navy);font-size:52px;line-height:1.05;font-weight:600;margin-bottom:10px}
+h2 em{font-style:normal;color:var(--gold)}
+.sub{font-size:22px;color:var(--mute);max-width:1100px;line-height:1.45;margin-bottom:34px}
+.grid{display:grid;gap:24px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:var(--soft);border-radius:16px;padding:28px 28px 30px;border-top:4px solid var(--green)}
+.card h3{font-size:24px;color:var(--navy);margin-bottom:10px}
+.card p{font-size:19px;line-height:1.5;color:#4a5466}
+.num{font-family:"Crimson Text",Georgia,serif;font-size:58px;color:var(--gold);line-height:1;margin-bottom:6px}
+.who{margin-top:14px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}
+.step{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:26px}
+.step h3{font-size:23px;color:var(--navy);margin-bottom:8px}
+.step p{font-size:18px;line-height:1.5;color:#4a5466}
+.band{background:var(--navy);color:#fff;border-radius:18px;padding:36px 42px}
+.band h3{font-family:"Crimson Text",Georgia,serif;font-size:38px;font-weight:600;margin-bottom:10px}
+.band h3 span{color:var(--goldl)}
+.band p{font-size:20px;line-height:1.5;color:#dfe3f1}
+.ticks{list-style:none}
+.ticks li{font-size:20px;line-height:1.45;padding:8px 0 8px 34px;position:relative}
+.ticks li:before{content:"✓";position:absolute;left:0;color:var(--gold);font-weight:700}
+.band .ticks li:before{color:var(--goldl)}
+table{width:100%;border-collapse:collapse;font-size:20px}
+th{background:var(--navy);color:#fff;font-weight:600;padding:13px 18px;text-align:right;font-size:17px}
+th:first-child{text-align:left;border-radius:12px 0 0 0}th:last-child{border-radius:0 12px 0 0}
+td{padding:11px 18px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+td:first-child{text-align:left;color:var(--navy);font-weight:600}
+tr:nth-child(even) td{background:var(--soft)}
+.note{font-size:15px;color:var(--mute);margin-top:14px;line-height:1.5}
+.big{font-family:"Crimson Text",Georgia,serif;font-size:150px;line-height:.9;color:var(--navy);font-weight:600}
+.big span{font-size:70px;color:var(--gold)}
+.pill{display:inline-block;background:var(--soft);color:var(--navy);border-radius:999px;padding:8px 18px;font-size:16px;font-weight:600;margin:0 8px 8px 0}
+.qr{width:210px;height:210px;border:1.5px solid var(--line);border-radius:14px;padding:10px;background:#fff}
+.foot{position:absolute;left:80px;right:80px;bottom:34px;display:flex;justify-content:space-between;font-size:15px;color:var(--mute);border-top:1px solid var(--line);padding-top:14px}
+.foot b{color:var(--navy)}
+
+/* Cover */
+.cover{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;height:100%}
+.cover .logo{width:560px;max-width:100%}
+.cover h1{font-family:"Crimson Text",Georgia,serif;color:var(--navy);font-size:76px;line-height:1.02;font-weight:600;margin:40px 0 18px}
+.cover h1 em{font-style:normal;color:var(--gold)}
+.cover .x{font-size:22px;letter-spacing:.14em;text-transform:uppercase;color:var(--green);font-weight:700}
+.cover .side{background:var(--soft);border-radius:22px;padding:46px;border-left:6px solid var(--gold)}
+.cover .side p{font-size:22px;line-height:1.55;color:#3d4656}
+.cover .side .d{margin-top:26px;font-size:17px;color:var(--mute)}
+
+
+/* ---------- Demo screens ---------- */
+.split{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:start}
+.points{list-style:none;margin-top:6px}
+.points li{padding:14px 0 14px 46px;position:relative;font-size:19px;line-height:1.45;border-bottom:1px solid var(--line)}
+.points li b{display:block;color:var(--navy);font-size:20px;margin-bottom:2px}
+.points li i{position:absolute;left:0;top:16px;width:32px;height:32px;border-radius:50%;background:var(--soft);color:var(--green);font-style:normal;font-weight:700;display:flex;align-items:center;justify-content:center;font-size:16px}
+.app{border:1.5px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 18px 50px rgba(31,44,107,.12);overflow:hidden}
+.appbar{display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:3px solid var(--gold);padding:12px 22px}
+.appbar img{height:38px}
+.appbar .who2{font-size:14px;color:var(--mute);text-align:right}
+.appbar .who2 b{display:block;color:var(--navy);font-size:15px}
+.appbody{padding:20px 22px}
+.sample{font-size:12px;color:var(--mute);text-align:right;padding:0 22px 12px}
+.vrow{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.vrow h4{font-size:19px;color:var(--navy)}
+.vrow span{font-size:14px;color:var(--mute)}
+.badge{display:inline-block;font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px;background:#e7f1e4;color:var(--green)}
+.badge.w{background:#fbf1dc;color:#8a6516}.badge.b{background:#e6e9f5;color:var(--navy)}
+.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 14px;margin-bottom:16px}
+.checks div{font-size:15px;padding:8px 10px;background:var(--soft);border-radius:10px}
+.checks div:before{content:"✓ ";color:var(--green);font-weight:700}
+.photos{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.ph{aspect-ratio:4/3;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;font-weight:700;letter-spacing:.04em;gap:4px}
+.ph svg{width:26px;height:26px}
+.ph.a{background:#ece7dc;color:#7a6a4a}.ph.d{background:#e3efe1;color:var(--green)}
+.sign{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--line);padding-top:12px;font-size:14.5px;color:var(--mute)}
+.sign b{font-family:"Crimson Text",serif;font-size:24px;color:var(--navy);font-style:italic}
+.tabs{display:flex;gap:6px;border-bottom:1.5px solid var(--line);padding:0 22px;background:#fbfaf6}
+.tabs button{border:0;background:none;padding:14px 16px;font:600 15.5px "DM Sans",sans-serif;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1.5px}
+.tabs button.on{color:var(--navy);border-bottom-color:var(--gold)}
+.tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.pane{display:none}.pane.on{display:block}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.kpi{background:var(--soft);border-radius:12px;padding:14px 16px}
+.kpi small{display:block;font-size:12.5px;color:var(--mute);margin-bottom:4px}
+.kpi strong{font-family:"Crimson Text",serif;font-size:34px;color:var(--navy);line-height:1}
+.kpi.g{background:var(--navy)}.kpi.g small{color:#dfe3f1}.kpi.g strong{color:var(--goldl)}
+.mini{width:100%;border-collapse:collapse;font-size:15px}
+.mini th{background:none;color:var(--mute);font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;padding:8px 10px;border-bottom:1.5px solid var(--line);text-align:left;border-radius:0}
+.mini td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);font-weight:400;color:var(--ink)}
+.mini td:first-child{color:var(--navy);font-weight:600}
+.mini tr:nth-child(even) td{background:none}
+.mini .r{text-align:right}
+.bars{display:flex;align-items:flex-end;gap:14px;height:190px;margin:40px 0 30px;padding:0 4px}
+.bars div{flex:1;background:var(--soft);border-radius:8px 8px 0 0;position:relative}
+.bars div.c{background:var(--gold)}
+.bars span{position:absolute;bottom:-22px;left:0;right:0;text-align:center;font-size:12px;color:var(--mute)}
+.bars em{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:12px;font-style:normal;color:var(--navy);font-weight:700}
+.btn2{display:inline-block;border:1.5px solid var(--navy);color:var(--navy);border-radius:999px;padding:6px 14px;font-size:13.5px;font-weight:600}
+
+
+.phones{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:6px}
+.phones.two{grid-template-columns:repeat(2,1fr);gap:28px}
+.phones figure{margin:0;display:flex;flex-direction:column;align-items:center}
+.phone{width:232px;aspect-ratio:600/1298;border-radius:34px;border:7px solid #1a2033;background:#1a2033;overflow:hidden;box-shadow:0 20px 44px rgba(31,44,107,.22)}
+.phones.two .phone{width:262px}
+.phone img{width:100%;height:100%;object-fit:cover;border-radius:27px}
+.phones figcaption{margin-top:14px;font-size:16px;color:#4a5466;text-align:center;line-height:1.4;max-width:280px}
+.phones figcaption b{display:block;color:var(--navy);font-size:18px}
+.phones figcaption span{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--gold);color:#fff;font-weight:700;align-items:center;justify-content:center;font-size:15px;margin-bottom:6px}
+.split2{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center}
+
+
+.ctas{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px}
+.cta{display:inline-flex;align-items:center;gap:10px;background:var(--green);color:#fff;text-decoration:none;font-weight:700;font-size:20px;padding:16px 26px;border-radius:14px}
+.cta.alt{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.cta.gold{background:var(--gold)}
+.earn{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.earn .card h3{font-family:"Crimson Text",serif;font-size:32px;font-weight:600}
+.earn .big2{font-family:"Crimson Text",serif;font-size:64px;line-height:1;color:var(--navy);font-weight:600;margin:10px 0 6px}
+.earn .big2 span{font-size:30px;color:var(--gold)}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.tiers div{background:#fff;border-radius:12px;padding:12px;text-align:center;border:1.5px solid var(--line)}
+.tiers b{display:block;font-size:30px;color:var(--navy);font-family:"Crimson Text",serif}
+.tiers span{font-size:14px;color:var(--mute)}
+.nocar{margin-top:20px;background:var(--navy);color:#fff;border-radius:16px;padding:20px 26px;font-size:21px;display:flex;align-items:center;gap:14px}
+.nocar b{color:var(--goldl)}
+
+/* ---------- DESKTOP: presentation mode ---------- */
+@media (min-width:900px) and (min-aspect-ratio:1/1){
+ html,body{height:100%;overflow:hidden}
+ #viewport{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#fff}
+ #stage{width:1600px;height:900px;position:relative;transform-origin:center center;flex:none}
+ .slide{position:absolute;inset:0;padding:56px 80px 90px;opacity:0;visibility:hidden;transition:opacity .35s ease}
+ .slide.on{opacity:1;visibility:visible}
+ #nav{position:fixed;bottom:18px;right:22px;display:flex;gap:8px;align-items:center;z-index:5;font-size:14px;color:var(--mute)}
+ #nav button{border:1px solid var(--line);background:#fff;color:var(--navy);width:40px;height:40px;border-radius:50%;font-size:18px;cursor:pointer}
+ #nav button:hover{background:var(--soft)}
+ #count{min-width:54px;text-align:center}
+ .foot{right:260px}
+ #bar{position:fixed;left:0;top:0;height:4px;background:var(--gold);transition:width .3s;z-index:5}
+}
+
+/* ---------- MOBILE / PORTRAIT: scrolling cards ---------- */
+@media (max-width:899.98px),(max-aspect-ratio:1/1){
+ #nav,#bar{display:none}
+ #viewport,#stage{width:100%;transform:none!important}
+ .slide{padding:26px 18px 30px;border-bottom:8px solid var(--soft)}
+ .slide .wm{width:360px;right:-90px;bottom:-80px}
+ .top{margin-bottom:20px;padding-bottom:12px;gap:12px}
+ .top img{height:40px}
+ .top .k{font-size:10.5px}
+ h2{font-size:31px}
+ .sub{font-size:16.5px;margin-bottom:20px}
+ .g2,.g3,.g4,.grid{grid-template-columns:1fr!important;gap:14px!important}
+ .grid{gap:14px}
+ .card,.step{padding:18px 18px 20px}
+ .card h3,.step h3{font-size:19px}
+ .card p,.step p{font-size:15.5px}
+ .num{font-size:40px}
+ .band{padding:22px 20px}
+ .band h3{font-size:28px}
+ .band p,.ticks li{font-size:16px}
+ table{font-size:14.5px}
+ th{font-size:12.5px;padding:10px 8px}
+ td{padding:9px 8px}
+ .note{font-size:13px}
+ .big{font-size:96px}.big span{font-size:44px}
+ .qr{width:180px;height:180px}
+ .foot{position:static;margin-top:22px;flex-direction:column;gap:4px;font-size:13px}
+ .big{display:inline-block}
+ .cover{grid-template-columns:1fr;gap:22px}
+ .cover h1{font-size:40px;margin:22px 0 10px}
+ .cover .x{font-size:14px}
+ .cover .side{padding:22px}
+ .cover .side p{font-size:16.5px}
+ .hide-m{display:none}
+ .pill{font-size:13.5px}
+
+ .split{grid-template-columns:1fr;gap:18px}
+ .points li{font-size:15.5px;padding:10px 0 10px 40px}.points li b{font-size:16.5px}.points li i{top:11px;width:28px;height:28px}
+ .appbar{padding:10px 14px}.appbar img{height:28px}.appbar .who2{font-size:11px}.appbar .who2 b{font-size:12px}
+ .appbody{padding:14px}.sample{padding:0 14px 10px}
+ .checks{grid-template-columns:1fr 1fr}.checks div{font-size:13px}
+ .photos{grid-template-columns:1fr 1fr}
+ .tabs{padding:0 6px;overflow-x:auto;gap:0}.tabs button{padding:11px 10px;font-size:13px;white-space:nowrap}
+ .kpis{grid-template-columns:1fr 1fr}.kpi strong{font-size:26px}
+ .mini{font-size:12.5px}.mini th{font-size:10.5px;padding:6px 5px}.mini td{padding:7px 5px}
+ .hide-s{display:none}
+
+ .phones,.phones.two{grid-template-columns:1fr 1fr;gap:16px}
+ .phone,.phones.two .phone{width:100%;border-radius:22px;border-width:5px}
+ .phone img{border-radius:17px}
+ .phones figcaption{font-size:13px}.phones figcaption b{font-size:14.5px}
+ .split2{grid-template-columns:1fr;gap:18px}
+
+ .ctas{flex-direction:column}.cta{justify-content:center;font-size:17px;padding:14px 18px}
+ .earn{grid-template-columns:1fr}
+ .earn .card h3{font-size:25px}.earn .big2{font-size:48px}
+ .tiers b{font-size:24px}
+ .nocar{font-size:16px;padding:16px}
+}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="viewport"><div id="stage">
+
+<section class="slide">
+ <img class="wm" src="logo.png" alt="">
+ <div class="cover">
+  <div>
+   <img class="logo" src="logo.png" alt="Efecto Mariposa Clean">
+   <h1>Limpiamos tu hogar sobre ruedas.<br><em>Y tú puedes ganar dinero recomendándonos.</em></h1>
+   <div class="x">Autocaravanas · campers · caravanas · coches</div>
+  </div>
+  <div class="side">
+   <p>Limpieza profesional <b>donde está tu vehículo</b>, en la Comunidad de Madrid. Pides precio en un minuto desde el móvil y lo sigues todo desde tu área de cliente.</p>
+   <p style="margin-top:14px">¿No tienes vehículo? <b>Recomiéndanos y gana dinero</b>: no hace falta contratar nada.</p>
+   <p class="d">Sigue para ver cómo funciona ›</p>
+  </div>
+ </div>
+</section>
+
+<section class="slide">
+ <img class="wm" src="logo.png" alt="">
+ <div class="top"><img src="logo.png" alt=""><div class="k"><b>Qué hacemos</b>Efecto Mariposa Clean</div></div>
+ <h2>Tu vehículo, <em>como el primer día</em></h2>
+ <p class="sub">Interior, exterior, tapicerías y ozono. Vamos a tu casa, a tu parking o a tu camping.</p>
+ <div class="grid g3">
+  <div class="card"><div class="num">01</div><h3>Autocaravanas, campers y caravanas</h3><p>Limpieza de mantenimiento, estándar o intensiva. Bonos para tenerla siempre a punto.</p></div>
+  <div class="card"><div class="num">02</div><h3>Coches y furgonetas</h3><p>Interior, exterior, tapicerías y eliminación de olores.</p></div>
+  <div class="card"><div class="num">03</div><h3>Empresas y flotas</h3><p>Alquiler, concesionarios y flotas, con albarán y fotos de cada vehículo.</p></div>
+ </div>
+ <div class="ctas"><a class="cta alt" href="https://www.efectomariposaclean.es" target="_blank" rel="noopener">Ver precios en la web ›</a></div>
+</section>
+
+<section class="slide">
+ <img class="wm" src="logo.png" alt="">
+ <div class="top"><img src="logo.png" alt=""><div class="k"><b>Así de fácil</b>Desde tu móvil</div></div>
+ <h2 style="font-size:44px">Todo desde el móvil, <em>en 4 pasos</em></h2>
+ <div class="phones">
+  <figure><div class="phone"><img src="app/c2-presupuesto.jpg" alt="Presupuesto en 1 minuto"></div><figcaption><span>1</span><b>Precio en 1 minuto</b>Eliges tu vehículo y ves el precio al momento.</figcaption></figure>
+  <figure><div class="phone"><img src="app/c3-area.jpg" alt="Área de cliente"></div><figcaption><span>2</span><b>Tu área de cliente</b>Presupuestos, reservas y documentos.</figcaption></figure>
+  <figure><div class="phone"><img src="app/c4-solicitud.jpg" alt="Seguimiento"></div><figcaption><span>3</span><b>Lo sigues paso a paso</b>De recibida a hecha.</figcaption></figure>
+  <figure><div class="phone"><img src="app/c5-aurora.jpg" alt="Aurora"></div><figcaption><span>4</span><b>¿Dudas? Aurora</b>Tu asistente responde al momento.</figcaption></figure>
+ </div>
+ <p class="sample" style="text-align:left;padding:6px 0 0">Pantallas reales de la app con datos de ejemplo</p>
+</section>
+
+<section class="slide">
+ <img class="wm" src="logo.png" alt="">
+ <div class="top"><img src="logo.png" alt=""><div class="k"><b>Todo controlado</b>Tu área de cliente</div></div>
+ <div class="split2">
+  <div>
+   <h2>Todo queda <em>a mano</em></h2>
+   <ul class="points">
+    <li><i>1</i><b>Fotos de antes y después</b>De cada servicio, en tu área.</li>
+    <li><i>2</i><b>Albarán firmado</b>Das tu conformidad al terminar.</li>
+    <li><i>3</i><b>Facturas y presupuestos</b>Siempre disponibles para descargar.</li>
+    <li><i>4</i><b>−10 % en tu primer servicio</b>Al crear tu cuenta, gratis (desde 150 €).</li>
+   </ul>
+  </div>
+  <div class="phones two">
+   <figure><div class="phone"><img src="app/c6-docs.jpg" alt="Documentos"></div><figcaption><b>Tus documentos</b>Albaranes firmados y facturas.</figcaption></figure>
+   <figure><div class="phone"><img src="app/c1-web.jpg" alt="Entrada al área de cliente"></div><figcaption><b>Tu acceso</b>Crea tu cuenta en un minuto.</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section class="slide">
+ <img class="wm" src="logo.png" alt="">
+ <div class="top"><img src="logo.png" alt=""><div class="k"><b>Gana dinero</b>Dos formas, sin invertir nada</div></div>
+ <h2>Recomiéndanos <em>y gana dinero</em></h2>
+ <div class="earn">
+  <div class="card" style="border-top-color:var(--gold)"><h3 style="color:var(--navy)">Invita y gana</h3><div class="big2">10 €<span> por amigo</span></div><p>Por cada amigo que haga su primera limpieza desde 150 €. Y tu amigo tiene un <b>10 %</b> en su primer servicio. Se suma a tu monedero.</p></div>
+  <div class="card" style="border-top-color:var(--green)"><h3 style="color:var(--navy)">Hazte colaborador</h3>
+   <p>Cobras un porcentaje de lo que facturen los clientes que traigas durante su primer año, en dinero, cada mes:</p>
+   <div class="tiers"><div><b>10 %</b><span>hasta 2.000 €</span></div><div><b>12 %</b><span>desde 2.000 €</span></div><div><b>15 %</b><span>desde 5.000 €</span></div></div>
+   <p class="small" style="font-size:16px">🎁 <b>100 € de premio</b> al pasar de 5.000 € en el año. Ejemplo: si tus clientes facturan 3.000 €, ganas unos <b>320 €</b>.</p></div>
+ </div>
+ <div class="nocar">🦋 <span><b>No hace falta tener vehículo</b> ni contratar ningún servicio. Sin inversión, sin mínimos y sin exclusividad.</span></div>
+</section>
+
+<section class="slide">
+ <img class="wm" src="logo.png" alt="">
+ <div class="top"><img src="logo.png" alt=""><div class="k"><b>Tu área de colaborador</b>Lo ves todo desde el móvil</div></div>
+ <h2 style="font-size:44px">Compartes, <em>y ves lo que ganas</em></h2>
+ <div class="phones">
+  <figure><div class="phone"><img src="app/f1-colabora.jpg" alt="Programa de colaboradores"></div><figcaption><span>1</span><b>Te apuntas</b>Lo revisamos en 24–48 horas.</figcaption></figure>
+  <figure><div class="phone"><img src="app/f2-colab.jpg" alt="Enlace, QR y tramo"></div><figcaption><span>2</span><b>Tu enlace y tu QR</b>Los copias o los enseñas desde el móvil.</figcaption></figure>
+  <figure><div class="phone"><img src="app/f3-colab.jpg" alt="Clientes y movimientos"></div><figcaption><span>3</span><b>Tus clientes y comisiones</b>Qué has ganado y qué está pagado.</figcaption></figure>
+  <figure><div class="phone"><img src="app/f4-invita.jpg" alt="Invita y gana"></div><figcaption><span>4</span><b>Invita por WhatsApp</b>Con un toque, desde tu monedero.</figcaption></figure>
+ </div>
+ <p class="sample" style="text-align:left;padding:6px 0 0">Pantallas reales de la app con datos de ejemplo</p>
+</section>
+
+<section class="slide">
+ <img class="wm" src="logo.png" alt="">
+ <div class="top"><img src="logo.png" alt=""><div class="k"><b>Empieza hoy</b>Es gratis</div></div>
+ <h2>Crea tu área <em>en un minuto</em></h2>
+ <ul class="ticks" style="margin-top:14px">
+  <li><b>Crea tu cuenta gratis</b>: tendrás un −10 % en tu primer servicio.</li>
+  <li><b>¿Quieres ganar dinero?</b> Desde tu área, pide ser colaborador.</li>
+  <li><b>Comparte tu enlace</b> con familia, amigos y en tus grupos.</li>
+ </ul>
+ <div class="ctas">
+  <a class="cta" href="https://efectomariposaclean-create.github.io/em-operaciones/cliente.html?origen=WHATSAPP#registro" target="_blank" rel="noopener">Crear mi área gratis ›</a>
+  <a class="cta gold" href="https://efectomariposaclean-create.github.io/em-operaciones/cliente.html?origen=WHATSAPP#colabora" target="_blank" rel="noopener">Quiero ganar dinero ›</a>
+  <a class="cta alt" href="https://www.efectomariposaclean.es" target="_blank" rel="noopener">Ver la web</a>
+ </div>
+ <div class="foot"><span><b>Enrique Hidalgo</b> · 614 065 526 · WhatsApp 624 02 29 98</span><span>efectomariposaclean.es · @efectomariposaclean</span></div>
+</section>
+
+</div></div>
+<div id="nav"><button id="prev" aria-label="Anterior">‹</button><span id="count"></span><button id="next" aria-label="Siguiente">›</button><button id="fs" aria-label="Pantalla completa">⤢</button></div>
+
+<script>
+(function(){
+ var slides=[].slice.call(document.querySelectorAll('.slide')),i=0;
+ var stage=document.getElementById('stage'),count=document.getElementById('count'),bar=document.getElementById('bar');
+ function desktop(){return window.matchMedia('(min-width:900px) and (min-aspect-ratio:1/1)').matches}
+ function fit(){ if(!desktop()){stage.style.transform='';return}
+  var s=Math.min(window.innerWidth/1600,window.innerHeight/900);stage.style.transform='scale('+s+')'}
+ function show(n){i=Math.max(0,Math.min(slides.length-1,n));
+  slides.forEach(function(s,k){s.classList.toggle('on',k===i)});
+  count.textContent=(i+1)+' / '+slides.length;bar.style.width=((i+1)/slides.length*100)+'%';
+  try{history.replaceState(null,'','#'+(i+1))}catch(e){} }
+ document.getElementById('prev').onclick=function(){show(i-1)};
+ document.getElementById('next').onclick=function(){show(i+1)};
+ document.getElementById('fs').onclick=function(){var d=document.documentElement;
+  if(!document.fullscreenElement){(d.requestFullscreen||function(){}).call(d)}else{document.exitFullscreen()}};
+ document.addEventListener('keydown',function(e){ if(!desktop())return;
+  if(['ArrowRight','PageDown',' ','Enter'].indexOf(e.key)>-1){e.preventDefault();show(i+1)}
+  if(['ArrowLeft','PageUp','Backspace'].indexOf(e.key)>-1){e.preventDefault();show(i-1)}
+  if(e.key==='Home')show(0); if(e.key==='End')show(slides.length-1)});
+ document.getElementById('viewport').addEventListener('click',function(e){ if(!desktop())return;
+  if(e.target.closest('a,button,.demo'))return; show(e.clientX>window.innerWidth/2?i+1:i-1)});
+ [].forEach.call(document.querySelectorAll('.demo .tabs button'),function(b){b.onclick=function(){var d=b.closest('.demo');
+  [].forEach.call(d.querySelectorAll('.tabs button'),function(x){x.classList.toggle('on',x===b)});
+  [].forEach.call(d.querySelectorAll('.pane'),function(p){p.classList.toggle('on',p.id===b.dataset.t)})}});
+ window.addEventListener('resize',fit);
+ var h=parseInt((location.hash||'').slice(1),10); show(isNaN(h)?0:h-1); fit();
+})();
+</script>
+</body></html>
