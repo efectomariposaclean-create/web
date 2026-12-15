@@ -75,7 +75,7 @@ const OIMG={"Furgoneta":"furgoneta","Cabeza tractora":"cabeza-tractora","Camión
 const VC=(k,val,img,label,on,cls)=>`<button type="button" class="vcard${cls?" "+cls:""}${on?" on":""}" data-k="${k}" data-val='${JSON.stringify(val)}'><img src="${img}" alt="" loading="lazy"><span>${label}</span></button>`;
 const MIN_BIEN=150;
 // Campings colaboradores: solo para sus clientes; recepción confirma con la parcela o la reserva.
-const CAMP_WEB=false;   // se enciende cuando el servidor de la app acepte el camping desde la web
+const CAMP_WEB=true;   // se enciende cuando el servidor de la app acepte el camping desde la web
 const CAMPS=[["CAPFUN","Camping El Escorial · CapFun"]];
 const BONOS={Escapadas:7,Temporadas:10,"Siempre a punto":12};
 const BDESC={Escapadas:"Antes de la temporada y al guardarla",Temporadas:"Una por estación · el más elegido","Siempre a punto":"Cada dos meses, combinando a fondo y mantenimiento"};
