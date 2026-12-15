@@ -108,18 +108,23 @@ if(cf){
  let mode="auto",shown=0,anim,msg="",otro=OTHER[0];
  const chip=(k,val,label,price,on,dis)=>`<button type="button" class="chip2${on?" on":""}" data-k="${k}" data-val='${JSON.stringify(val)}'${dis?" disabled":""}>${esc(label)}${price?`<i>${esc(price)}</i>`:""}</button>`;
  const opt=(k,val,title,sub,price,on,dis,check)=>`<button type="button" class="opt2${on?" on":""}${check?" chk":""}" data-k="${k}" data-val='${JSON.stringify(val)}'${dis?" disabled":""}><span class="dot">${check&&on?"✓":""}</span><span class="t"><b>${esc(title)}</b><span>${esc(sub)}</span></span><span class="p">${esc(price||"")}</span></button>`;
+ const TX={man:"Repaso de todo el interior entre limpiezas, con el vehículo en buen estado y un máximo de 60 días desde la última. Para clientes habituales.",std:"Salón, cocina, baño, dormitorio, suelos y cristales por dentro, y frigorífico. Unas 4 h de trabajo: la limpieza completa que necesita la mayoría.",int:"Una jornada (7–8 h): todo lo del estándar más a fondo, con tapicerías por inyección-extracción, ozono y desmontaje de asientos cuando es seguro. Para vehículos parados meses, con humedad u olores, o antes de venderlos.",exi:"Exterior básico (unas 1 h): lavado a presión de carrocería, cristales y llantas, y secado completo, techo incluido. Exterior intensivo (2–3 h): lo del básico con detalle: mosquitos del frontal, chorretones negros, juntas, marcos de ventanas y puertas y placas solares, cuidando siliconas y cierres. Siempre limpieza, no reparación."};
+ const QI=t=>`<details class="qi"><summary>¿Qué incluye?</summary><p>${esc(t)}</p></details>`;
  const H=(t,s)=>`<h3 class="qh">${t}${s?`<small>${s}</small>`:""}</h3>`;
  function drawCfg(){let h="";
   if(mode==="auto"){const r=RATES[q.v],inten=q.s===2;
    h+=H("Tu vehículo")+`<div class="vcards">`+NAMES.map((n,i)=>`<button type="button" class="vcard${q.v===i?" on":""}" data-k="v" data-val="${i}"><img src="${VIMG(i)}" alt="" loading="lazy"><span>${n.replace("Autocaravana ","Autocaravana<br>")}</span></button>`).join("")+`</div>`;
    h+=H("Antigüedad")+`<div class="chips2">`+[[0,"Hasta 5 años"],[10,"De 5 a 10"],[25,"Más de 10"]].map(x=>chip("a",x[0],x[1],x[0]?"+"+x[0]+" %":"",q.a===x[0])).join("")+`</div>`;
    h+=H("¿Cómo está por dentro?","Sé sincero: lo comprobamos con tus fotos y así no hay sorpresas.")+`<div class="chips2">`+["Habitual","Suciedad acumulada","Recuperación"].map((n,i)=>chip("st",i,n,"",q.st===i)).join("")+`</div>`;
-   h+=H("Limpieza interior")+opt("s",0,"Mantenimiento","Para clientes habituales, tras su primera limpieza (en tu área de clientes)",eur2(r[0]),false,true)+
-    opt("s",1,"Estándar","Salón, cocina, baño, dormitorio, suelos y cristales por dentro. Limpieza normal del frigorífico incluida.",eur2(R2(r[1]*(1+q.a/100))),q.s===1)+
-    opt("s",2,"Intensiva","Todo lo de la estándar más a fondo: tapicerías, ozono y desmontaje de asientos cuando es posible y seguro (en caravanas, lo que se puede mover).",eur2(R2(r[2]*(1+q.a/100))),q.s===2);
-   h+=H("Exterior")+opt("ex",0,"Sin exterior","Solo interior","",q.ex===0)+
-    opt("ex",1,"Exterior básico","Lavado a presión de carrocería, cristales y llantas, y buen secado de todo el vehículo, techo incluido.",eur2(r[3]),q.ex===1)+
-    opt("ex",2,"Exterior intensivo","Lo del básico con más detalle: exceso de mosquitos del frontal, chorretones negros, juntas, marcos y bordes de ventanas y puertas, y techo con placas solares, con cuidado de siliconas y cierres. Siempre limpieza, no reparación.",eur2(r[4]),q.ex===2);
+   const aj=x=>R2(x*(1+q.a/100)),pStd=aj(r[1]),pInt=aj(r[2]),sep=R2(pStd+129+49),dif=R2(pInt-sep),car=q.v===3||q.v===4;
+   const vline=`Por separado: estándar + tapicería + ozono = ${eur2(sep)}. `+(dif>0?`El intensivo, por solo ${eur2(dif)} más: todo a fondo durante una jornada completa y desmontaje de asientos incluido.`:`Con el intensivo te ahorras ${eur2(-dif)} y lo tienes todo a fondo, con desmontaje de asientos incluido.`);
+   h+=H("Limpieza interior","El precio depende del tamaño del vehículo.")+
+    opt("s",1,"Estándar · ★ El más pedido · unas 4 h","Salón, cocina, baño, dormitorio, suelos y cristales por dentro, y frigorífico.",eur2(pStd),q.s===1)+QI(TX.std)+
+    opt("s",2,"Intensivo · Puesta a punto · 7–8 h","Todo lo del estándar más a fondo, con tapicerías, ozono y desmontaje de asientos.",eur2(pInt),q.s===2)+`<p class="vline">💡 ${esc(vline)}</p>`+QI(TX.int+(car?" En caravanas, se desmonta lo que se puede mover.":""))+
+    opt("s",0,"Mantenimiento · para clientes habituales","Desde tu área de clientes, tras tu primera limpieza (máx. 60 días desde la última).",eur2(r[0]),false,true)+QI(TX.man);
+   h+=H("Exterior","Se añade a tu limpieza interior.")+opt("ex",0,"Sin exterior","Solo interior","",q.ex===0)+
+    opt("ex",1,"Exterior básico · unas 1 h","Lavado a presión de carrocería, cristales y llantas, y secado completo, techo incluido.",eur2(r[3]),q.ex===1)+
+    opt("ex",2,"Exterior intensivo · 2–3 h","Lo del básico con detalle: mosquitos, chorretones, juntas, marcos y placas solares.",eur2(r[4]),q.ex===2)+QI(TX.exi);
    h+=H("Tapicerías",inten?"Incluidas en la intensiva":"")+(inten?"":`<div class="chips2">`+[[0,"Ninguna"],[39,"Un asiento"],[69,"Asientos de cabina"],[129,"Cuatro plazas"]].map(x=>chip("seat",x[0],x[1],x[0]?eur2(x[0]):"",q.seat===x[0])).join("")+`</div>`);
    h+=H("Colchones")+`<div class="chips2">`+[[0,"Ninguno"],[69,"Individual"],[99,"Doble"]].map(x=>chip("bed",x[0],x[1],x[0]?eur2(x[0]):"",q.bed===x[0])).join("")+`</div>`;
    h+=H("Extras","Solo si los necesitas. Cada uno te dice cuándo tiene sentido.")+XT.map(x=>{const inc=inten&&x[0]==="oz",on=q.xt.indexOf(x[0])>=0||inc;return opt("xt",x[0],x[1],x[0]==="pl"&&q.a===25?x[2]+" Tu vehículo tiene más de 10 años: lo valoramos con tus fotos y, si no se puede recuperar, no te lo cobramos.":x[2],inc?"Incluido":eur2(x[3]),on,inc,true)}).join("");
