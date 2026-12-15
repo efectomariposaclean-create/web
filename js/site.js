@@ -74,6 +74,9 @@ const OTHER=["Furgoneta","Cabeza tractora","Camión","Autobús"];
 const OIMG={"Furgoneta":"furgoneta","Cabeza tractora":"cabeza-tractora","Camión":"camion","Autobús":"autobus","Flota de empresa":"flota"},OI=n=>"img/veh/"+(OIMG[n]||"furgoneta")+".webp";
 const VC=(k,val,img,label,on,cls)=>`<button type="button" class="vcard${cls?" "+cls:""}${on?" on":""}" data-k="${k}" data-val='${JSON.stringify(val)}'><img src="${img}" alt="" loading="lazy"><span>${label}</span></button>`;
 const MIN_BIEN=150;
+// Campings colaboradores: solo para sus clientes; recepción confirma con la parcela o la reserva.
+const CAMP_WEB=false;   // se enciende cuando el servidor de la app acepte el camping desde la web
+const CAMPS=[["CAPFUN","Camping El Escorial · CapFun"]];
 const BONOS={Escapadas:7,Temporadas:10,"Siempre a punto":12};
 const BDESC={Escapadas:"Antes de la temporada y al guardarla",Temporadas:"Una por estación · el más elegido","Siempre a punto":"Cada dos meses, combinando a fondo y mantenimiento"};
 const BCOMPO={estandar:{Escapadas:[[1,2]],Temporadas:[[1,4]],"Siempre a punto":[[1,2],[0,4]]},intensiva:{Escapadas:[[2,2]],Temporadas:[[2,2],[1,2]],"Siempre a punto":[[2,2],[0,4]]}};
@@ -98,13 +101,12 @@ function lineas(q){const L=[],add=(c,imp)=>{if(imp)L.push([c,R2(imp)])};
  if(q.w===1)add("A domicilio (+10 %)",L.reduce((t,l)=>t+l[1],0)*0.1);
  return L}
 function calcQ(q){const L=lineas(q),bruto=R2(L.reduce((t,l)=>t+l[1],0)),pct=0,desc=R2(bruto*pct/100),bien=bruto>=MIN_BIEN;return{L,bruto,pct,desc,total:R2(bruto-desc),conCuenta:bien?R2(bruto*0.9):0}}
-function selOf(q){if(q.tipo==="coche")return{tipo:"coche",v:q.cv,s:q.cs,seats:q.cx.indexOf("tap")>=0?0:q.seats,ex:q.cx.slice(),w:q.w,rec:q.w===2&&q.rec,sm:false,enSM:q.sm};
- return{tipo:"auto",v:q.v,a:q.a,st:q.st,s:q.s,ex:q.ex,seat:q.s===2?0:q.seat,bed:q.bed,xt:q.xt.filter(k=>!(q.s===2&&k==="oz")),w:q.w,rec:q.w===2&&q.rec,sm:false,enSM:q.sm}}
+function selOf(q){if(q.tipo==="coche")return{tipo:"coche",v:q.cv,s:q.cs,seats:q.cx.indexOf("tap")>=0?0:q.seats,ex:q.cx.slice(),w:q.w,rec:q.w===2&&q.rec,sm:false,enSM:q.w!==3&&q.sm,...(q.w===3?{parc:String(q.parc||"").trim(),campOk:!!q.campOk}:{})};
+ return{tipo:"auto",v:q.v,a:q.a,st:q.st,s:q.s,ex:q.ex,seat:q.s===2?0:q.seat,bed:q.bed,xt:q.xt.filter(k=>!(q.s===2&&k==="oz")),w:q.w,rec:q.w===2&&q.rec,sm:false,enSM:q.w!==3&&q.sm,...(q.w===3?{parc:String(q.parc||"").trim(),campOk:!!q.campOk}:{})}}
 
 const cf=$("calc");let applyHash=()=>{};
 if(cf){
- let wOpen=false;
- const q={tipo:"auto",v:5,a:0,st:0,s:1,ex:0,seat:0,bed:0,xt:[],w:2,rec:false,sm:false,cv:1,cs:1,seats:0,cx:[]};
+ const q={tipo:"auto",v:5,a:0,st:0,s:1,ex:0,seat:0,bed:0,xt:[],w:2,rec:false,sm:false,parc:"",campOk:false,cv:1,cs:1,seats:0,cx:[]};
  const B={tipo:"auto",v:5,cv:1,a:0,base:"estandar",bono:"Temporadas"};
  let mode="auto",shown=0,anim,msg="",otro=OTHER[0];
  const chip=(k,val,label,price,on,dis)=>`<button type="button" class="chip2${on?" on":""}" data-k="${k}" data-val='${JSON.stringify(val)}'${dis?" disabled":""}>${esc(label)}${price?`<i>${esc(price)}</i>`:""}</button>`;
@@ -145,12 +147,15 @@ if(cf){
    h+=H("Tu bono","Vigencia 12 meses · pagas el 50 % al contratar y el resto en cada visita")+Object.keys(BONOS).map(k=>{const c=auto?bonoCalc(B.v,B.a,B.base,k):bonoCalcC(B.cv,B.base,k);return opt("bono",k,k+" · "+c.visitas+" visitas · −"+c.pct+" %",BDESC[k]+" · "+compoTxt(c.comp),eur2(c.total),B.bono===k)}).join("");
   }
   if(mode==="auto"||mode==="coche"){
-   const WN={2:"En nuestra base · San Martín de la Vega",0:"Recinto de Alcalá de Henares",1:"A domicilio"};
-   h+=H("¿Dónde lo hacemos?")+`<details class="wsel"${wOpen?" open":""}><summary><span>${esc(WN[q.w])}${q.w===2&&q.rec?" · te lo recogemos":""}</span><i>Cambiar</i></summary><div class="wopts">`+opt("w",2,WN[2],q.rec?"Te lo recogemos (a 10-15 min: Valdemoro, Pinto, Ciempozuelos…). Vuelves tú a por él.":"Nos lo traes tú, o pide que te lo recojamos.",q.w===2&&q.rec?"Recogida gratis":"",q.w===2)+
-    (q.w===2?`<div class="chips2">`+chip("rec",false,"Lo llevo yo","",!q.rec)+chip("rec",true,"Recogedlo vosotros","",q.rec)+`</div>`:"")+
-    opt("w",0,WN[0],"Nos vemos en el recinto el día acordado","",q.w===0)+
-    opt("w",1,WN[1],"Casa, parcela o nave. Si no hay agua o luz, llevamos generador y depósito (puede llevar suplemento).",mode==="auto"?"+10 %":"Sin recargo",q.w===1)+`</div></details>`+
-    `<div class="chips2" style="margin-top:8px">`+chip("sm",!q.sm,(q.sm?"✓ ":"+ ")+"Mi vehículo está en San Martín de la Vega","",q.sm)+`</div>`;
+   const WN={2:"En nuestra base · San Martín de la Vega",0:"Recinto de Alcalá de Henares",1:mode==="auto"?"A domicilio (+10 %)":"A domicilio",3:"Camping El Escorial · clientes"};
+   if(q.w===3&&!CAMP_WEB)q.w=2;
+   const ws=[2,0,1].concat(CAMP_WEB?[3]:[]);
+   h+=H("¿Dónde lo hacemos?")+`<label class="wlab">Ubicación<select id="wsel" class="wsel2">`+ws.map(k=>`<option value="${k}"${q.w===k?" selected":""}>${esc(WN[k])}</option>`).join("")+`</select></label>`;
+   if(q.w===2)h+=`<p class="wnote">Con agua y luz a mano. ¿Lo traes tú o te lo recogemos? (a 10-15 min: Valdemoro, Pinto, Ciempozuelos…)</p><div class="chips2">`+chip("rec",false,"Lo llevo yo","",!q.rec)+chip("rec",true,"Recogedlo vosotros","Gratis",q.rec)+`</div>`;
+   if(q.w===0)h+=`<p class="wnote">Nos vemos en el recinto el día acordado.</p>`;
+   if(q.w===1)h+=`<p class="wnote">Casa, parcela o nave. Si no hay agua o luz, llevamos generador y depósito.${mode==="auto"?" Suma un 10 % por el desplazamiento y el montaje.":" Sin recargo."}</p>`;
+   if(q.w===3)h+=`<div class="wcamp"><p class="wnote">Interior en tu parcela y exterior en el lavadero del camping, sin recargo. <b>Solo para clientes alojados en el camping:</b> la recepción confirmará tu reserva antes de que puedas reservar día, y lleva el control de quién de nuestro equipo entra y sale.</p><label class="f">Nº de parcela o de reserva<input id="parc" maxlength="40" placeholder="Ej.: P-23 o nº de reserva" value="${esc(q.parc||"")}"></label><label class="ck"><input type="checkbox" id="campok"${q.campOk?" checked":""}> <span>Acepto que pasemos mi nombre y primer apellido, mi parcela, el tipo de vehículo y la fecha a la recepción del camping para confirmar que soy cliente.</span></label></div>`;
+   if(q.w!==3)h+=`<div class="chips2" style="margin-top:8px">`+chip("sm",!q.sm,(q.sm?"✓ ":"+ ")+"Mi vehículo está en San Martín de la Vega","",q.sm)+`</div>`;
   }
   $("cfg").innerHTML=h;
   $("fdata").classList.toggle("hide",mode==="bono");$("bonoCta").classList.toggle("hide",mode!=="bono");
@@ -162,6 +167,7 @@ if(cf){
  const P=(ic,t,x,pr)=>`<li><i>${ic}</i><div><b>${esc(t)}</b><span>${esc(x)}</span></div><em>${esc(pr)}</em></li>`;
  function pasoLugar(auto){const L=[];
   if(q.w===2)L.push(P("📍","En nuestra base de San Martín de la Vega",q.rec?"Te lo recogemos (a 10-15 min) y lo dejamos listo en nuestra base, con agua y luz a mano.":"Nos lo traes y lo hacemos en nuestra base, con agua y luz a mano.",q.rec?"Recogida gratis":"Incluido"));
+  else if(q.w===3)L.push(P("🏕️","En el Camping El Escorial","Interior en tu parcela y exterior en el lavadero del camping. La recepción confirma antes que eres cliente y controla quién de nuestro equipo entra y sale.","Sin recargo"));
   else if(q.w===0)L.push(P("📍","En el recinto de Alcalá de Henares","Nos vemos allí el día acordado y lo hacemos en el sitio.","Incluido"));
   else L.push(P("🚐","Vamos a tu casa, parcela o nave","Llegamos con todo el equipo: maquinaria, productos, generador eléctrico y depósito de agua si hace falta. No mueves el vehículo ni pierdes el día.",auto?"+10 %":"Sin recargo"));
   if(q.sm)L.push(P("🦋","Tu vehículo está en San Martín de la Vega","Lo tenemos en cuenta al coordinar la cita contigo.",""));
@@ -222,16 +228,17 @@ if(cf){
   const dsc=$("disc");dsc.classList.toggle("hide",!C.conCuenta||C.pct>=10);
   if(C.conCuenta)dsc.innerHTML=`<span>Con tu cuenta (−10 % en el 1.er servicio, no acumulable)</span><b>${eur2(C.conCuenta)}</b>`;
   $("save").textContent=q.st===2?"Recuperación: lo valoramos con tus fotos antes de confirmar.":"";
-  msg=`Hola, soy ${name||"…"}. Presupuesto web: ${$("head").textContent}. Total ${eur2(C.total)} IVA incluido${q.sm?". Mi vehículo está en San Martín de la Vega":town?". El vehículo está en "+town:""}. Os mando fotos.`;
+  msg=`Hola, soy ${name||"…"}. Presupuesto web: ${$("head").textContent}. Total ${eur2(C.total)} IVA incluido${q.w===3?". Soy cliente del Camping El Escorial, parcela o reserva "+(q.parc||"…"):q.sm?". Mi vehículo está en San Martín de la Vega":town?". El vehículo está en "+town:""}. Os mando fotos.`;
   $("wabtn").href=waLink(msg);
  }
  function setMode(m){mode=m;document.querySelectorAll("#tipo button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));if(m==="auto"||m==="coche")q.tipo=m==="coche"?"coche":"auto";drawCfg()}
  $("tipo").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setMode(b.dataset.m)});
- $("cfg").addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("wsel"))wOpen=e.target.open},true);
+ $("cfg").addEventListener("change",e=>{const t=e.target;if(t.id==="wsel"){q.w=+t.value;if(q.w!==2)q.rec=false;if(q.w===3)q.sm=false;const y=window.scrollY;drawCfg();window.scrollTo(0,y)}else if(t.id==="campok"){q.campOk=t.checked}});
+ $("cfg").addEventListener("input",e=>{if(e.target.id==="parc")q.parc=e.target.value});
  $("cfg").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b||b.disabled)return;const k=b.dataset.k,val=JSON.parse(b.dataset.val);
   if(k==="xt"||k==="cx"){const a=q[k],i=a.indexOf(val);if(i>=0)a.splice(i,1);else a.push(val);if(k==="cx"&&val==="tap")q.seats=0}
   else if(k==="st"){q.st=val}
-  else if(k==="w"){q.w=val;if(val!==2)q.rec=false;wOpen=val===2}
+  else if(k==="w"){q.w=val;if(val!==2)q.rec=false}
   else if(k==="otro")otro=val;
   else if(k==="btipo")B.tipo=val;else if(k==="bv")B.v=val;else if(k==="ba")B.a=val;else if(k==="bcv")B.cv=val;else if(k==="bbase")B.base=val;else if(k==="bono")B.bono=val;
   else q[k]=val;
@@ -243,6 +250,7 @@ if(cf){
    if(!j.ok)throw Error(j.error);o.style.color="var(--ok)";o.textContent="✓ Vale "+j.data.codigo+" · saldo "+eur2(j.data.saldo)+". Se descuenta del total."}catch(e){o.style.color="#a33b1f";o.textContent=e.message||"No se pudo comprobar."}});
  cf.addEventListener("submit",async e=>{e.preventDefault();const st=$("fstatus");st.className="fstatus";
   if(!cf.checkValidity()){cf.reportValidity();return}
+  if((mode==="auto"||mode==="coche")&&q.w===3){if(!String(q.parc||"").trim()){st.className="fstatus err";st.textContent="Escribe tu nº de parcela o de reserva en el camping.";$("parc")&&$("parc").focus();return}if(!q.campOk){st.className="fstatus err";st.textContent="Marca que aceptas que pasemos tus datos a la recepción del camping.";return}}
   const v=id=>$(id).value.trim();
   let data=Object.assign({nombre:v("qnombre"),telefono:v("qtel"),email:v("qemail"),municipio:v("qmuni"),notas:v("qnotas").slice(0,600),privacidad:$("priv").checked,ofertas:$("ofer").checked,web_trap:$("trap").value},proc(""));
   if(mode==="otros"){data.info=otro==="Flota de empresa"?"Flota de empresa":otro}
