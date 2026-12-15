@@ -41,14 +41,14 @@ def niveles(sub, kick, h2):
      f'<article><h4>Exterior intensivo · 2–3 h</h4><div class="pr">desde {eur(m[4])}</div><p>{TX["exi"]}</p><p><i>Se añade a tu limpieza interior.</i></p></article></div>\n'
      f'<div class="combo">⭐ <b>Combinación recomendada:</b> interior estándar + exterior básico, desde {eur(RATES[lo][1]+RATES[lo][3])} ({NAMES[lo].lower()}) hasta {eur(RATES[hi][1]+RATES[hi][3])} ({NAMES[hi].lower()}), IVA incluido. <a href="presupuesto.html" style="color:#e7cf91">Calcula el tuyo ›</a></div></div>')
 
-def porque(sub):
+def porque(sub, alt=False):
     ej = [sub[-1], sub[0]]
     pts = [("⏱️", "Horas reales de trabajo", "Unas 4 h el estándar y una jornada completa el intensivo."),
            ("🧰", "Maquinaria profesional", "Inyección-extracción, generador de ozono, hidrolimpiadora y generador eléctrico propio."),
            ("🧴", "Productos para cada material", "Tejidos, metacrilato, siliconas y juntas."),
            ("📸", "Todo documentado", "Fotos de antes y después, parte firmado y seguro de responsabilidad civil."),
            ("🚐", "Vamos nosotros", "No mueves el vehículo ni pierdes el día.")]
-    return ('<section class="band" id="por-que-precio"><div class="wrap"><p class="kick">Transparencia</p><h2>Qué hay detrás de cada precio</h2><div class="orn">✦</div>'
+    return ('<section class="band'+(' alt' if alt else '')+'" id="por-que-precio"><div class="wrap"><p class="kick">Transparencia</p><h2>Qué hay detrás de cada precio</h2><div class="orn">✦</div>'
             '<p class="lead" style="text-align:center;margin:0 auto;max-width:640px">Limpiamos una vivienda, no un coche.</p><div class="why">'
             + "".join(f'<article class="rv"><i>{a}</i><b>{b}</b><span>{c}</span></article>' for a, b, c in pts) + '</div>'
             + "".join(f'<p class="ejint">{ejemplo(i)}</p>' for i in ej) + '</div></section>')
@@ -72,10 +72,10 @@ for fn, (sub, pat, kick, h2, faq) in PAGES.items():
     # Por qué este precio, justo después
     end = h.index("</section>", s) + len("</section>")
     if 'id="por-que-precio"' in h:
-        a = h.index('<section class="band" id="por-que-precio"'); b = h.index("</section>", a) + 10
+        a = h.rfind('<section', 0, h.index('id="por-que-precio"')); b = h.index("</section>", a) + 10
         h = h[:a] + h[b:]
         end = h.index("</section>", s) + len("</section>")
-    h = h[:end] + "\n" + porque(sub) + h[end:]
+    h = h[:end] + "\n" + porque(sub, "alt" not in open_tag) + h[end:]
     if faq:
         for q, a in FAQ:
             if q in h: continue
