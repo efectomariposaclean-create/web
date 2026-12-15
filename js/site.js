@@ -97,12 +97,13 @@ function lineas(q){const L=[],add=(c,imp)=>{if(imp)L.push([c,R2(imp)])};
  XT.forEach(x=>{if(q.xt.indexOf(x[0])<0||(x[0]==="oz"&&inten))return;add(x[1],x[3])});
  if(q.w===1)add("A domicilio (+10 %)",L.reduce((t,l)=>t+l[1],0)*0.1);
  return L}
-function calcQ(q){const L=lineas(q),bruto=R2(L.reduce((t,l)=>t+l[1],0)),pct=q.sm?5:0,desc=R2(bruto*pct/100),bien=bruto>=MIN_BIEN;return{L,bruto,pct,desc,total:R2(bruto-desc),conCuenta:bien?R2(bruto*0.9):0}}
-function selOf(q){if(q.tipo==="coche")return{tipo:"coche",v:q.cv,s:q.cs,seats:q.cx.indexOf("tap")>=0?0:q.seats,ex:q.cx.slice(),w:q.w,rec:q.w===2&&q.rec,sm:q.sm};
- return{tipo:"auto",v:q.v,a:q.a,st:q.st,s:q.s,ex:q.ex,seat:q.s===2?0:q.seat,bed:q.bed,xt:q.xt.filter(k=>!(q.s===2&&k==="oz")),w:q.w,rec:q.w===2&&q.rec,sm:q.sm}}
+function calcQ(q){const L=lineas(q),bruto=R2(L.reduce((t,l)=>t+l[1],0)),pct=0,desc=R2(bruto*pct/100),bien=bruto>=MIN_BIEN;return{L,bruto,pct,desc,total:R2(bruto-desc),conCuenta:bien?R2(bruto*0.9):0}}
+function selOf(q){if(q.tipo==="coche")return{tipo:"coche",v:q.cv,s:q.cs,seats:q.cx.indexOf("tap")>=0?0:q.seats,ex:q.cx.slice(),w:q.w,rec:q.w===2&&q.rec,sm:false,enSM:q.sm};
+ return{tipo:"auto",v:q.v,a:q.a,st:q.st,s:q.s,ex:q.ex,seat:q.s===2?0:q.seat,bed:q.bed,xt:q.xt.filter(k=>!(q.s===2&&k==="oz")),w:q.w,rec:q.w===2&&q.rec,sm:false,enSM:q.sm}}
 
 const cf=$("calc");let applyHash=()=>{};
 if(cf){
+ let wOpen=false;
  const q={tipo:"auto",v:5,a:0,st:0,s:1,ex:0,seat:0,bed:0,xt:[],w:2,rec:false,sm:false,cv:1,cs:1,seats:0,cx:[]};
  const B={tipo:"auto",v:5,cv:1,a:0,base:"estandar",bono:"Temporadas"};
  let mode="auto",shown=0,anim,msg="",otro=OTHER[0];
@@ -144,11 +145,12 @@ if(cf){
    h+=H("Tu bono","Vigencia 12 meses · pagas el 50 % al contratar y el resto en cada visita")+Object.keys(BONOS).map(k=>{const c=auto?bonoCalc(B.v,B.a,B.base,k):bonoCalcC(B.cv,B.base,k);return opt("bono",k,k+" · "+c.visitas+" visitas · −"+c.pct+" %",BDESC[k]+" · "+compoTxt(c.comp),eur2(c.total),B.bono===k)}).join("");
   }
   if(mode==="auto"||mode==="coche"){
-   h+=H("¿Dónde lo hacemos?")+opt("w",2,"En nuestra base · San Martín de la Vega",q.rec?"Te lo recogemos (a 10-15 min: Valdemoro, Pinto, Ciempozuelos…). Vuelves tú a por él.":"Nos lo traes tú, o pide que te lo recojamos.",q.w===2&&q.rec?"Recogida gratis":"",q.w===2)+
+   const WN={2:"En nuestra base · San Martín de la Vega",0:"Recinto de Alcalá de Henares",1:"A domicilio"};
+   h+=H("¿Dónde lo hacemos?")+`<details class="wsel"${wOpen?" open":""}><summary><span>${esc(WN[q.w])}${q.w===2&&q.rec?" · te lo recogemos":""}</span><i>Cambiar</i></summary><div class="wopts">`+opt("w",2,WN[2],q.rec?"Te lo recogemos (a 10-15 min: Valdemoro, Pinto, Ciempozuelos…). Vuelves tú a por él.":"Nos lo traes tú, o pide que te lo recojamos.",q.w===2&&q.rec?"Recogida gratis":"",q.w===2)+
     (q.w===2?`<div class="chips2">`+chip("rec",false,"Lo llevo yo","",!q.rec)+chip("rec",true,"Recogedlo vosotros","",q.rec)+`</div>`:"")+
-    opt("w",0,"Recinto de Alcalá de Henares","Nos vemos en el recinto el día acordado","",q.w===0)+
-    opt("w",1,"A domicilio","Casa, parcela o nave. Si no hay agua o luz, llevamos generador y depósito (puede llevar suplemento).",mode==="auto"?"+10 %":"Sin recargo",q.w===1)+
-    `<div class="chips2" style="margin-top:6px">`+chip("sm",!q.sm,(q.sm?"✓ ":"+ ")+"Mi vehículo está en San Martín de la Vega (−5 %)","",q.sm)+`</div>`;
+    opt("w",0,WN[0],"Nos vemos en el recinto el día acordado","",q.w===0)+
+    opt("w",1,WN[1],"Casa, parcela o nave. Si no hay agua o luz, llevamos generador y depósito (puede llevar suplemento).",mode==="auto"?"+10 %":"Sin recargo",q.w===1)+`</div></details>`+
+    `<div class="chips2" style="margin-top:8px">`+chip("sm",!q.sm,(q.sm?"✓ ":"+ ")+"Mi vehículo está en San Martín de la Vega","",q.sm)+`</div>`;
   }
   $("cfg").innerHTML=h;
   $("fdata").classList.toggle("hide",mode==="bono");$("bonoCta").classList.toggle("hide",mode!=="bono");
@@ -156,36 +158,80 @@ if(cf){
   document.querySelectorAll(".only-otros").forEach(e=>e.classList.toggle("hide",mode!=="otros"));
   upd();
  }
+
+ const P=(ic,t,x,pr)=>`<li><i>${ic}</i><div><b>${esc(t)}</b><span>${esc(x)}</span></div><em>${esc(pr)}</em></li>`;
+ function pasoLugar(auto){const L=[];
+  if(q.w===2)L.push(P("📍","En nuestra base de San Martín de la Vega",q.rec?"Te lo recogemos (a 10-15 min) y lo dejamos listo en nuestra base, con agua y luz a mano.":"Nos lo traes y lo hacemos en nuestra base, con agua y luz a mano.",q.rec?"Recogida gratis":"Incluido"));
+  else if(q.w===0)L.push(P("📍","En el recinto de Alcalá de Henares","Nos vemos allí el día acordado y lo hacemos en el sitio.","Incluido"));
+  else L.push(P("🚐","Vamos a tu casa, parcela o nave","Llegamos con todo el equipo: maquinaria, productos, generador eléctrico y depósito de agua si hace falta. No mueves el vehículo ni pierdes el día.",auto?"+10 %":"Sin recargo"));
+  if(q.sm)L.push(P("🦋","Tu vehículo está en San Martín de la Vega","Lo tenemos en cuenta al coordinar la cita contigo.",""));
+  return L.join("")}
+ const ENTREGA=P("📸","Entrega documentada","Fotos de antes y después, parte de trabajo firmado y seguro de responsabilidad civil durante todo el servicio.","Incluido");
+ function paso(C){
+  if(mode==="auto"){const r=RATES[q.v],n=NAMES[q.v],s=q.s,f=1+q.a/100,L=[];
+   const IN=[["🧽","Mantenimiento de interior · unas 2 h",`Repasamos todo el interior de tu ${n.toLowerCase()}: aspirado, superficies, cocina, baño, cabina, suelos y cristales. Es más corto porque el vehículo ya viene de una limpieza nuestra (máx. 60 días).`],
+    ["🧽","Limpieza interior estándar · unas 4 h",`Salón, cocina, baño, dormitorio, suelos, cristales por dentro y frigorífico de tu ${n.toLowerCase()}. Son unas 4 horas de trabajo real en una vivienda completa, con un producto distinto para cada material: tejidos, metacrilato, siliconas y juntas.`],
+    ["✨","Limpieza interior intensiva · una jornada (7–8 h)",`Puesta a punto de tu ${n.toLowerCase()}: todo lo del estándar más a fondo, desmontaje de asientos cuando es seguro, tapicerías por inyección-extracción y ozono. Una jornada completa de trabajo.`]][s];
+   L.push(P(IN[0],IN[1],IN[2]+" El precio va según el tamaño: cuantos más metros, más superficies que limpiar.",eur2(r[s])));
+   if(s&&q.a)L.push(P("🕰️","Antigüedad · "+(q.a===10?"de 5 a 10 años":"más de 10 años"),"Plásticos, juntas y tejidos más castigados: necesitan más tiempo y más cuidado para no dañarlos.","+"+eur2(R2(r[s]*q.a/100))));
+   if(q.st)L.push(P("🔍",["","Suciedad acumulada","Recuperación"][q.st],"Lo confirmamos con tus fotos antes de la cita, para que no haya sorpresas.","Con fotos"));
+   if(q.ex)L.push(P("💦",q.ex===1?"Exterior básico · unas 1 h":"Exterior intensivo · 2–3 h",(q.ex===1?"Lavado a presión de carrocería, cristales y llantas, y secado completo, techo incluido. Con nuestra hidrolimpiadora y agua propia si hace falta.":"Lo del básico con detalle: mosquitos del frontal, chorretones negros, juntas, marcos de ventanas y puertas y placas solares, cuidando siliconas y cierres. Siempre limpieza, no reparación."),eur2(r[q.ex+2])));
+   if(s!==2&&q.seat)L.push(P("🛋️",{39:"Tapicería · un asiento",69:"Tapicería · asientos de cabina",129:"Tapicería · cuatro plazas"}[q.seat],"Inyección-extracción: inyectamos agua con producto y la extraemos con la suciedad que hay dentro del tejido, no solo la de encima. Después dejamos ventilar para que seque.",eur2(q.seat)));
+   if(q.bed)L.push(P("🛏️",q.bed===69?"Colchón individual":"Colchón doble","Inyección-extracción del colchón: saca sudor, ácaros y manchas de dentro, donde no llega el aspirado.",eur2(q.bed)));
+   XT.forEach(x=>{if(q.xt.indexOf(x[0])<0||(x[0]==="oz"&&s===2))return;L.push(P("➕",x[1],x[2],eur2(x[3])))});
+   L.push(pasoLugar(true));L.push(ENTREGA);
+   let v="";if(s===2){const st=R2(r[1]*f),it=R2(r[2]*f),sep=R2(st+129+49),d=R2(it-sep);v=`<p class="pv">💡 Por separado: estándar + tapicería + ozono = ${eur2(sep)}. `+(d>0?`El intensivo, <b>por solo ${eur2(d)} más</b>: todo a fondo durante una jornada completa y desmontaje de asientos incluido.`:`Con el intensivo <b>te ahorras ${eur2(-d)}</b> y lo tienes todo a fondo, con desmontaje de asientos incluido.`)+`</p>`}
+   return {t:"Así será tu servicio, paso a paso",b:`<ol>${L.join("")}</ol>${v}<p class="pt">Total <b>${eur2(C.total)}</b> IVA incluido: es la suma de cada paso que has elegido.</p>`}}
+  if(mode==="coche"){const car=CARS[q.cv],tap=q.cx.indexOf("tap")>=0,L=[];
+   L.push(P("🚗",CSRV[q.cs][0]+" · "+car[0].toLowerCase(),CSRV[q.cs][1]+". El precio va según el tamaño del coche.",eur2(car[1][q.cs])));
+   if(q.seats&&!tap)L.push(P("🛋️",q.seats+(q.seats>1?" asientos textiles":" asiento textil"),"Inyección-extracción asiento por asiento: sacamos la suciedad de dentro del tejido. 24,20 € por asiento.",eur2(R2(q.seats*24.20))));
+   const CX={tap:"Inyección-extracción de todos los asientos textiles: sale más a cuenta que asiento por asiento.",mal:"Maletero a fondo: moqueta, huecos, laterales y rueda de repuesto accesible.",pel:"Pelos de mascota incrustados en tapicería y moqueta, con herramienta específica."};
+   CEXT.forEach(x=>{if(q.cx.indexOf(x[0])>=0)L.push(P("➕",x[1],CX[x[0]],eur2(x[2])))});
+   L.push(pasoLugar(false));L.push(ENTREGA);
+   return {t:"Así será tu servicio, paso a paso",b:`<ol>${L.join("")}</ol><p class="pt">Total <b>${eur2(C.total)}</b> IVA incluido: es la suma de cada paso que has elegido.</p>`}}
+  if(mode==="bono"){const auto=B.tipo!=="coche",c=C,vn=(auto?NAMES[B.v]:CARS[B.cv][0]).toLowerCase(),resto=R2((c.total-c.primero)/c.visitas),L=[];
+   L.push(P("🗓️",c.visitas+" visitas en 12 meses · "+BDESC[B.bono],c.comp.map(x=>x.n+" × "+x.srv.toLowerCase()+" ("+eur2(x.unit)+")").join(" + ")+". Todas para tu "+vn+".",""));
+   L.push(P("💶","Lo que ahorras con el bono",`Sueltas costarían ${eur2(c.bruto)}. Con el bono pagas ${eur2(c.total)}: un ${c.pct} % menos, porque nos comprometemos juntos para todo el año y podemos planificar tus visitas.`,"−"+eur2(R2(c.bruto-c.total))));
+   L.push(P("💳","Cómo pagas",`El 50 % al contratar (${eur2(c.primero)}) y el resto en una cuota en cada visita (unos ${eur2(resto)}), sin intereses.`,""));
+   L.push(P("⭐","Lo que no tienes con limpiezas sueltas","Prioridad para reservar, también en temporada alta · 10 % en extras (ozono, colchones, plásticos) mientras el bono esté activo · cambio de cita sin coste avisando con 48 h.",""));
+   const otros=Object.keys(BONOS).filter(k=>k!==B.bono).map(k=>{const o=auto?bonoCalc(B.v,B.a,B.base,k):bonoCalcC(B.cv,B.base,k);return `${k}: ${o.visitas} visitas, −${o.pct} %, ${eur2(o.total)}`}).join(" · ");
+   L.push(P("🔍","Frente a los otros bonos",`${B.bono} es ${BDESC[B.bono].toLowerCase()} (−${c.pct} %). Los otros, para tu ${vn}: ${otros}.`,""));
+   if(auto)L.push(P("💦","¿Y el exterior?",EXTN(B.v),""));
+   return {t:"Tu bono, explicado",b:`<ol>${L.join("")}</ol><p class="pt">Total del bono <b>${eur2(c.total)}</b> IVA incluido.</p>`}}
+  return null}
+ function drawPaso(C){const el=$("paso");if(!el)return;const x=paso(C);el.classList.toggle("hide",!x);if(!x)return;
+  const op=el.open;el.innerHTML=`<summary>📋 ${x.t}<small>${mode==="bono"?"Toca para ver qué incluye, cómo pagas y qué ahorras":"Toca para ver qué hacemos en cada paso y cuánto suma"}</small></summary>${x.b}`;el.open=op}
  function count(to){cancelAnimationFrame(anim);const el=$("total");if(reduce){el.textContent=eur2(to);shown=to;return}
   const from=shown,t0=performance.now(),dur=550;const step=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);shown=from+(to-from)*e;el.textContent=eur(Math.round(shown));if(k<1)anim=requestAnimationFrame(step);else el.textContent=eur2(to)};anim=requestAnimationFrame(step)}
  function upd(){
   const name=$("qnombre").value.trim(),town=$("qmuni").value.trim();
-  if(mode==="otros"){$("vimg").src=OI(otro);$("head").textContent=otro;$("total").textContent="A consultar";shown=0;$("base").textContent="Precio a medida según vehículo, volumen y frecuencia.";$("lines").innerHTML="";$("save").textContent="";$("disc").classList.add("hide");
+  if(mode==="otros"){$("vimg").src=OI(otro);$("head").textContent=otro;$("total").textContent="A consultar";shown=0;$("base").textContent="Precio a medida según vehículo, volumen y frecuencia.";$("lines").innerHTML="";$("save").textContent="";$("disc").classList.add("hide");drawPaso(null);
    msg=`Hola, soy ${name||"…"}. Quería información y precio para ${otro.toLowerCase()}${town?" en "+town:""}.`;$("wabtn").href=waLink(msg);return}
   if(mode==="bono"){const auto=B.tipo!=="coche",c=auto?bonoCalc(B.v,B.a,B.base,B.bono):bonoCalcC(B.cv,B.base,B.bono),vn=auto?NAMES[B.v]:CARS[B.cv][0];
    $("vimg").src=auto?VIMG(B.v):CIMG(B.cv);$("head").textContent="Bono "+B.bono+" · "+vn;count(c.total);
    $("base").textContent="Base "+eur2(c.total/1.21)+" + IVA "+eur2(c.total-c.total/1.21);
    $("lines").innerHTML=c.comp.map(x=>`<dt>${x.n} × ${esc(x.srv.toLowerCase())}</dt><dd>${eur2(x.unit)} / visita</dd>`).join("")+`<dt>Sin bono</dt><dd>${eur2(c.bruto)}</dd><dt>Descuento −${c.pct} %</dt><dd>−${eur2(R2(c.bruto-c.total))}</dd><dt>Al contratar (50 %)</dt><dd>${eur2(c.primero)}</dd>`+(auto?`<dt style="grid-column:1/-1;font-size:12.5px;opacity:.8">${EXTN(B.v)}</dt>`:"");
-   $("save").textContent="Ahorras "+eur2(R2(c.bruto-c.total))+" en "+c.visitas+" visitas.";$("disc").classList.add("hide");
+   $("save").textContent="Ahorras "+eur2(R2(c.bruto-c.total))+" en "+c.visitas+" visitas.";drawPaso(c);$("disc").classList.add("hide");
    msg=`Hola, soy ${name||"…"}. Me interesa el bono ${B.bono} (gama ${B.base==="intensiva"?"intensiva":"estándar"}) para ${vn.toLowerCase()}${auto&&B.a?" de más de "+(B.a===10?"5":"10")+" años":""}: ${eur2(c.total)} IVA incluido.`;$("wabtn").href=waLink(msg);return}
   const C=calcQ(q),auto=mode==="auto";
   $("vimg").src=auto?VIMG(q.v):CIMG(q.cv);
   $("head").textContent=auto?NAMES[q.v]+" · "+["Mantenimiento","Estándar","Intensiva"][q.s]+(q.ex?" + exterior":""):CARS[q.cv][0]+" · "+CSRV[q.cs][0];
-  count(C.total);
+  count(C.total);drawPaso(C);
   $("base").textContent="Base "+eur2(C.total/1.21)+" + IVA "+eur2(C.total-C.total/1.21);
   $("lines").innerHTML=C.L.map(l=>`<dt>${esc(l[0])}</dt><dd>${l[1]?eur2(l[1]):"Incluido"}</dd>`).join("")+(C.pct?`<dt>Vehículo en San Martín −5 %</dt><dd>−${eur2(C.desc)}</dd>`:"");
   const dsc=$("disc");dsc.classList.toggle("hide",!C.conCuenta||C.pct>=10);
   if(C.conCuenta)dsc.innerHTML=`<span>Con tu cuenta (−10 % en el 1.er servicio, no acumulable)</span><b>${eur2(C.conCuenta)}</b>`;
   $("save").textContent=q.st===2?"Recuperación: lo valoramos con tus fotos antes de confirmar.":"";
-  msg=`Hola, soy ${name||"…"}. Presupuesto web: ${$("head").textContent}. Total ${eur2(C.total)} IVA incluido${town?". El vehículo está en "+town:""}. Os mando fotos.`;
+  msg=`Hola, soy ${name||"…"}. Presupuesto web: ${$("head").textContent}. Total ${eur2(C.total)} IVA incluido${q.sm?". Mi vehículo está en San Martín de la Vega":town?". El vehículo está en "+town:""}. Os mando fotos.`;
   $("wabtn").href=waLink(msg);
  }
  function setMode(m){mode=m;document.querySelectorAll("#tipo button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m));if(m==="auto"||m==="coche")q.tipo=m==="coche"?"coche":"auto";drawCfg()}
  $("tipo").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setMode(b.dataset.m)});
+ $("cfg").addEventListener("toggle",e=>{if(e.target.classList&&e.target.classList.contains("wsel"))wOpen=e.target.open},true);
  $("cfg").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b||b.disabled)return;const k=b.dataset.k,val=JSON.parse(b.dataset.val);
   if(k==="xt"||k==="cx"){const a=q[k],i=a.indexOf(val);if(i>=0)a.splice(i,1);else a.push(val);if(k==="cx"&&val==="tap")q.seats=0}
   else if(k==="st"){q.st=val}
-  else if(k==="w"){q.w=val;if(val!==2)q.rec=false}
+  else if(k==="w"){q.w=val;if(val!==2)q.rec=false;wOpen=val===2}
   else if(k==="otro")otro=val;
   else if(k==="btipo")B.tipo=val;else if(k==="bv")B.v=val;else if(k==="ba")B.a=val;else if(k==="bcv")B.cv=val;else if(k==="bbase")B.base=val;else if(k==="bono")B.bono=val;
   else q[k]=val;

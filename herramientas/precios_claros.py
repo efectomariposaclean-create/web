@@ -48,7 +48,7 @@ def porque(sub):
            ("🧴", "Productos para cada material", "Tejidos, metacrilato, siliconas y juntas."),
            ("📸", "Todo documentado", "Fotos de antes y después, parte firmado y seguro de responsabilidad civil."),
            ("🚐", "Vamos nosotros", "No mueves el vehículo ni pierdes el día.")]
-    return ('<section class="band" id="por-que-precio"><div class="wrap"><p class="kick">Transparencia</p><h2>Por qué este precio</h2><div class="orn">✦</div>'
+    return ('<section class="band" id="por-que-precio"><div class="wrap"><p class="kick">Transparencia</p><h2>Qué hay detrás de cada precio</h2><div class="orn">✦</div>'
             '<p class="lead" style="text-align:center;margin:0 auto;max-width:640px">Limpiamos una vivienda, no un coche.</p><div class="why">'
             + "".join(f'<article class="rv"><i>{a}</i><b>{b}</b><span>{c}</span></article>' for a, b, c in pts) + '</div>'
             + "".join(f'<p class="ejint">{ejemplo(i)}</p>' for i in ej) + '</div></section>')
