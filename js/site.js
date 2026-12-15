@@ -221,7 +221,7 @@ if(cf){
    msg=`Hola, soy ${name||"…"}. Me interesa el bono ${B.bono} (gama ${B.base==="intensiva"?"intensiva":"estándar"}) para ${vn.toLowerCase()}${auto&&B.a?" de más de "+(B.a===10?"5":"10")+" años":""}: ${eur2(c.total)} IVA incluido.`;$("wabtn").href=waLink(msg);return}
   const C=calcQ(q),auto=mode==="auto";
   $("vimg").src=auto?VIMG(q.v):CIMG(q.cv);
-  $("head").textContent=auto?NAMES[q.v]+" · "+["Mantenimiento","Estándar","Intensiva"][q.s]+(q.ex?" + exterior":""):CARS[q.cv][0]+" · "+CSRV[q.cs][0];
+  $("head").textContent=auto?NAMES[q.v]+" · "+["Mantenimiento","Estándar","Intensivo"][q.s]+(q.ex?" + exterior":""):CARS[q.cv][0]+" · "+CSRV[q.cs][0];
   count(C.total);drawPaso(C);
   $("base").textContent="Base "+eur2(C.total/1.21)+" + IVA "+eur2(C.total-C.total/1.21);
   $("lines").innerHTML=C.L.map(l=>`<dt>${esc(l[0])}</dt><dd>${l[1]?eur2(l[1]):"Incluido"}</dd>`).join("")+(C.pct?`<dt>Vehículo en San Martín −5 %</dt><dd>−${eur2(C.desc)}</dd>`:"");
