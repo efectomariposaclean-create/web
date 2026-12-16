@@ -436,3 +436,4 @@ select.wsel2{appearance:none;-webkit-appearance:none;width:100%;padding:13px 40p
 .wcamp input[type=text],.wcamp #parc{padding:11px 12px;border:1px solid #d9cfb8;border-radius:12px;font:inherit;font-size:16px}
 .wcamp .ck{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#4a5470;margin-top:10px}
 .wcamp .ck input{-webkit-appearance:checkbox;appearance:auto;width:18px;height:18px;min-width:18px;margin:2px 0 0;padding:0;accent-color:#a8842f}.wcamp{margin-bottom:6px}
+.x-hero h1 em{filter:drop-shadow(0 2px 6px rgba(0,0,0,.6))}
