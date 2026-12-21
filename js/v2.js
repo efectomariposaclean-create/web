@@ -157,7 +157,8 @@ if(calcF&&cfg){
   const of=h=>{const t=h.textContent.toLowerCase();if(/veh|tamaño|gama|bono|antig/.test(t))return 0;if(/limpieza interior|servicio|cómo está|exterior/.test(t))return 1;return 2};
   let cur=-1;
   const mark=n=>{if(n===cur)return;cur=n;G.querySelectorAll("button").forEach((b,i)=>{b.classList.toggle("on",i===n);b.classList.toggle("ok",i<n)});G.querySelector(".x-gtip").textContent=ST[n][2]};
-  const targets=()=>[...cfg.querySelectorAll(".qh")].map(h=>[h,of(h)]).concat([[$("#fdata")||$("#sendBtn"),3]]).filter(x=>x[0]);
+  const shown=e=>e&&e.offsetParent!==null;
+  const targets=()=>[...cfg.querySelectorAll(".qh")].map(h=>[h,of(h)]).concat([[shown($("#fdata"))?$("#fdata"):shown($("#bonoCta"))?$("#bonoCta"):$("#sendBtn"),3]]).filter(x=>shown(x[0]));
   const upd=()=>{let n=0;const y=innerHeight*.45;for(const [el,k] of targets()){if(el.getBoundingClientRect().top<y)n=k}mark(n)};
   addEventListener("scroll",upd,{passive:true});new MutationObserver(upd).observe(cfg,{childList:true,subtree:true});upd();
   G.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const k=+b.dataset.g;const t=targets().find(x=>x[1]===k);if(t)scrollTo({top:t[0].getBoundingClientRect().top+scrollY-170,behavior:calm?"auto":"smooth"})});
@@ -199,3 +200,13 @@ if(fine&&!calm)$$(".x-c3").forEach(c=>{
 /* ---------- Enlace directo a una pestaña del explorador (p. ej. #caravana) ---------- */
 (()=>{const v=location.hash.slice(1);if(!/^[a-z]+$/.test(v))return;const b=document.querySelector(`.x-vt[data-v="${v}"]`);if(!b)return;
   setTimeout(()=>{b.click();const s=document.getElementById("explora");if(s)s.scrollIntoView({block:"start"})},50)})();
+
+/* ---------- Aurora: solo icono al bajar ---------- */
+(()=>{const a=document.querySelector(".brisa");if(!a)return;const f=()=>a.classList.toggle("mini",scrollY>250);addEventListener("scroll",f,{passive:true});f()})();
+
+/* ---------- Tablas de precios: si no caben a lo ancho, se ven como tarjetas (sin desplazarse de lado) ---------- */
+(()=>{const lab=()=>document.querySelectorAll(".scroll table").forEach(t=>{const th=[...t.querySelectorAll("thead th")].map(x=>x.textContent.trim());if(th.length<3)return;
+  t.querySelectorAll("tbody tr").forEach(r=>[...r.children].forEach((c,i)=>c.setAttribute("data-label",th[i]||"")));
+  t.classList.remove("x-tc-on");const w=t.parentElement.clientWidth;if(t.scrollWidth>w+1)t.classList.add("x-tc-on")});
+  let q;const later=()=>{clearTimeout(q);q=setTimeout(lab,120)};
+  lab();addEventListener("load",lab);addEventListener("resize",later);const tf=document.getElementById("tarifas");if(tf)new MutationObserver(later).observe(tf,{childList:true});})();
