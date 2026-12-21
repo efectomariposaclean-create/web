@@ -341,5 +341,5 @@ document.querySelectorAll('.ba').forEach(b=>{const r=b.querySelector('input'),se
 })();
 
 /* ---------- Botón de reseñas: se muestra en cuanto haya enlace ---------- */
-const RESENAS=""; /* pega aquí el enlace de «Pedir reseñas» de la ficha de Google (g.page/r/…/review) */
+const RESENAS="https://g.page/r/CWYO7C4tHy8HEBM/review"; /* pega aquí el enlace de «Pedir reseñas» de la ficha de Google (g.page/r/…/review) */
 if(RESENAS)document.querySelectorAll("[data-resena]").forEach(a=>{a.href=RESENAS;a.hidden=false});
