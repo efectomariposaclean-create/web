@@ -3,11 +3,11 @@
    No mide si la persona eligió «Solo necesarias» o su navegador pide no ser rastreado. */
 (()=>{
 "use strict";
-const KEY="phc_uPhXQP4uHsfwa7BKcHB3DCxymdW5qtg5KTAphomQAxvY",URL_="https://eu.i.posthog.com/i/v0/e/";
+const KEY="phc_uPhXQP4uHsfwa7BKcHB3DCxymdW5qtg5KTAphomQAxvY",URL_="https://eu.i.posthog.com/e/";
 if(!/^(www\.)?efectomariposaclean\.es$/.test(location.hostname))return;
 const n=navigator;if(n.webdriver)return;
 const no=()=>{try{if(localStorage.getItem("emw:ck")==="no")return true}catch(e){}return n.doNotTrack==="1"||n.globalPrivacyControl===true};
-const ua=n.userAgent;
+const ua=n.userAgent;let TZ="Europe/Madrid";try{TZ=Intl.DateTimeFormat().resolvedOptions().timeZone||TZ}catch(e){}
 const par=new URLSearchParams(location.search),lim=v=>String(v||"").replace(/[^\w.\- ]/g,"").slice(0,40);
 const utm={};["utm_source","utm_medium","utm_campaign","utm_content"].forEach(k=>{const v=lim(par.get(k));if(v)utm[k]=v});
 const origen=lim(par.get("origen")).toUpperCase();
@@ -17,9 +17,10 @@ const base=()=>Object.assign({$cookieless_mode:true,$process_person_profile:fals
  $current_url:location.origin+location.pathname,$raw_user_agent:ua,$referrer:ref?"https://"+ref+"/":"$direct",$referring_domain:ref||"$direct",
  $device_type:/iPad|Tablet/i.test(ua)?"Tablet":/Mobi|Android|iPhone/i.test(ua)?"Mobile":"Desktop",
  $browser:/Instagram/.test(ua)?"Instagram":/TikTok|musical_ly|BytedanceWebview/.test(ua)?"TikTok":/FBA[NV]/.test(ua)?"Facebook":/Edg/.test(ua)?"Microsoft Edge":/Firefox|FxiOS/.test(ua)?"Firefox":/Chrome|CriOS/.test(ua)?"Chrome":/Safari/.test(ua)?"Safari":"Otro",
- $lib:"web-em"},utm,origen?{origen}:{});
+ $lib:"web",$lib_version:"em-1",$device_id:null,$is_identified:false,$timezone:TZ,token:KEY},utm,origen?{origen}:{});
+const id=()=>crypto.randomUUID?crypto.randomUUID():"10000000-1000-4000-8000-100000000000".replace(/[018]/g,c=>(+c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>+c/4).toString(16));
 const medir=(ev,p)=>{if(no())return;try{fetch(URL_,{method:"POST",keepalive:true,credentials:"omit",referrerPolicy:"no-referrer",headers:{"Content-Type":"text/plain"},
- body:JSON.stringify({api_key:KEY,event:ev,distinct_id:"$posthog_cookieless",timestamp:new Date().toISOString(),properties:Object.assign(base(),{distinct_id:"$posthog_cookieless"},p||{})})}).catch(()=>{})}catch(e){}};
+ body:JSON.stringify({api_key:KEY,batch:[{uuid:id(),event:ev,properties:Object.assign(base(),{distinct_id:"$posthog_cookieless"},p||{}),timestamp:new Date().toISOString()}],sent_at:new Date().toISOString()})}).catch(()=>{})}catch(e){}};
 const hechos={};const una=(ev,p)=>{if(hechos[ev])return;hechos[ev]=1;medir(ev,p)};
 medir("$pageview",{title:document.title});
 
