@@ -369,7 +369,7 @@ page("presupuesto.html","Calcula el precio de tu limpieza | Efecto Mariposa Clea
    <p class="hint">Te llega un correo con tu enlace para subir fotos y seguir tu solicitud. No hace falta crear cuenta.</p>
    <div class="row2">
     <div><label class="f" for="qnombre">Nombre y apellidos *</label><input type="text" id="qnombre" required autocomplete="name"></div>
-    <div><label class="f" for="qtel">Teléfono *</label><input type="tel" id="qtel" required pattern="[+0-9 ()-]{{9,30}}" autocomplete="tel"></div>
+    <div><label class="f" for="qtel">Teléfono *</label><input type="tel" id="qtel" required pattern="[+0-9 \\(\\)\\-]{{9,30}}" autocomplete="tel"></div>
     <div><label class="f" for="qemail">Correo * · ahí te llega tu enlace</label><input type="email" id="qemail" required autocomplete="email"></div>
     <div><label class="f" for="qmuni">¿Dónde está el vehículo? *</label><input type="text" id="qmuni" required list="towns" placeholder="San Martín de la Vega"><datalist id="towns">{"".join(f"<option>{t}</option>" for t in TOWNS)}</datalist></div>
     <div class="only-quote"><label class="f" for="qmodelo">Marca y modelo (opcional)</label><input type="text" id="qmodelo" placeholder="Adria Coral 670"></div>
@@ -559,7 +559,7 @@ FLEET_FORM = """<form class="panel" id="fleet" novalidate>
  <div class="row2">
   <div><label class="f" for="fcomp">Empresa *</label><input type="text" id="fcomp" required autocomplete="organization"></div>
   <div><label class="f" for="fcname">Persona de contacto *</label><input type="text" id="fcname" required autocomplete="name"></div>
-  <div><label class="f" for="fphone">Teléfono *</label><input type="tel" id="fphone" required pattern="[+0-9 ()-]{9,30}" autocomplete="tel"></div>
+  <div><label class="f" for="fphone">Teléfono *</label><input type="tel" id="fphone" required pattern="[+0-9 \\(\\)\\-]{9,30}" autocomplete="tel"></div>
   <div><label class="f" for="femail">Correo *</label><input type="email" id="femail" required autocomplete="email"></div>
   <div><label class="f" for="ftown">¿Dónde están los vehículos? *</label><input type="text" id="ftown" required placeholder="Municipio o polígono"></div>
   <div><label class="f" for="fconocio">¿Cómo nos has conocido?</label><select id="fconocio" class="conocio"><option value="">Elige una opción</option><option>Google</option><option>Instagram</option><option>TikTok</option><option>Facebook</option><option>Recomendación</option><option>Caravaning K2</option><option>Colaborador</option><option>Folleto o QR</option><option>Ya soy cliente</option><option>Otros</option></select><input type="text" id="fcolab" class="hide colab" placeholder="Nombre o código del colaborador" style="margin-top:8px"></div>
