@@ -8,7 +8,7 @@ import glob, json, re, datetime
 SITE = "https://www.efectomariposaclean.es/"
 V = "20261227"
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
-       "font-src 'self'; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com; "
+       "font-src 'self'; media-src 'self'; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://eu.i.posthog.com; "
        "object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests")
 SEC_META = (f'<meta http-equiv="Content-Security-Policy" content="{CSP}">\n'
             '<meta name="referrer" content="strict-origin-when-cross-origin">\n')
