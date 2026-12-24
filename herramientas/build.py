@@ -4,7 +4,6 @@ import json, pathlib
 
 SITE = "https://www.efectomariposaclean.es/"
 WA_TXT = "614 065 526"
-TEL2 = "624 02 29 98"
 MAIL = "efectomariposaclean@gmail.com"
 TOWNS = ["San Martín de la Vega","Madrid capital","Valdemoro","Pinto","Ciempozuelos","Getafe","Parla","Aranjuez","Rivas-Vaciamadrid","Arganda del Rey","Alcalá de Henares","Torrejón de Ardoz","Las Rozas","Majadahonda","Pozuelo de Alarcón","Boadilla del Monte","Villaviciosa de Odón",
          "Móstoles","Alcorcón","Alcobendas","San Sebastián de los Reyes","Torrelodones","Collado Villalba"]
@@ -13,7 +12,7 @@ NAV = [("index.html","Inicio"),("servicios.html","Servicios"),("bonos.html","Bon
        ("presupuesto.html","Calcular precio"),("https://efectomariposaclean-create.github.io/em-operaciones/cliente.html#entrar","Área de clientes")]
 
 BUSINESS = {"@context":"https://schema.org","@type":"LocalBusiness","name":"Efecto Mariposa Clean",
- "slogan":"Cuidamos tu hogar sobre ruedas","url":SITE,"telephone":["+34614065526","+34624022998"],"email":MAIL,
+ "slogan":"Cuidamos tu hogar sobre ruedas","url":SITE,"telephone":"+34614065526","email":MAIL,
  "description":"Limpieza profesional de vehículos en la Comunidad de Madrid: autocaravanas, campers, caravanas, coches, furgonetas, camiones y autobuses. Interior, exterior, tapicerías y ozono.",
  "priceRange":"149 € - 618 €","areaServed":TOWNS,
  "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"09:00","closes":"18:00"},
@@ -68,7 +67,7 @@ def page(fn, title, desc, body, ld=(), active=None):
   <div><img class="flogo" src="img/logo.webp" alt="" aria-hidden="true"><p style="margin:0;max-width:32ch">Limpieza profesional de autocaravanas, campers y caravanas en la Comunidad de Madrid.</p></div>
   <div><h4>Servicios</h4><a href="colaboradores.html">Gana dinero extra</a><a href="servicios.html">Niveles de limpieza</a><a href="limpieza-coches.html">Coches y SUV</a><a href="tratamiento-ozono.html">Tratamiento de ozono</a><a href="bonos.html">Bonos de mantenimiento</a><a href="tarjeta-regalo.html">Tarjeta regalo</a></div>
   <div><h4>Zonas</h4><a href="limpieza-autocaravanas-madrid.html">Autocaravanas en Madrid</a><a href="limpieza-camper-madrid.html">Campers en Madrid</a><a href="flotas.html">Flotas y empresas</a><a href="cabezas-tractoras.html">Cabezas tractoras y camiones</a></div>
-  <div><h4>Contacto</h4><a data-wa="" href="#" target="_blank" rel="noopener">WhatsApp {WA_TXT}</a><a href="tel:+34614065526">Empresa {WA_TXT}</a><a href="tel:+34624022998">Directo {TEL2}</a><a href="mailto:{MAIL}">{MAIL}</a><span style="display:block;padding:4px 0">L–V 9:00–18:00 · S 9:00–14:00</span></div>
+  <div><h4>Contacto</h4><a data-wa="" href="#" target="_blank" rel="noopener">WhatsApp {WA_TXT}</a><a href="mailto:{MAIL}">{MAIL}</a><span style="display:block;padding:4px 0">L–V 9:00–18:00 · S 9:00–14:00</span></div>
  </div>
  <div class="fbot"><span>© 2026 Efecto Mariposa Clean · Comunidad de Madrid</span><span>Limpieza profunda · sin reparaciones, chapa ni pulidos · <a href="privacidad.html" style="display:inline">Privacidad</a></span></div>
 </footer>
@@ -89,8 +88,6 @@ CONTACT = f"""<section class="band contact" id="contacto">
   <p class="lead">Mándanos dos o tres fotos por WhatsApp y te decimos el nivel de limpieza que necesita y su precio exacto.</p>
   <div class="ways">
    <a class="way" data-wa="Hola, os mando fotos de mi vehículo para un presupuesto." href="#" target="_blank" rel="noopener"><b>WhatsApp</b><span>{WA_TXT}</span></a>
-   <a class="way" href="tel:+34614065526"><b>Teléfono empresa</b><span>{WA_TXT}</span></a>
-   <a class="way" href="tel:+34624022998"><b>Teléfono directo</b><span>{TEL2}</span></a>
    <a class="way" href="mailto:{MAIL}"><b>Email</b><span>{MAIL}</span></a>
    <a class="way" href="https://www.instagram.com/efectomariposaclean" target="_blank" rel="noopener"><b>Instagram</b><span>@efectomariposaclean</span></a>
    <a class="way" href="https://www.tiktok.com/@efectomariposaclean" target="_blank" rel="noopener"><b>TikTok</b><span>@efectomariposaclean</span></a>
