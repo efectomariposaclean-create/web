@@ -172,7 +172,7 @@ if(cf){
   else L.push(P("🚐","Vamos a tu casa, parcela o nave","Llegamos con todo el equipo: maquinaria, productos, generador eléctrico y depósito de agua si hace falta. No mueves el vehículo ni pierdes el día.",auto?"+10 %":"Sin recargo"));
   if(q.sm)L.push(P("🦋","Tu vehículo está en San Martín de la Vega","Lo tenemos en cuenta al coordinar la cita contigo.",""));
   return L.join("")}
- const ENTREGA=P("📸","Entrega documentada","Fotos de antes y después, parte de trabajo firmado y seguro de responsabilidad civil durante todo el servicio.","Incluido");
+ const ENTREGA=P("📸","Entrega documentada","Fotos de antes y después y parte de trabajo firmado.","Incluido");
  function paso(C){
   if(mode==="auto"){const r=RATES[q.v],n=NAMES[q.v],s=q.s,f=1+q.a/100,L=[];
    const IN=[["🧽","Mantenimiento de interior · unas 2 h",`Repasamos todo el interior de tu ${n.toLowerCase()}: aspirado, superficies, cocina, baño, cabina, suelos y cristales. Es más corto porque el vehículo ya viene de una limpieza nuestra (máx. 60 días).`],

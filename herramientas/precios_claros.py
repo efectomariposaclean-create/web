@@ -46,7 +46,7 @@ def porque(sub, alt=False):
     pts = [("⏱️", "Horas reales de trabajo", "Unas 4 h el estándar y una jornada completa el intensivo."),
            ("🧰", "Maquinaria profesional", "Inyección-extracción, generador de ozono, hidrolimpiadora y generador eléctrico propio."),
            ("🧴", "Productos para cada material", "Tejidos, metacrilato, siliconas y juntas."),
-           ("📸", "Todo documentado", "Fotos de antes y después, parte firmado y seguro de responsabilidad civil."),
+           ("📸", "Todo documentado", "Fotos de antes y después y parte de trabajo firmado."),
            ("🚐", "Vamos nosotros", "No mueves el vehículo ni pierdes el día.")]
     return ('<section class="band'+(' alt' if alt else '')+'" id="por-que-precio"><div class="wrap"><p class="kick">Transparencia</p><h2>Qué hay detrás de cada precio</h2><div class="orn">✦</div>'
             '<p class="lead" style="text-align:center;margin:0 auto;max-width:640px">Limpiamos una vivienda, no un coche.</p><div class="why">'
@@ -56,7 +56,7 @@ def porque(sub, alt=False):
 FAQ = [("¿Qué diferencia hay entre limpieza estándar e intensiva?",
         "La estándar (unas 4 h) es la limpieza completa que necesita la mayoría: salón, cocina, baño, dormitorio, suelos y cristales por dentro, y frigorífico. La intensiva (una jornada, 7–8 h) es una puesta a punto: todo lo del estándar más a fondo, con tapicerías por inyección-extracción, ozono y desmontaje de asientos cuando es seguro. Es la indicada si el vehículo ha estado parado meses, tiene humedad u olores o lo vas a vender."),
        ("¿Por qué cuesta lo que cuesta limpiar una autocaravana?",
-        "Porque limpiamos una vivienda, no un coche: son horas reales de trabajo (unas 4 h el estándar, una jornada el intensivo), con maquinaria profesional (inyección-extracción, ozono, hidrolimpiadora y generador propio), productos para cada material, todo documentado con fotos, parte firmado y seguro de responsabilidad civil, y vamos nosotros, sin que muevas el vehículo. " + re.sub("<[^>]+>", "", ejemplo(7)))]
+        "Porque limpiamos una vivienda, no un coche: son horas reales de trabajo (unas 4 h el estándar, una jornada el intensivo), con maquinaria profesional (inyección-extracción, ozono, hidrolimpiadora y generador propio), productos para cada material, todo documentado con fotos y parte firmado, y vamos nosotros, sin que muevas el vehículo. " + re.sub("<[^>]+>", "", ejemplo(7)))]
 
 PAGES = {"servicios.html": (list(range(8)), r'<p class="kick">Limpieza interior</p><h2>Elige el nivel</h2>', "Limpieza interior", "Elige el nivel", True),
          "limpieza-autocaravanas-madrid.html": ([3, 4, 5, 6, 7], r'<p class="kick">Niveles</p><h2>Elige la limpieza</h2>', "Autocaravanas y caravanas", "Elige la limpieza", True),
