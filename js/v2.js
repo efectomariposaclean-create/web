@@ -46,7 +46,7 @@ const V={
   dormi:["Dormitorio","Para dormir como en casa.",["Colchón y bases aspirados","Armarios y altillos","Ventanas por dentro","Suelo y rincones"],lv(MHL,[1,1,1,0])],
   techo:["Techo y placas solares","Lo que no se ve, también.",["Techo lavado y secado","Placas solares y claraboyas (exterior intensivo)","Juntas y marcos (exterior intensivo)"],lv(MHL,[0,0,0,1])],
   carro:["Carrocería y llantas","Por fuera, impecable.",["Lavado a presión y secado","Llantas y pasos de rueda","Mosquitos y chorretones (intensivo)","Solo limpieza: no reparamos chapa ni pulimos"],lv(MHL,[0,0,0,1])],
-  ozono:["Tratamiento de ozono","Adiós a olores y bacterias.",["Elimina olores de humedad, tabaco o mascotas","Llega a donde no llega el trapo","Incluido en la intensiva; en las demás, como extra"],lv(MHL,[0,0,1,0])]}},
+  ozono:["Tratamiento de ozono","Adiós a olores y humedad.",["Elimina olores de humedad, tabaco o mascotas","Llega a donde no llega el trapo","Incluido en la intensiva; en las demás, como extra"],lv(MHL,[0,0,1,0])]}},
  camper:{cta:["Calcular mi precio","presupuesto.html#v-cmed"],z:{
   cab:["Cabina","Asientos, salpicadero y cristales.",["Salpicadero, volante y mandos","Asientos delanteros (también giratorios)","Alfombrillas y cristales por dentro"],lv(MHL,[1,1,1,0])],
   cama:["Cama y asiento trasero","Donde se descansa.",["Aspirado de colchoneta y banco","Tapicerías a fondo (intensiva)","Huecos y rieles del asiento"],lv(MHL,[1,1,1,0])],
