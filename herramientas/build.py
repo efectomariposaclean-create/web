@@ -140,7 +140,7 @@ PROCESS = """<ol class="proc">
  <li><h3>Nos escribes</h3><p>Por WhatsApp, teléfono o con la calculadora, y nos cuentas qué vehículo tienes.</p></li>
  <li><h3>Fotos y presupuesto</h3><p>Con dos o tres fotos te confirmamos el nivel de limpieza y el precio, sin compromiso.</p></li>
  <li><h3>Limpiamos</h3><p>Vamos con todo el equipo a tu ubicación en la Comunidad de Madrid, o en nuestro recinto de Alcalá de Henares con cita.</p></li>
- <li><h3>Entrega revisada</h3><p>La repasamos contigo y te la devolvemos limpia, desinfectada y lista para viajar.</p></li>
+ <li><h3>Entrega revisada</h3><p>La repasamos contigo y te la devolvemos limpia y lista para viajar.</p></li>
 </ol>"""
 
 FAQ_HOME = [
@@ -186,7 +186,7 @@ V2_BODY = f"""<section class="x-hero"><canvas class="x-bubbles" aria-hidden="tru
   <a class="x-c3" href="servicios.html"><div class="bg" style="background-image:url(img/interior.webp)"></div><span class="tag">Interior</span><div class="in"><b>Limpieza interior</b><span>Salón, cocina, baño y dormitorio</span></div><i class="shine"></i></a>
   <a class="x-c3" href="servicios.html"><div class="bg" style="background-image:url(img/exterior.webp)"></div><span class="tag">Exterior</span><div class="in"><b>Lavado exterior</b><span>Carrocería, techo y llantas</span></div><i class="shine"></i></a>
   <a class="x-c3" href="servicios.html"><div class="bg" style="background-image:url(img/tapiceria.webp)"></div><span class="tag">Tapicerías</span><div class="in"><b>Tapicerías</b><span>Sofás, cojines y asientos</span></div><i class="shine"></i></a>
-  <a class="x-c3" href="servicios.html"><div class="bg" style="background-image:url(img/ozono.webp)"></div><span class="tag">Ozono</span><div class="in"><b>Tratamiento de ozono</b><span>Fuera olores y bacterias</span></div><i class="shine"></i></a>
+  <a class="x-c3" href="servicios.html"><div class="bg" style="background-image:url(img/ozono.webp)"></div><span class="tag">Ozono</span><div class="in"><b>Tratamiento de ozono</b><span>Fuera malos olores</span></div><i class="shine"></i></a>
  </div>
 </div></section>
 
@@ -212,7 +212,7 @@ V2_BODY = f"""<section class="x-hero"><canvas class="x-bubbles" aria-hidden="tru
 <section class="band"><div class="wrap x-scan">
  <div class="x-scanimg"><img src="img/interior.webp" alt="Interior de autocaravana limpio" loading="lazy"><i class="x-beam"></i><i class="x-corner a"></i><i class="x-corner b"></i><i class="x-corner c"></i><i class="x-corner d"></i></div>
  <div><p class="kick">Nuestro método</p><h2>Revisamos cada rincón, por orden</h2><div class="orn">✦</div>
-  <ul class="x-check"><li><i></i>Revisión inicial y fotos del estado</li><li><i></i>Aspirado de arriba abajo</li><li><i></i>Cocina y baño desengrasados y desinfectados</li><li><i></i>Superficies, cristales y suelos</li><li><i></i>Tapicerías y ozono si lo eliges</li><li><i></i>Revisión final y fotos en tu área de cliente</li></ul>
+  <ul class="x-check"><li><i></i>Revisión inicial y fotos del estado</li><li><i></i>Aspirado de arriba abajo</li><li><i></i>Cocina y baño desengrasados y repasados</li><li><i></i>Superficies, cristales y suelos</li><li><i></i>Tapicerías y ozono si lo eliges</li><li><i></i>Revisión final y fotos en tu área de cliente</li></ul>
   <p class="tiny" style="margin:0 0 6px;color:var(--soft)">Nivel de limpieza</p><div class="x-meter"><b></b></div></div>
 </div></section>
 
@@ -330,7 +330,7 @@ page("servicios.html","Servicios de limpieza de autocaravanas y campers | Efecto
 
 <section class="band"><div class="wrap split" style="align-items:start">
  <div><p class="kick">Lo que hacemos</p><h2>Limpieza profunda, de verdad</h2><div class="orn">✦</div>
-  <ul class="ticks"><li>Limpieza interior a fondo: cabina, vivienda, cocina, baño y nevera</li><li>Extracción de tapicerías, asientos y colchones</li><li>Desinfección con ozono y tratamiento de plásticos</li><li>Lavado exterior básico e intensivo</li><li>Mantenimiento periódico y bonos anuales</li></ul></div>
+  <ul class="ticks"><li>Limpieza interior a fondo: cabina, vivienda, cocina, baño y nevera</li><li>Extracción de tapicerías, asientos y colchones</li><li>Ozono contra olores y tratamiento de plásticos</li><li>Lavado exterior básico e intensivo</li><li>Mantenimiento periódico y bonos anuales</li></ul></div>
  <div><p class="kick">Lo que no hacemos</p><h2>Para que no haya sorpresas</h2><div class="orn">✦</div>
   <ul class="ticks"><li class="no">Reparaciones mecánicas, eléctricas o de carpintería</li><li class="no">Chapa y pintura</li><li class="no">Pulido, abrillantado o recuperación de carrocería</li><li class="no">Tratamientos cerámicos o detailing estético</li><li class="no">Garantizar la eliminación de manchas permanentes</li></ul></div>
 </div></section>
@@ -518,8 +518,8 @@ seo_page("limpieza-camper-madrid.html","Limpieza de campers y furgonetas camperi
   ("¿Quitáis el olor a perro?","La limpieza intensiva incluye tapicerías y ozono, que elimina la mayoría de olores persistentes. En la estándar puedes añadir el ozono por 49 €."),
   ("¿Podéis venir a mi garaje?","Sí, a domicilio dentro de la Comunidad de Madrid con un suplemento del 10 %.")],"v-cmed","camper")
 seo_page("tratamiento-ozono.html","Tratamiento de ozono para autocaravanas y campers | Efecto Mariposa Clean",
- "Desinfección con ozono para autocaravanas, campers y caravanas en Madrid: elimina olores, bacterias y hongos. 49 € como extra; incluido en la limpieza intensiva.",
- "Ozono","Tratamiento de ozono para autocaravanas","Desinfección del habitáculo que elimina olores persistentes, bacterias y hongos. 49 € como extra, o incluido en la limpieza intensiva.","Ozono",
+ "Ozono contra olores para autocaravanas, campers y caravanas en Madrid: elimina olores de humedad, tabaco o mascotas. 49 € como extra; incluido en la limpieza intensiva.",
+ "Ozono","Tratamiento de ozono para autocaravanas","Tratamiento del habitáculo que elimina olores persistentes: humedad, tabaco o mascotas. 49 € como extra, o incluido en la limpieza intensiva.","Ozono",
  "ozono.webp","Adiós al olor a cerrado",
  "<p class='lead'>El ozono llega donde no llega el trapo: tapicerías, cortinas, conductos y rincones. Es ideal tras el invierno, si viajan mascotas o si notas humedad.</p><p class='lead'>Se aplica con el vehículo cerrado y, tras ventilarlo, queda listo para usar. Lo combinamos con la limpieza estándar o intensiva.</p>",
  [("¿Cuánto cuesta el ozono?","49 € como extra de la limpieza estándar, IVA incluido. En la intensiva ya va incluido."),
@@ -610,11 +610,11 @@ FAQ_CAB=[("¿Limpiáis la litera?","Sí: cabina, litera, salpicadero, asientos, 
  ("¿Venís a la campa?","Sí, a vuestra base o campa en la Comunidad de Madrid, coordinados con los turnos."),
  ("¿Cuánto cuesta?","Depende del estado y del número de cabezas. Para flotas preparamos una propuesta a medida.")]
 page("cabezas-tractoras.html","Limpieza de cabezas tractoras y camiones en Madrid | Efecto Mariposa Clean",
- "Limpieza profunda de cabinas de cabezas tractoras y camiones en Madrid: cabina, litera, asientos y desinfección con ozono. En vuestra campa o base.",
- head("Cabezas tractoras","Limpieza de cabezas tractoras y camiones","La cabina es la casa y la oficina del conductor. La dejamos limpia, desinfectada y sin olores, en vuestra campa o base.","<a href='flotas.html'>Flotas</a> › Cabezas tractoras") + SEC_EXPLORE(["camion"],"Cabezas tractoras","Toca cada zona de la cabina") + f"""
+ "Limpieza profunda de cabinas de cabezas tractoras y camiones en Madrid: cabina, litera, asientos y ozono contra olores. En vuestra campa o base.",
+ head("Cabezas tractoras","Limpieza de cabezas tractoras y camiones","La cabina es la casa y la oficina del conductor. La dejamos limpia y sin olores, en vuestra campa o base.","<a href='flotas.html'>Flotas</a> › Cabezas tractoras") + SEC_EXPLORE(["camion"],"Cabezas tractoras","Toca cada zona de la cabina") + f"""
 <section class="band"><div class="wrap split" style="align-items:start">
  <div class="rv"><p class="kick">Qué incluye</p><h2>Cabina y litera, a fondo</h2><div class="orn">✦</div>
-  <ul class="ticks"><li>Aspirado y limpieza de cabina y litera</li><li>Salpicadero, mandos, puertas y cristales interiores</li><li>Asientos y tapicerías por extracción</li><li>Desinfección con ozono contra olores</li><li>Exterior como complemento</li></ul>
+  <ul class="ticks"><li>Aspirado y limpieza de cabina y litera</li><li>Salpicadero, mandos, puertas y cristales interiores</li><li>Asientos y tapicerías por extracción</li><li>Ozono contra olores</li><li>Exterior como complemento</li></ul>
   <p class="note" style="margin-top:14px">Sin reparaciones, chapa, pintura ni pulidos.</p></div>
  <div>{FLEET_FORM}</div></div></section>
 <section class="band alt"><div class="wrap"><p class="kick">Preguntas</p><h2>Dudas frecuentes</h2>{faq_html(FAQ_CAB)}</div></section>""", ld=(faq_ld(FAQ_CAB),))
